@@ -1,0 +1,45 @@
+export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "17:00" -> "5:00 pm" */
+export function time12(value) {
+  const [h, m] = value.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+}
+
+/** Day number and "HH:MM" in India, whatever the visitor's clock zone is. */
+export function indiaNow(date = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(date).map((p) => [p.type, p.value]),
+  );
+  return { day: DAYS.indexOf(parts.weekday), time: `${parts.hour}:${parts.minute}` };
+}
+
+export function openStatus(hours, { day, time }) {
+  const today = hours[day] ?? [];
+  const current = today.find(([from, to]) => time >= from && time < to);
+  if (current) return { open: true, text: `Open now, until ${time12(current[1])}` };
+  const later = today.find(([from]) => time < from);
+  if (later) return { open: false, text: `Closed now, opens ${time12(later[0])}` };
+  for (let i = 1; i <= 7; i++) {
+    const next = (day + i) % 7;
+    if (hours[next]?.length) {
+      return { open: false, text: `Closed now, opens ${i === 1 ? "tomorrow" : DAYS[next]} ${time12(hours[next][0][0])}` };
+    }
+  }
+  return { open: false, text: "Closed" };
+}
+
+export const whatsappUrl = (phone, text) =>
+  `https://wa.me/${phone ? `91${phone}` : ""}?text=${encodeURIComponent(text)}`;
+
+export function appointmentMessage(clinic, { patient, doctor, date, note }) {
+  return [
+    `Appointment request for ${clinic}`,
+    `Patient: ${patient.trim()}`,
+    `Doctor: ${doctor}`,
+    `Preferred date: ${date.split("-").reverse().join("-")}`,
+    note.trim() && `Problem: ${note.trim()}`,
+  ].filter(Boolean).join("\n");
+}

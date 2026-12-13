@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { appointmentMessage, indiaNow, openStatus, whatsappUrl } from "../src/logic.js";
+
+const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
+
+test("indiaNow converts from UTC", () => {
+  // 2026-12-13 is a Sunday; 20:00 UTC is Monday 01:30 in India.
+  assert.deepEqual(indiaNow(new Date("2026-12-13T20:00:00Z")), { day: 1, time: "01:30" });
+});
+
+test("openStatus covers open, between sessions and next open day", () => {
+  assert.equal(openStatus(hours, { day: 1, time: "09:00" }).text, "Open now, until 1:00 pm");
+  assert.equal(openStatus(hours, { day: 1, time: "13:00" }).text, "Closed now, opens 5:00 pm");
+  assert.equal(openStatus(hours, { day: 1, time: "21:00" }).text, "Closed now, opens Wednesday 9:00 am");
+  assert.equal(openStatus(hours, { day: 0, time: "10:00" }).text, "Closed now, opens tomorrow 9:00 am");
+});
+
+test("appointment message and WhatsApp link", () => {
+  const text = appointmentMessage("CareUHere", { patient: " Ravi ", doctor: "Any doctor", date: "2026-12-20", note: "" });
+  assert.equal(text, "Appointment request for CareUHere\nPatient: Ravi\nDoctor: Any doctor\nPreferred date: 20-12-2026");
+  assert.equal(whatsappUrl("", "a b"), "https://wa.me/?text=a%20b");
+  assert.equal(whatsappUrl("9000012345", "x"), "https://wa.me/919000012345?text=x");
+});
