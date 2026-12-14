@@ -34,22 +34,18 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 
 Done:
 
-- Separate pages: Home, Services, Doctors, Contact.
-- Homepage section 1: header, first screen with photo, info strip.
-- Homepage section 2: large service cards (`src/components/ServiceCards.tsx`).
-- Open/closed status and weekly timings (India time).
-- Appointment form that sends the details on WhatsApp.
-- Services, doctors, Google Maps directions and emergency note.
+- All four pages designed: Home, Services, Doctors, Contact.
+- Photos for all six services and the home first screen (linked from Pexels and Unsplash).
+- Animations in `src/motion.css` and `src/motion.ts`: heartbeat line, scroll reveals, card glow,
+  moving service strip, live day timeline, page transitions. All stop for reduced motion.
+- Booking form with live WhatsApp message preview and doctor preselect.
 - Mobile bottom bar (Call shows once a clinic phone is set).
 
 Pending:
 
-- Next homepage sections. Redesign of Services, Doctors and Contact pages.
-- Store copies of the stock photos in the repo (now linked from Pexels and Unsplash).
-- ECG and home visit photos.
-- Replace the child health photo with one where the child is clothed.
-- "Website by" name and number in `src/site.ts`.
-- Clinic phone in `src/site.ts`.
+- "Website by" name and number, and clinic phone, in `src/site.ts`.
+- Store copies of the stock photos in the repo (needs the photo sites allowed).
+- Doctor pictures are drawings until a clinic gives real photos.
 
 ## Log
 
@@ -59,3 +55,4 @@ Pending:
 - 2026-12-14: Linked stock photos on the home first screen and four services.
 - 2026-12-15: Added the large service cards to the home page.
 - 2026-12-15: Checked the live photos and reframed the blood pressure photo.
+- 2026-12-15: Completed all pages with animations; new child health, ECG and home visit photos.

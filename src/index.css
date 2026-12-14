@@ -63,6 +63,15 @@ body {
   font-weight: 600;
 }
 
+.btn {
+  transition: translate 0.2s, box-shadow 0.2s, scale 0.1s;
+}
+
+.btn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 20px rgb(16 35 63 / 0.18);
+}
+
 .btn:active {
   transform: scale(0.97);
 }

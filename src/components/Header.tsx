@@ -34,7 +34,7 @@ export default function Header({ page }: { page: string }) {
           {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
         </button>
       </div>
-      {open && <nav id="menu" aria-label="Main" className="wrap grid gap-1 pb-4 md:hidden">{links}</nav>}
+      {open && <nav id="menu" aria-label="Main" className="menu wrap grid gap-1 pb-4 md:hidden">{links}</nav>}
     </header>
   );
 }

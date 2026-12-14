@@ -2,6 +2,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import Header, { Logo } from "./components/Header";
 import { BOOK, PAGES, enquiry } from "./clinic";
 import { whatsappUrl } from "./logic.js";
+import { useMotion } from "./motion";
 import Contact from "./pages/Contact";
 import Doctors from "./pages/Doctors";
 import Home from "./pages/Home";
@@ -12,14 +13,16 @@ const views = { home: Home, services: Services, doctors: Doctors, contact: Conta
 
 export default function App({ page }: { page: keyof typeof views }) {
   const Page = views[page];
+  useMotion();
 
   return (
     <>
+      <div className="scroll-progress" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">
         Sample website. Names, doctors and address are placeholders.
       </p>
       <Header page={page} />
-      <main><Page /></main>
+      <main className="overflow-x-clip"><Page /></main>
 
       <footer className="mt-12 border-t border-line bg-white pb-24 pt-8 md:pb-8">
         <div className="wrap flex flex-wrap items-center justify-between gap-4 text-sm text-muted">

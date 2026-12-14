@@ -1,26 +1,14 @@
-import { CLINIC } from "../site";
+import { CallToAction, PageHead } from "../components/Blocks";
+import DayLine from "../components/DayLine";
+import DoctorCards from "../components/Doctors";
 
 export default function Doctors() {
   return (
     <>
-        <section id="doctors" className="wrap py-12">
-          <h1 className="title">Our doctors</h1>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2">
-            {CLINIC.doctors.map((d) => (
-              <li key={d.name} className="flex gap-4 rounded-2xl bg-accent/8 p-5">
-                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-accent text-2xl font-bold text-white" aria-hidden>
-                  {d.role[0]}
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold">{d.name}</h3>
-                  <p className="font-medium text-accent">{d.role}</p>
-                  <p className="text-muted">{d.note}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
+      <PageHead title="Our doctors" text="Choose who you would like to see, then send your request on WhatsApp." />
+      <section className="wrap py-14" aria-label="Doctor profiles"><DoctorCards /></section>
+      <section className="wrap py-6" aria-label="Today's hours"><DayLine /></section>
+      <CallToAction />
     </>
   );
 }

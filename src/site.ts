@@ -37,12 +37,14 @@ const pexels = (id: number, width: number) =>
 // Big home picture. Empty shows a drawing.
 export const HERO_PHOTO: string = pexels(39192382, 1600);
 
-// Keyed by the service name above. A service without a photo shows as text only.
+// Keyed by the service name above.
 export const SERVICE_PHOTOS: Record<string, string> = {
-  "General check-up": pexels(7579831, 800),
-  "Diabetes and BP care": pexels(39192356, 800),
-  "Child health": "https://images.unsplash.com/photo-1758691463080-30a990ef61bb?fm=jpg&q=60&w=800&auto=format&fit=crop",
-  "Blood tests": pexels(6285358, 800),
+  "General check-up": pexels(7579831, 1200),
+  "Diabetes and BP care": pexels(39192356, 1200),
+  "Child health": pexels(8460043, 1200),
+  "Blood tests": pexels(6285358, 1200),
+  "ECG": pexels(32236830, 1200),
+  "Home visit": pexels(7345460, 1200),
 };
 
 // Where to centre a photo when a card crops it (CSS object-position).

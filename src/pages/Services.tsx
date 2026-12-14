@@ -1,26 +1,29 @@
-import { CLINIC, PHOTO_FOCUS, SERVICE_PHOTOS } from "../site";
+import { CallToAction, PageHead } from "../components/Blocks";
+import Photo from "../components/Photo";
+import Steps from "../components/Steps";
+import { BOOK } from "../clinic";
+import { CLINIC } from "../site";
 
 export default function Services() {
   return (
     <>
-        <section id="services" className="py-12">
-          <div className="wrap">
-            <h1 className="title">What we treat</h1>
-            <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-              {CLINIC.services.map(([title, text]) => (
-                <li key={title} className="border-t border-line py-4">
-                  {SERVICE_PHOTOS[title] && (
-                    <img src={SERVICE_PHOTOS[title]} alt="" style={{ objectPosition: PHOTO_FOCUS[title] }} loading="lazy" className="mb-3 aspect-[4/3] w-full rounded-2xl object-cover"
-                      onError={(e) => e.currentTarget.remove()} />
-                  )}
-                  <h3 className="font-semibold">{title}</h3>
-                  <p className="text-muted">{text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
+      <PageHead title="What we treat" text="Everyday family care, checks and tests in one place." />
+      <section className="wrap grid gap-16 py-16 lg:gap-24">
+        {CLINIC.services.map(([title, text], i) => (
+          <article key={title} className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <div data-reveal className={i % 2 ? "md:order-2" : ""}>
+              <div data-glow className="aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink"><Photo title={title} /></div>
+            </div>
+            <div data-reveal style={{ "--delay": "0.15s" } as React.CSSProperties}>
+              <h2 className="title">{title}</h2>
+              <p className="mt-3 max-w-[40ch] text-xl text-muted">{text}</p>
+              <a className="btn btn-primary btn-lg mt-6" href={BOOK}>Book appointment</a>
+            </div>
+          </article>
+        ))}
+      </section>
+      <Steps />
+      <CallToAction />
     </>
   );
 }

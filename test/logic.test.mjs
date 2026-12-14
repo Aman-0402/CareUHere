@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appointmentMessage, indiaNow, openStatus, whatsappUrl } from "../src/logic.js";
+import { appointmentMessage, dayPercent, indiaNow, openStatus, whatsappUrl } from "../src/logic.js";
 
 const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
 
@@ -21,4 +21,10 @@ test("appointment message and WhatsApp link", () => {
   assert.equal(text, "Appointment request for CareUHere\nPatient: Ravi\nDoctor: Any doctor\nPreferred date: 20-12-2026");
   assert.equal(whatsappUrl("", "a b"), "https://wa.me/?text=a%20b");
   assert.equal(whatsappUrl("9000012345", "x"), "https://wa.me/919000012345?text=x");
+});
+
+test("dayPercent places a time on the day bar and stays inside it", () => {
+  assert.equal(dayPercent("14:00", "08:00", "20:00"), 50);
+  assert.equal(dayPercent("06:00", "08:00", "20:00"), 0);
+  assert.equal(dayPercent("23:00", "08:00", "20:00"), 100);
 });

@@ -43,3 +43,9 @@ export function appointmentMessage(clinic, { patient, doctor, date, note }) {
     note.trim() && `Problem: ${note.trim()}`,
   ].filter(Boolean).join("\n");
 }
+
+/** Where "HH:MM" falls between two times, as 0 to 100. */
+export function dayPercent(time, start, end) {
+  const mins = (value) => value.split(":").reduce((h, m) => h * 60 + Number(m), 0);
+  return Math.min(100, Math.max(0, ((mins(time) - mins(start)) / (mins(end) - mins(start))) * 100));
+}
