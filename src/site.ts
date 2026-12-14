@@ -30,8 +30,20 @@ export const CLINIC = {
   ],
 };
 
-// Big home picture: put a file in public/ and write its name here. Empty shows a drawing.
-export const HERO_PHOTO: string = "";
+// Stock photos, linked from Pexels and Unsplash. They are not this clinic or its staff.
+const pexels = (id: number, width: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+
+// Big home picture. Empty shows a drawing.
+export const HERO_PHOTO: string = pexels(39192382, 1600);
+
+// Keyed by the service name above. A service without a photo shows as text only.
+export const SERVICE_PHOTOS: Record<string, string> = {
+  "General check-up": pexels(7579831, 800),
+  "Diabetes and BP care": pexels(39192356, 800),
+  "Child health": "https://images.unsplash.com/photo-1758691463080-30a990ef61bb?fm=jpg&q=60&w=800&auto=format&fit=crop",
+  "Blood tests": pexels(6285358, 800),
+};
 
 // "Website by" line. Fill in your own name and number.
 export const DEVELOPER = { name: "Your web developer", phone: "" };

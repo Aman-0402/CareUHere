@@ -27,9 +27,11 @@ export default function Home() {
 
         <div className="relative min-h-80 sm:min-h-112">
           <div className="absolute inset-0">
-            {HERO_PHOTO
-              ? <img src={`${import.meta.env.BASE_URL}${HERO_PHOTO}`} alt="" className="size-full object-cover" />
-              : <ClinicScene name={CLINIC.name} />}
+            <ClinicScene name={CLINIC.name} />
+            {HERO_PHOTO && (
+              <img src={HERO_PHOTO} alt="A doctor talking with a patient" className="absolute inset-0 size-full object-cover"
+                onError={(e) => e.currentTarget.remove()} />
+            )}
           </div>
         </div>
       </div>
