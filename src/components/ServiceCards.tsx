@@ -1,5 +1,5 @@
 import { PAGES } from "../clinic";
-import { CLINIC, SERVICE_PHOTOS } from "../site";
+import { CLINIC, PHOTO_FOCUS, SERVICE_PHOTOS } from "../site";
 
 const servicesPage = PAGES[1].href;
 // Wide and narrow cards swap sides on each row.
@@ -22,7 +22,7 @@ export default function ServiceCards() {
       <ul className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-12">
         {withPhoto.map(([title, text], i) => (
           <li key={title} className={`relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:p-8 lg:min-h-[28rem] ${spans[i % spans.length]}`}>
-            <img src={SERVICE_PHOTOS[title]} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover"
+            <img src={SERVICE_PHOTOS[title]} alt="" style={{ objectPosition: PHOTO_FOCUS[title] }} loading="lazy" className="absolute inset-0 -z-20 size-full object-cover"
               onError={(e) => e.currentTarget.remove()} />
             <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 via-35% to-transparent to-70%" />
             <h3 className="font-display text-3xl font-bold tracking-tight">{title}</h3>

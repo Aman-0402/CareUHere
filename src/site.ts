@@ -45,5 +45,8 @@ export const SERVICE_PHOTOS: Record<string, string> = {
   "Blood tests": pexels(6285358, 800),
 };
 
+// Where to centre a photo when a card crops it (CSS object-position).
+export const PHOTO_FOCUS: Record<string, string> = { "Diabetes and BP care": "25% center" };
+
 // "Website by" line. Fill in your own name and number.
 export const DEVELOPER = { name: "Your web developer", phone: "" };

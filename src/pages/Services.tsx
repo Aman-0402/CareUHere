@@ -1,4 +1,4 @@
-import { CLINIC, SERVICE_PHOTOS } from "../site";
+import { CLINIC, PHOTO_FOCUS, SERVICE_PHOTOS } from "../site";
 
 export default function Services() {
   return (
@@ -10,7 +10,7 @@ export default function Services() {
               {CLINIC.services.map(([title, text]) => (
                 <li key={title} className="border-t border-line py-4">
                   {SERVICE_PHOTOS[title] && (
-                    <img src={SERVICE_PHOTOS[title]} alt="" loading="lazy" className="mb-3 aspect-[4/3] w-full rounded-2xl object-cover"
+                    <img src={SERVICE_PHOTOS[title]} alt="" style={{ objectPosition: PHOTO_FOCUS[title] }} loading="lazy" className="mb-3 aspect-[4/3] w-full rounded-2xl object-cover"
                       onError={(e) => e.currentTarget.remove()} />
                   )}
                   <h3 className="font-semibold">{title}</h3>

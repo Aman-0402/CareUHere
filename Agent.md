@@ -47,6 +47,7 @@ Pending:
 - Next homepage sections. Redesign of Services, Doctors and Contact pages.
 - Store copies of the stock photos in the repo (now linked from Pexels and Unsplash).
 - ECG and home visit photos.
+- Replace the child health photo with one where the child is clothed.
 - "Website by" name and number in `src/site.ts`.
 - Clinic phone in `src/site.ts`.
 
@@ -57,3 +58,4 @@ Pending:
 - 2026-12-14: Split into four pages, new header and first screen, 1500px layout.
 - 2026-12-14: Linked stock photos on the home first screen and four services.
 - 2026-12-15: Added the large service cards to the home page.
+- 2026-12-15: Checked the live photos and reframed the blood pressure photo.
