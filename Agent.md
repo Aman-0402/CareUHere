@@ -35,7 +35,8 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 Done:
 
 - Separate pages: Home, Services, Doctors, Contact.
-- Homepage section 1: header, first screen with drawn clinic picture, info strip.
+- Homepage section 1: header, first screen with photo, info strip.
+- Homepage section 2: large service cards (`src/components/ServiceCards.tsx`).
 - Open/closed status and weekly timings (India time).
 - Appointment form that sends the details on WhatsApp.
 - Services, doctors, Google Maps directions and emergency note.
@@ -55,3 +56,4 @@ Pending:
 - 2026-12-14: Added the progress section and made the save, commit and push rule explicit.
 - 2026-12-14: Split into four pages, new header and first screen, 1500px layout.
 - 2026-12-14: Linked stock photos on the home first screen and four services.
+- 2026-12-15: Added the large service cards to the home page.
