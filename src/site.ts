@@ -30,5 +30,8 @@ export const CLINIC = {
   ],
 };
 
+// Big home picture: put a file in public/ and write its name here. Empty shows a drawing.
+export const HERO_PHOTO: string = "";
+
 // "Website by" line. Fill in your own name and number.
 export const DEVELOPER = { name: "Your web developer", phone: "" };

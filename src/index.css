@@ -1,13 +1,17 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
+@import "@fontsource-variable/bricolage-grotesque";
 
 @theme {
   --font-sans: "Figtree Variable", system-ui, sans-serif;
-  --color-page: oklch(98% 0.006 250);
-  --color-ink: oklch(25% 0.05 258);
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-page: #f5f8fd;
+  --color-sun: #f5b544;
+  --color-sun-soft: #fff4dc;
+  --color-ink: #10233f;
   --color-muted: oklch(46% 0.03 255);
   --color-line: oklch(90% 0.015 250);
-  --color-accent: oklch(48% 0.17 258);
+  --color-accent: #1f57c3;
   --color-open: oklch(48% 0.12 150);
   --color-closed: oklch(48% 0.14 45);
 }
@@ -28,7 +32,11 @@ body {
 }
 
 @utility wrap {
-  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  @apply mx-auto w-full max-w-[1500px] px-4 sm:px-8;
+}
+
+@utility title {
+  @apply font-display text-4xl font-bold tracking-tight md:text-5xl;
 }
 
 @utility label {
@@ -39,6 +47,7 @@ body {
   @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base font-normal;
 }
 
+@layer components {
 .btn {
   display: inline-flex;
   min-height: 2.75rem;
@@ -46,9 +55,10 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.5rem;
+  border-radius: 999px;
   border: 1px solid var(--color-line);
   background: white;
+  color: var(--color-ink);
   padding: 0 1rem;
   font-weight: 600;
 }
@@ -63,7 +73,37 @@ body {
   color: white;
 }
 
+.btn-lg {
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.btn-sun {
+  border-color: var(--color-sun);
+  background: var(--color-sun);
+}
+
+.btn-ghost {
+  border-color: rgb(255 255 255 / 0.35);
+  background: transparent;
+  color: white;
+}
+
+.nav-link {
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  background: var(--color-page);
+  color: var(--color-accent);
+}
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-sun);
   outline-offset: 2px;
 }

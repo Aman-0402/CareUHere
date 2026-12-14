@@ -1,0 +1,16 @@
+import { time12, whatsappUrl } from "./logic.js";
+import { CLINIC } from "./site";
+
+const base = import.meta.env.BASE_URL;
+
+export const PAGES = [
+  { id: "home", label: "Home", href: base },
+  { id: "services", label: "Services", href: `${base}services/` },
+  { id: "doctors", label: "Doctors", href: `${base}doctors/` },
+  { id: "contact", label: "Contact", href: `${base}contact/` },
+];
+export const BOOK = `${base}contact/#book`;
+export const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.mapQuery)}`;
+export const enquiry = whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about an appointment.`);
+export const sessions = (day: number) =>
+  CLINIC.hours[day]?.map(([from, to]) => `${time12(from)} to ${time12(to)}`).join(", ") || "Closed";
