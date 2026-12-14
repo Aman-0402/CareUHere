@@ -9,7 +9,7 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 
 - Name, phone, address, timings, doctors, services and the "Website by" line: `src/site.ts`.
 - Pages: `src/pages/` (Home, Services, Doctors, Contact), shared header in `src/components/`.
-- Home picture: add a file to `public/` and set `HERO_PHOTO` in `src/site.ts`.
+- Pictures: `HERO_PHOTO` and `SERVICE_PHOTOS` in `src/site.ts`.
 - Logic (open status, WhatsApp message): `src/logic.js`, tested in `test/`.
 - Commands: `npm run dev` (port 5181), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/CareUHere/
@@ -44,7 +44,8 @@ Done:
 Pending:
 
 - Next homepage sections. Redesign of Services, Doctors and Contact pages.
-- Real photos (source to be decided).
+- Store copies of the stock photos in the repo (now linked from Pexels and Unsplash).
+- ECG and home visit photos.
 - "Website by" name and number in `src/site.ts`.
 - Clinic phone in `src/site.ts`.
 
@@ -53,3 +54,4 @@ Pending:
 - First version of the clinic demo. Developer name and phone are still placeholders.
 - 2026-12-14: Added the progress section and made the save, commit and push rule explicit.
 - 2026-12-14: Split into four pages, new header and first screen, 1500px layout.
+- 2026-12-14: Linked stock photos on the home first screen and four services.

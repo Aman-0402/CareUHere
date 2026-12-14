@@ -27,6 +27,7 @@ export default function App({ page }: { page: keyof typeof views }) {
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
             {PAGES.map((p) => <a key={p.id} href={p.href}>{p.label}</a>)}
           </nav>
+          <p>Stock photos from Pexels and Unsplash.</p>
           <p>
             Website by {DEVELOPER.phone
               ? <a className="font-semibold text-accent underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${CLINIC.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a>
