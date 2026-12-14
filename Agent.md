@@ -14,13 +14,29 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 
 ## Rules
 
-- After every change, commit and push to `origin/main` without waiting to be asked.
+- After every change or upgrade, save progress here, then commit and push to `origin/main`
+  without waiting to be asked.
 - No `Co-Authored-By` line or other co-author or tool attribution in commits.
 - Add a log entry below with every change.
 - Keep the "Sample website" banner and `noindex`. No real clinic's or doctor's name, no invented
   reviews, ratings, patient counts or qualifications.
 - This repository is public: no lead data, no secrets.
 
+## Progress
+
+Done:
+
+- Open/closed status and weekly timings (India time).
+- Appointment form that sends the details on WhatsApp.
+- Services, doctors, Google Maps directions and emergency note.
+- Mobile bottom bar (Call shows once a clinic phone is set).
+
+Pending:
+
+- "Website by" name and number in `src/site.ts`.
+- Clinic phone in `src/site.ts`.
+
 ## Log
 
 - First version of the clinic demo. Developer name and phone are still placeholders.
+- 2026-12-14: Added the progress section and made the save, commit and push rule explicit.
