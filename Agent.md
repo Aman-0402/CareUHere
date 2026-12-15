@@ -3,7 +3,8 @@
 ## Goal
 
 CareUHere is a frontend-only sample website for clinics, shown to clinic owners in Bokaro Steel
-City to sell them a website. React, Vite, Tailwind. English. No backend.
+City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in the header, decided
+2026-12-16). No backend.
 
 ## Editing
 
@@ -11,6 +12,10 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 - Pages: `src/pages/` (Home, Services, Doctors, Contact), shared header in `src/components/`.
 - Pictures: `public/photos/*.webp`, named in `HERO_PHOTO` and `SERVICE_PHOTOS` in `src/site.ts`. Each page head image is preloaded in that page's `index.html`: change both together.
 - Logic (open status, WhatsApp message): `src/logic.js`, tested in `test/`.
+- Hindi: every visible text goes through `t()` or `rich()` from `src/i18n.tsx`; the English text is the key
+  and its Hindi is in `src/hi.js`. Words that `logic.js` builds into sentences (days, open status, form
+  errors) are in `src/locale.js`. `test/hi.test.mjs` fails if a `t("...")` text has no Hindi. In dev,
+  `window.__missing` lists any English text shown in Hindi without a translation.
 - Commands: `npm run dev` (port 5181), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/CareUHere/
 
@@ -37,7 +42,8 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 
 Making this site for a real clinic (do not push a real clinic's data to this public repo; work in a copy):
 
-1. `src/site.ts`: `CLINIC` (name, tagline, phone without +91, address, `mapQuery`, `hours`, doctors, services),
+1. `src/site.ts` and `src/hi.js`: add Hindi for every new name, service, note and address in `hi.js`.
+   `CLINIC` (name, tagline, phone without +91, address, `mapQuery`, `hours`, doctors, services),
    `DOCTOR_DETAILS`, `SERVICE_DETAILS`, `DEVELOPER`. Keep the doctor names, qualifications and services
    exactly as the clinic confirms. Nothing invented.
 2. Photos: replace `public/photos/*.webp` (keep the file names or update `HERO_PHOTO` and `SERVICE_PHOTOS`).
@@ -96,6 +102,12 @@ Done:
 - Colour pass: page background warmer (`#f9f8f5`); closing banner (`CallToAction`, Pitch) and the day
   timeline (`DayLine`) are light now (marigold tint, white card) so navy stays for photo heads and the
   footer; open/closed status is a soft green or marigold pill (`--color-open-soft`).
+- Hindi/English switch (header button, shows the other language's name). Choice saved in the browser
+  (`careuhere-lang`); `?lang=hi` or `?lang=en` in the address wins; first visit follows the browser language.
+  All pages, form errors, open status and FAQ switch without a reload; `<html lang>` and the tab title
+  follow. Devanagari font `Noto Sans Devanagari` (self-hosted, loads only when Hindi is shown). The
+  WhatsApp message to the clinic stays English on purpose (one format for the clinic); the form says so
+  in Hindi. Doctor names, services and address have Hindi spellings in `src/hi.js`.
 - All four pages upgraded. `PageHead` takes an optional `photo`.
 - Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
   practices 100. SEO is 63 only because of the deliberate `noindex`.
@@ -139,3 +151,5 @@ Pending:
 - 2026-12-15: Added the "Get a website like this" pitch page (`get-a-website/`): what patients get, what is in the site, 3 steps, WhatsApp button to the developer (hidden until `DEVELOPER` is set). Footer links to it next to "Website by".
 - 2026-12-15: Colour pass: warmer page background, lighter closing banner and day timeline, green "Open now" pill (marigold pill when closed). Less navy overall. Revert with `git revert` if not liked.
 - 2026-12-16: Lighthouse on the colour pass (mobile, production build, second run): Home, Services, Doctors, Contact 100 / 100 / 100. Pitch page was 93 (no image preload); added the hero preload to `get-a-website/index.html`, now 98. Checked Home and Pitch at 390 px: no sideways overflow. Added the New clinic checklist.
+- 2026-12-16: Added the Hindi/English switch: `src/i18n.tsx` (language store, `t`, `rich`), `src/hi.js` (dictionary), `src/locale.js` (days, status and error words for `logic.js`, with a `lang` argument that defaults to English), Devanagari font, Hindi line-height and letter-spacing rules. Tests: 23 pass (Hindi logic, every key has Hindi). Lighthouse (mobile, production build): English and Hindi Home 100 / 100 / 100, Hindi Contact 100 / 100 / 100.
+- 2026-12-16: Stale dev server lock ("Found another Vite dev process ... PID 9704"): that process was a leftover from an earlier session and no longer listened on 5181. Stopped it by PID and started `npm run dev` again.

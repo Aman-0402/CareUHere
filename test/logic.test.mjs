@@ -142,3 +142,22 @@ test("clinicVCard builds a vCard 3.0 with escaped fields and CRLF lines", () => 
 test("clinicVCard leaves out the phone when none is set", () => {
   assert.ok(!clinicVCard({ name: "X", phone: "", address: "A", tagline: "" }).includes("TEL"));
 });
+
+test("Hindi status, hours and sessions use Hindi words and keep the English default", () => {
+  assert.equal(openStatus(hours, { day: 1, time: "10:00" }, "hi").text, "अभी खुला है, 1:00 pm तक");
+  assert.equal(openStatus(hours, { day: 1, time: "14:00" }, "hi").text, "अभी बंद है, 5:00 pm पर खुलेगा");
+  assert.equal(openStatus(hours, { day: 1, time: "21:00" }, "hi").text, "अभी बंद है, बुधवार 9:00 am पर खुलेगा");
+  assert.equal(openStatus(hours, { day: 1, time: "10:00" }).text, "Open now, until 1:00 pm");
+  const g = groupHours({ 1: [["09:00", "13:00"]], 2: [["09:00", "13:00"]], 3: [["09:00", "13:00"]] }, "hi");
+  assert.deepEqual(g.map((x) => [x.label, x.text]).slice(0, 1), [["सोमवार से बुधवार", "9:00 am से 1:00 pm"]]);
+  assert.equal(sessionsFor(hours, 1, "hi")[0].label, "सुबह (9:00 am से 1:00 pm)");
+  assert.equal(sessionsFor(hours, 1, "hi")[1].id, "evening");
+});
+
+test("Hindi validation messages follow the same rules", () => {
+  const ok = { patient: "Ravi", doctor: "Any available doctor", date: "2026-12-16", note: "" };
+  const rules = { today: "2026-12-15", now: { day: 2, time: "10:00" }, hours, doctors: [] };
+  assert.equal(validateAppointment({ ...ok, patient: "" }, { ...rules, lang: "hi" }).patient, "मरीज़ का नाम लिखें।");
+  assert.equal(validateAppointment({ ...ok, patient: "" }, rules).patient, "Enter the patient's name.");
+  assert.equal(validateAppointment({ ...ok, date: "2026-12-17" }, { ...rules, lang: "hi" }).date, "गुरुवार को क्लिनिक बंद रहता है। कोई और दिन चुनें।");
+});

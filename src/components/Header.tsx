@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BOOK, PAGES } from "../clinic";
+import { getLang, setLang, t } from "../i18n";
 import { CLINIC } from "../site";
 
 export function Logo() {
@@ -16,11 +17,22 @@ export function Logo() {
   );
 }
 
+/** Shows the other language's own name, so a reader can always find it. */
+function LanguageSwitch() {
+  const other = getLang() === "hi" ? "en" : "hi";
+  return (
+    <button type="button" className="btn min-h-11 px-4" lang={other} onClick={() => setLang(other)}
+      aria-label={other === "hi" ? "हिन्दी में देखें" : "View in English"}>
+      {other === "hi" ? "हिन्दी" : "English"}
+    </button>
+  );
+}
+
 export default function Header({ page }: { page: string }) {
   const [open, setOpen] = useState(false);
   const links = PAGES.map((p) => (
     <a key={p.id} href={p.href} aria-current={p.id === page ? "page" : undefined} className="nav-link">
-      {p.label}
+      {t(p.label)}
     </a>
   ));
 
@@ -28,13 +40,16 @@ export default function Header({ page }: { page: string }) {
     <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
       <div className="wrap flex min-h-18 items-center justify-between gap-4">
         <Logo />
-        <nav aria-label="Main" className="hidden gap-2 md:flex">{links}</nav>
-        <a className="btn btn-primary hidden md:inline-flex" href={BOOK}>Book appointment</a>
-        <button className="btn size-11 px-0 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label="Menu">
-          {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
-        </button>
+        <nav aria-label={t("Main")} className="hidden gap-2 md:flex">{links}</nav>
+        <div className="flex items-center gap-2">
+          <LanguageSwitch />
+          <a className="btn btn-primary hidden md:inline-flex" href={BOOK}>{t("Book appointment")}</a>
+          <button className="btn size-11 px-0 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={t("Menu")}>
+            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+          </button>
+        </div>
       </div>
-      {open && <nav id="menu" aria-label="Main" className="menu wrap grid gap-1 pb-4 md:hidden">{links}</nav>}
+      {open && <nav id="menu" aria-label={t("Main")} className="menu wrap grid gap-1 pb-4 md:hidden">{links}</nav>}
     </header>
   );
 }

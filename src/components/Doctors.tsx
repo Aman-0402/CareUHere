@@ -1,4 +1,5 @@
 import { PAGES } from "../clinic";
+import { t } from "../i18n";
 import { CLINIC } from "../site";
 
 /** A drawn figure, so no stranger's face is presented as a doctor. */
@@ -30,10 +31,10 @@ export default function Doctors({ heading: Heading = "h3" }: { heading?: "h2" | 
           <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-[2rem] p-8 text-center sm:p-10 sm:flex-row sm:text-left ${i % 2 ? "bg-sun-soft" : "bg-[#e4eefd]"}`}>
             <div className="size-40 shrink-0 overflow-hidden rounded-full sm:size-44"><div className="zoom size-full"><Figure coat={i % 2 ? "#f5b544" : "#1f57c3"} look={LOOKS[i % LOOKS.length]} /></div></div>
             <div>
-              <Heading className="font-display text-3xl font-bold tracking-tight">{d.name}</Heading>
-              <p className="text-lg font-semibold text-accent">{d.role}</p>
-              <p className="mt-2 text-muted">{d.note}</p>
-              <a className="btn btn-primary relative z-10 mt-4" href={`${PAGES[3].href}?doctor=${encodeURIComponent(d.name)}#book`}>Book with this doctor</a>
+              <Heading className="font-display text-3xl font-bold tracking-tight">{t(d.name)}</Heading>
+              <p className="text-lg font-semibold text-accent">{t(d.role)}</p>
+              <p className="mt-2 text-muted">{t(d.note)}</p>
+              <a className="btn btn-primary relative z-10 mt-4" href={`${PAGES[3].href}?doctor=${encodeURIComponent(d.name)}#book`}>{t("Book with this doctor")}</a>
             </div>
           </article>
         </li>

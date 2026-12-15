@@ -3,6 +3,7 @@ import { CallToAction, PageHead } from "../components/Blocks";
 import Photo from "../components/Photo";
 import Steps from "../components/Steps";
 import { PAGES, slug } from "../clinic";
+import { t } from "../i18n";
 import { whatsappUrl } from "../logic.js";
 import { CLINIC, SERVICE_DETAILS, SERVICE_PHOTOS } from "../site";
 
@@ -16,9 +17,9 @@ export default function Services() {
       <PageHead title="What we treat" text="Everyday family care, checks and tests in one place." photo={SERVICE_PHOTOS["General check-up"]} />
 
       <div className="sticky top-18 z-10 mt-4 bg-page/90 backdrop-blur">
-        <nav aria-label="Jump to a service" className="wrap flex gap-2 overflow-x-auto py-3">
+        <nav aria-label={t("Jump to a service")} className="wrap flex gap-2 overflow-x-auto py-3">
           {CLINIC.services.map(([title]) => (
-            <a key={title} href={`#${slug(title)}`} className="btn shrink-0 whitespace-nowrap">{title}</a>
+            <a key={title} href={`#${slug(title)}`} className="btn shrink-0 whitespace-nowrap">{t(title)}</a>
           ))}
         </nav>
       </div>
@@ -35,32 +36,32 @@ export default function Services() {
                     <Photo title={title} />
                     <p className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold shadow-lg">
                       <Stethoscope size={16} className="text-accent" aria-hidden />
-                      {doctor ? `Seen by ${doctor}` : "Any available doctor"}
+                      {doctor ? t("Seen by {doctor}", { doctor: t(doctor) }) : t("Any available doctor")}
                     </p>
                   </div>
                 </div>
 
                 <div data-reveal style={{ "--delay": "0.15s" } as React.CSSProperties}>
-                  <h2 className="title">{title}</h2>
-                  <p className="mt-3 max-w-[40ch] text-xl text-muted">{text}</p>
+                  <h2 className="title">{t(title)}</h2>
+                  <p className="mt-3 max-w-[40ch] text-xl text-muted">{t(text)}</p>
 
-                  <h3 className="mt-6 font-display text-xl font-bold">What we help with</h3>
+                  <h3 className="mt-6 font-display text-xl font-bold">{t("What we help with")}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {covers.map((item) => (
                       <li key={item} className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold">
-                        <Check size={14} className="shrink-0 text-open" aria-hidden />{item}
+                        <Check size={14} className="shrink-0 text-open" aria-hidden />{t(item)}
                       </li>
                     ))}
                   </ul>
 
                   <div className="mt-5 flex gap-3 rounded-2xl bg-sun-soft p-4">
                     <ClipboardList size={22} className="mt-0.5 shrink-0 text-ink" aria-hidden />
-                    <p><strong>Bring with you.</strong> {bring}</p>
+                    <p><strong>{t("Bring with you.")}</strong> {t(bring)}</p>
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a className="btn btn-primary btn-lg" href={book(title, doctor)}>Book {title}</a>
-                    <a className="btn btn-lg" href={ask(title)} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Ask on WhatsApp</a>
+                    <a className="btn btn-primary btn-lg" href={book(title, doctor)}>{t("Book {title}", { title: t(title) })}</a>
+                    <a className="btn btn-lg" href={ask(title)} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("Ask on WhatsApp")}</a>
                   </div>
                 </div>
               </div>

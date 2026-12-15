@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { BOOK, enquiry } from "../clinic";
+import { t } from "../i18n";
 import Heartbeat from "./Heartbeat";
 
 /** Animated headline, one word after another. */
@@ -26,8 +27,8 @@ export function PageHead({ title, text, photo, focus = "60% 30%" }: { title: str
           </div>
         )}
         <div className={`relative px-6 pb-8 sm:px-12 ${photo ? "pt-2 lg:w-[55%] lg:py-14" : "pt-12 sm:pt-20"}`}>
-          <h1 className="max-w-[16ch] font-display text-[clamp(2.5rem,1.4rem+3.4vw,4.75rem)] leading-[1.02] font-bold tracking-tight text-balance"><Words text={title} /></h1>
-          <p className="rise mt-4 max-w-[44ch] text-lg text-white/85 sm:text-xl" style={{ "--delay": "0.35s" } as React.CSSProperties}>{text}</p>
+          <h1 className="max-w-[16ch] font-display text-[clamp(2.5rem,1.4rem+3.4vw,4.75rem)] leading-[1.02] font-bold tracking-tight text-balance"><Words text={t(title)} /></h1>
+          <p className="rise mt-4 max-w-[44ch] text-lg text-white/85 sm:text-xl" style={{ "--delay": "0.35s" } as React.CSSProperties}>{t(text)}</p>
           {!photo && <Heartbeat className="mt-8 text-sun" />}
         </div>
       </div>
@@ -39,11 +40,11 @@ export function CallToAction() {
   return (
     <section className="wrap py-14">
       <div data-reveal className="rounded-[2rem] bg-sun-soft px-6 py-12 text-center sm:py-16">
-        <h2 className="title text-balance">Not feeling well? Send us a message.</h2>
+        <h2 className="title text-balance">{t("Not feeling well? Send us a message.")}</h2>
         <Heartbeat className="mx-auto mt-6 max-w-3xl text-accent" />
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a className="btn btn-primary btn-lg" href={BOOK}>Book appointment</a>
-          <a className="btn btn-lg" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />WhatsApp us</a>
+          <a className="btn btn-primary btn-lg" href={BOOK}>{t("Book appointment")}</a>
+          <a className="btn btn-lg" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("WhatsApp us")}</a>
         </div>
       </div>
     </section>

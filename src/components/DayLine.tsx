@@ -1,4 +1,5 @@
-import { DAYS, dayPercent, openStatus, time12 } from "../logic.js";
+import { dayName, getLang } from "../i18n";
+import { dayPercent, openStatus, time12 } from "../logic.js";
 import { sessions } from "../clinic";
 import { useNow } from "../motion";
 import { CLINIC } from "../site";
@@ -10,7 +11,7 @@ const at = (time: string) => dayPercent(time, START, END);
 /** Today's opening hours on one bar, with a marker for the time right now. */
 export default function DayLine() {
   const now = useNow();
-  const status = openStatus(CLINIC.hours, now);
+  const status = openStatus(CLINIC.hours, now, getLang());
   const today = CLINIC.hours[now.day] ?? [];
 
   return (
@@ -18,7 +19,7 @@ export default function DayLine() {
       <p className={`inline-flex items-center gap-3 rounded-full px-5 py-2 font-display text-2xl font-bold sm:text-3xl ${status.open ? "bg-open-soft text-open" : "bg-sun-soft text-closed"}`}>
         <span className="live-dot size-3 shrink-0 rounded-full bg-current" aria-hidden />{status.text}
       </p>
-      <p className="mt-2 text-muted">{DAYS[now.day]}: {sessions(now.day)}</p>
+      <p className="mt-2 text-muted">{dayName(now.day)}: {sessions(now.day)}</p>
       <div className="relative mt-12 h-4 rounded-full bg-ink/10" aria-hidden>
         {today.map(([from, to]) => (
           <span key={from} className="absolute inset-y-0 rounded-full bg-sun" style={{ left: `${at(from)}%`, width: `${at(to) - at(from)}%` }} />

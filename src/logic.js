@@ -1,4 +1,6 @@
-export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+import { LOCALE, loc } from "./locale.js";
+
+export const DAYS = LOCALE.en.days;
 
 /** "17:00" -> "5:00 pm" */
 export function time12(value) {
@@ -16,19 +18,20 @@ export function indiaNow(date = new Date()) {
   return { day: DAYS.indexOf(parts.weekday), time: `${parts.hour}:${parts.minute}` };
 }
 
-export function openStatus(hours, { day, time }) {
+export function openStatus(hours, { day, time }, lang = "en") {
+  const L = loc(lang);
   const today = hours[day] ?? [];
   const current = today.find(([from, to]) => time >= from && time < to);
-  if (current) return { open: true, text: `Open now, until ${time12(current[1])}` };
+  if (current) return { open: true, text: L.openUntil(time12(current[1])) };
   const later = today.find(([from]) => time < from);
-  if (later) return { open: false, text: `Closed now, opens ${time12(later[0])}` };
+  if (later) return { open: false, text: L.opensAt("", time12(later[0])) };
   for (let i = 1; i <= 7; i++) {
     const next = (day + i) % 7;
     if (hours[next]?.length) {
-      return { open: false, text: `Closed now, opens ${i === 1 ? "tomorrow" : DAYS[next]} ${time12(hours[next][0][0])}` };
+      return { open: false, text: L.opensAt(i === 1 ? L.tomorrow : L.days[next], time12(hours[next][0][0])) };
     }
   }
-  return { open: false, text: "Closed" };
+  return { open: false, text: L.closed === "Closed" ? "Closed" : L.closed };
 }
 
 export const whatsappUrl = (phone, text) =>
@@ -65,8 +68,9 @@ export function startDate(asked, today) {
 }
 
 /** Opening times for the whole week, Monday first, with days that share the same times joined. */
-export function groupHours(hours) {
-  const text = (day) => hours[day]?.map(([from, to]) => `${time12(from)} to ${time12(to)}`).join(", ") || "Closed";
+export function groupHours(hours, lang = "en") {
+  const L = loc(lang);
+  const text = (day) => hours[day]?.map(([from, to]) => `${time12(from)} ${L.to} ${time12(to)}`).join(", ") || L.closed;
   const groups = [];
   for (const day of [1, 2, 3, 4, 5, 6, 0]) {
     const last = groups[groups.length - 1];
@@ -75,7 +79,7 @@ export function groupHours(hours) {
   }
   return groups.map(({ days, text }) => {
     const [first, last] = [days[0], days[days.length - 1]];
-    const label = days.length === 1 ? DAYS[first] : days.length === 2 ? `${DAYS[first]} and ${DAYS[last]}` : `${DAYS[first]} to ${DAYS[last]}`;
+    const label = days.length === 1 ? L.days[first] : days.length === 2 ? L.twoDays(L.days[first], L.days[last]) : L.dayRange(L.days[first], L.days[last]);
     return { days, label, text };
   });
 }
@@ -86,45 +90,48 @@ const addDays = (date, days) => new Date(Date.parse(date) + days * 86_400_000).t
  * Problems with an appointment request, by field. Empty when it is fine.
  * @returns {Record<string, string>}
  */
-export function validateAppointment({ patient, doctor, date, note, session = "any" }, { today, now, hours, doctors }) {
+export function validateAppointment({ patient, doctor, date, note, session = "any" }, { today, now, hours, doctors, lang = "en" }) {
+  const E = loc(lang).errors;
+  const L = loc(lang);
   const errors = {};
 
   const name = patient.trim();
-  if (!name) errors.patient = "Enter the patient's name.";
-  else if (name.length < 2) errors.patient = "The name is too short.";
-  else if (name.length > 60) errors.patient = "Keep the name to 60 letters or fewer.";
-  else if (!/^\p{L}[\p{L}\p{M}\s.'-]*$/u.test(name)) errors.patient = "Use letters only. Spaces, dots, apostrophes and hyphens are fine.";
+  if (!name) errors.patient = E.nameMissing;
+  else if (name.length < 2) errors.patient = E.nameShort;
+  else if (name.length > 60) errors.patient = E.nameLong;
+  else if (!/^\p{L}[\p{L}\p{M}\s.'-]*$/u.test(name)) errors.patient = E.nameLetters;
 
-  if (doctor !== "Any available doctor" && !doctors.includes(doctor)) errors.doctor = "Choose a doctor from the list.";
+  if (doctor !== "Any available doctor" && !doctors.includes(doctor)) errors.doctor = E.doctor;
 
   const real = !Number.isNaN(Date.parse(date)) && new Date(Date.parse(date)).toISOString().slice(0, 10) === date;
-  if (!real) errors.date = "Choose a date.";
-  else if (date < today) errors.date = "Choose today or a later date.";
-  else if (date > addDays(today, 60)) errors.date = "Bookings open up to 60 days ahead.";
+  if (!real) errors.date = E.dateMissing;
+  else if (date < today) errors.date = E.datePast;
+  else if (date > addDays(today, 60)) errors.date = E.dateFar;
   else {
     const day = new Date(Date.parse(date)).getUTCDay();
     const sessions = hours[day] ?? [];
-    if (!sessions.length) errors.date = `The clinic is closed on ${DAYS[day]}s. Choose another day.`;
-    else if (date === today && now.time >= sessions[sessions.length - 1][1]) errors.date = "The clinic is closed for today. Choose another day.";
+    if (!sessions.length) errors.date = E.dateClosedDay(L.days[day]);
+    else if (date === today && now.time >= sessions[sessions.length - 1][1]) errors.date = E.dateClosedToday;
   }
 
-  if (!["any", "morning", "evening"].includes(session)) errors.session = "Choose a time from the list.";
+  if (!["any", "morning", "evening"].includes(session)) errors.session = E.session;
   else if (session !== "any" && !errors.date) {
     const day = new Date(Date.parse(date)).getUTCDay();
-    const chosen = sessionsFor(hours, day).find((x) => x.id === session);
-    if (!chosen) errors.session = `The clinic has no ${session} session on ${DAYS[day]}s. Choose another time or day.`;
-    else if (date === today && now.time >= chosen.to) errors.session = `The ${session} session has ended for today. Choose another time.`;
+    const chosen = sessionsFor(hours, day, "en").find((x) => x.id === session);
+    if (!chosen) errors.session = E.sessionNone(L.inSentence[session], L.days[day]);
+    else if (date === today && now.time >= chosen.to) errors.session = E.sessionEnded(L.inSentence[session]);
   }
 
-  if (note.length > 300) errors.note = "Keep it to 300 characters or fewer.";
+  if (note.length > 300) errors.note = E.note;
   return errors;
 }
 
 /** The morning and evening sessions of one weekday, named for the booking form. */
-export function sessionsFor(hours, day) {
+export function sessionsFor(hours, day, lang = "en") {
+  const L = loc(lang);
   return (hours[day] ?? []).map(([from, to]) => {
     const id = from < "12:00" ? "morning" : "evening";
-    return { id, from, to, label: `${id === "morning" ? "Morning" : "Evening"} (${time12(from)} to ${time12(to)})` };
+    return { id, from, to, label: `${id === "morning" ? L.morning : L.evening} (${time12(from)} ${L.to} ${time12(to)})` };
   });
 }
 

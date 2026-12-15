@@ -1,5 +1,6 @@
 import { Check, Gauge, MessageCircle, ArrowRight, Smartphone, Clock, ShieldCheck, Share2 } from "lucide-react";
 import { PageHead } from "../components/Blocks";
+import { t } from "../i18n";
 import { whatsappUrl } from "../logic.js";
 import { CLINIC, DEVELOPER, HERO_PHOTO } from "../site";
 
@@ -33,13 +34,13 @@ export default function Pitch() {
       <PageHead title="A website like this for your clinic" text="Patients find your hours, see your doctors and book on WhatsApp, all from their phone." photo={HERO_PHOTO} focus="70% 30%" />
 
       <section className="wrap py-14" aria-labelledby="feat-title">
-        <h2 id="feat-title" data-reveal className="title mb-8">What your patients get</h2>
+        <h2 id="feat-title" data-reveal className="title mb-8">{t("What your patients get")}</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(([Icon, title, text]) => (
             <li key={title} data-reveal className="rounded-3xl border border-line bg-white p-6">
               <Icon size={26} className="text-accent" aria-hidden />
-              <h3 className="mt-4 font-display text-xl font-bold">{title}</h3>
-              <p className="mt-2 text-muted">{text}</p>
+              <h3 className="mt-4 font-display text-xl font-bold">{t(title)}</h3>
+              <p className="mt-2 text-muted">{t(text)}</p>
             </li>
           ))}
         </ul>
@@ -47,23 +48,23 @@ export default function Pitch() {
 
       <section className="wrap py-10" aria-labelledby="gets-title">
         <div data-reveal className="grid gap-8 rounded-[2rem] bg-sun-soft p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
-          <h2 id="gets-title" className="title text-balance">What is in your website</h2>
+          <h2 id="gets-title" className="title text-balance">{t("What is in your website")}</h2>
           <ul className="grid gap-3">
             {GETS.map((g) => (
-              <li key={g} className="flex gap-3 text-lg"><Check size={22} className="mt-1 shrink-0 text-accent" aria-hidden />{g}</li>
+              <li key={g} className="flex gap-3 text-lg"><Check size={22} className="mt-1 shrink-0 text-accent" aria-hidden />{t(g)}</li>
             ))}
           </ul>
         </div>
       </section>
 
       <section className="wrap py-14" aria-labelledby="steps-title">
-        <h2 id="steps-title" data-reveal className="title mb-8">How it works</h2>
+        <h2 id="steps-title" data-reveal className="title mb-8">{t("How it works")}</h2>
         <ol className="grid gap-4 sm:grid-cols-3">
           {STEPS.map(([title, text], i) => (
             <li key={title} data-reveal className="rounded-3xl border border-line bg-white p-6">
               <span className="grid size-10 place-items-center rounded-full bg-ink font-display font-bold text-white">{i + 1}</span>
-              <h3 className="mt-4 font-display text-xl font-bold">{title}</h3>
-              <p className="mt-2 text-muted">{text}</p>
+              <h3 className="mt-4 font-display text-xl font-bold">{t(title)}</h3>
+              <p className="mt-2 text-muted">{t(text)}</p>
             </li>
           ))}
         </ol>
@@ -71,11 +72,11 @@ export default function Pitch() {
 
       <section className="wrap pb-14">
         <div data-reveal className="rounded-[2rem] bg-sun-soft px-6 py-12 text-center sm:py-16">
-          <h2 className="title text-balance">Want this for your clinic?</h2>
-          <p className="mx-auto mt-3 max-w-[46ch] text-lg text-muted">{ask ? "Look through the pages first, then send a message." : "Look through the pages and see how it feels on your phone."}</p>
+          <h2 className="title text-balance">{t("Want this for your clinic?")}</h2>
+          <p className="mx-auto mt-3 max-w-[46ch] text-lg text-muted">{ask ? t("Look through the pages first, then send a message.") : t("Look through the pages and see how it feels on your phone.")}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {ask && <a className="btn btn-primary btn-lg" href={ask} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Message on WhatsApp</a>}
-            <a className="btn btn-lg" href={import.meta.env.BASE_URL}>See the website<ArrowRight size={20} aria-hidden /></a>
+            {ask && <a className="btn btn-primary btn-lg" href={ask} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("Message on WhatsApp")}</a>}
+            <a className="btn btn-lg" href={import.meta.env.BASE_URL}>{t("See the website")}<ArrowRight size={20} aria-hidden /></a>
           </div>
         </div>
       </section>
