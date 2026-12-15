@@ -14,3 +14,6 @@ export const directions = `https://www.google.com/maps/search/?api=1&query=${enc
 export const enquiry = whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about an appointment.`);
 export const sessions = (day: number) =>
   CLINIC.hours[day]?.map(([from, to]) => `${time12(from)} to ${time12(to)}`).join(", ") || "Closed";
+
+/** "Diabetes and BP care" -> "diabetes-and-bp-care", the section id on the Services page. */
+export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");

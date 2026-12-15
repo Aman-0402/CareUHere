@@ -2,12 +2,12 @@ import { PAGES } from "../clinic";
 import { CLINIC } from "../site";
 
 /** A drawn figure, so no stranger's face is presented as a doctor. */
-const LOOKS = [
+export const LOOKS = [
   { skin: "#c98e66", hair: "#1d2b45" },
   { skin: "#a8714b", hair: "#3a2a22" },
 ];
 
-function Figure({ coat, look }: { coat: string; look: { skin: string; hair: string } }) {
+export function Figure({ coat, look }: { coat: string; look: { skin: string; hair: string } }) {
   return (
     <svg viewBox="0 0 240 240" className="size-full" aria-hidden>
       <circle cx="120" cy="120" r="120" fill={coat} />

@@ -2,11 +2,10 @@ import { Check, ClipboardList, MessageCircle, Stethoscope } from "lucide-react";
 import { CallToAction, PageHead } from "../components/Blocks";
 import Photo from "../components/Photo";
 import Steps from "../components/Steps";
-import { PAGES } from "../clinic";
+import { PAGES, slug } from "../clinic";
 import { whatsappUrl } from "../logic.js";
 import { CLINIC, SERVICE_DETAILS, SERVICE_PHOTOS } from "../site";
 
-const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const book = (title: string, doctor?: string) =>
   `${PAGES[3].href}?${doctor ? `doctor=${encodeURIComponent(doctor)}&` : ""}note=${encodeURIComponent(title)}#book`;
 const ask = (title: string) => whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about ${title}.`);

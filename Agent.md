@@ -52,6 +52,9 @@ Done:
   form's problem box with the service (`?note=`).
 - Services rows: tinted panels with a "What we help with" list, "Bring with you" tip, the doctor who
   sees it, and a WhatsApp question button. Text lives in `SERVICE_DETAILS` in `src/site.ts`.
+- Doctors page: one large panel per doctor (`DoctorPanels`) with what they see patients for
+  (`DOCTOR_DETAILS` in `src/site.ts`), their services (from `SERVICE_DETAILS`), Book and Ask on
+  WhatsApp buttons. Home keeps the compact cards (`Doctors`).
 - Doctors upgrade: photo page head, bigger cards with two different drawn figures, "Not sure who
   to see?" block, headed hours section.
 - Contact upgrade: photo page head, blue message preview that stays in view, identical days
@@ -90,3 +93,4 @@ Pending:
 - 2026-12-15: Lighthouse varies on the first run after a server starts (Contact 94 then 100). Run it twice and use the second.
 - 2026-12-15: Set the clinic phone (9852104967): Call buttons now show, WhatsApp goes to that number, Call link on the Contact page. Removed the scroll progress bar.
 - 2026-12-15: Services page made more detailed: each service has a panel with what it covers, what to bring, who sees it, Book and Ask on WhatsApp buttons (`SERVICE_DETAILS`).
+- 2026-12-15: Doctors page made more detailed the same way as Services: large panels, "Sees patients for", linked services, Ask on WhatsApp. `slug` moved to `src/clinic.ts`.

@@ -1,0 +1,67 @@
+import { Check, MessageCircle } from "lucide-react";
+import { PAGES, slug } from "../clinic";
+import { whatsappUrl } from "../logic.js";
+import { CLINIC, DOCTOR_DETAILS, SERVICE_DETAILS } from "../site";
+import { Figure, LOOKS } from "./Doctors";
+import Heartbeat from "./Heartbeat";
+
+const book = (doctor: string) => `${PAGES[3].href}?doctor=${encodeURIComponent(doctor)}#book`;
+const ask = (doctor: string) => whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about seeing ${doctor}.`);
+
+/** One large panel per doctor, for the Doctors page. */
+export default function DoctorPanels() {
+  return (
+    <div className="grid gap-8 lg:gap-12">
+      {CLINIC.doctors.map((d, i) => {
+        const services = CLINIC.services.map(([title]) => title).filter((title) => SERVICE_DETAILS[title]?.doctor === d.name);
+        const blue = i % 2 === 0;
+        return (
+          <article key={d.name} className={`rounded-[2rem] p-4 sm:p-6 lg:p-8 ${blue ? "border border-line bg-white" : "bg-[#e9f0fc]"}`}>
+            <div className="grid items-center gap-6 md:grid-cols-[5fr_6fr] md:gap-10">
+              <div data-reveal className={i % 2 ? "md:order-2" : ""}>
+                <div data-glow className={`relative isolate grid aspect-[5/4] place-items-center overflow-hidden rounded-3xl ${blue ? "bg-accent" : "bg-sun"}`}>
+                  <div className="zoom size-48 overflow-hidden rounded-full ring-8 ring-white/40 sm:size-60">
+                    <Figure coat={blue ? "#10233f" : "#1f57c3"} look={LOOKS[i % LOOKS.length]} />
+                  </div>
+                  <Heartbeat className={`absolute inset-x-6 bottom-4 -z-10 h-12 ${blue ? "text-white/40" : "text-ink/25"}`} />
+                  <p className="absolute bottom-4 left-4 z-10 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold shadow-lg">{d.role}</p>
+                </div>
+              </div>
+
+              <div data-reveal style={{ "--delay": "0.15s" } as React.CSSProperties}>
+                <h2 className="title">{d.name}</h2>
+                <p className="mt-1 text-xl font-semibold text-accent">{d.role}</p>
+                <p className="mt-3 max-w-[44ch] text-xl text-muted">{d.note}</p>
+
+                <h3 className="mt-6 font-display text-xl font-bold">Sees patients for</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {DOCTOR_DETAILS[d.name].covers.map((item) => (
+                    <li key={item} className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold">
+                      <Check size={14} className="shrink-0 text-open" aria-hidden />{item}
+                    </li>
+                  ))}
+                </ul>
+
+                {services.length > 0 && (
+                  <>
+                    <h3 className="mt-6 font-display text-xl font-bold">Services with this doctor</h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {services.map((title) => (
+                        <li key={title}><a className="btn min-h-10 px-4 text-sm" href={`${PAGES[1].href}#${slug(title)}`}>{title}</a></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a className="btn btn-primary btn-lg" href={book(d.name)}>Book with this doctor</a>
+                  <a className="btn btn-lg" href={ask(d.name)} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Ask on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}

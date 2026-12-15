@@ -47,6 +47,12 @@ export const SERVICE_PHOTOS: Record<string, string> = {
   "Home visit": photo("home-visit"),
 };
 
+// What each doctor sees patients for, keyed by the doctor's name above.
+export const DOCTOR_DETAILS: Record<string, { covers: string[] }> = {
+  "Dr. Ira Sengar": { covers: ["Fever and infections", "Sugar", "Blood pressure", "Family health"] },
+  "Dr. Kabir Ahlawat": { covers: ["Vaccination", "Growth checks", "Childhood illness"] },
+};
+
 // More about each service, keyed by the service name above. `doctor` must match a doctor's name.
 export const SERVICE_DETAILS: Record<string, { covers: string[]; bring: string; doctor?: string }> = {
   "General check-up": {
