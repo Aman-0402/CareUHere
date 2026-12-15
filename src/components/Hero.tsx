@@ -18,7 +18,7 @@ function QuickBook() {
     <form action={BOOK} method="get" aria-label="Start a booking"
       className="rise relative mx-3 -mt-10 grid gap-4 rounded-3xl border border-line bg-white p-5 shadow-xl shadow-ink/10 sm:mx-8 sm:p-6 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_auto] xl:items-end" style={delay(0.6)}>
       <div className="self-center">
-        <p className={`flex items-center gap-3 font-display text-xl font-bold ${status.open ? "text-open" : "text-closed"}`}>
+        <p className={`inline-flex items-center gap-3 rounded-2xl px-4 py-1.5 font-display text-xl font-bold ${status.open ? "bg-open-soft text-open" : "bg-sun-soft text-closed"}`}>
           <span className="live-dot size-2.5 shrink-0 rounded-full bg-current" aria-hidden />{status.text}
         </p>
         <p className="mt-1 text-sm text-muted">{DAYS[now.day]}: {sessions(now.day)}</p>

@@ -70,12 +70,12 @@ export default function Pitch() {
       </section>
 
       <section className="wrap pb-14">
-        <div data-reveal className="rounded-[2rem] bg-ink px-6 py-12 text-center text-white sm:py-16">
+        <div data-reveal className="rounded-[2rem] bg-sun-soft px-6 py-12 text-center sm:py-16">
           <h2 className="title text-balance">Want this for your clinic?</h2>
-          <p className="mx-auto mt-3 max-w-[46ch] text-lg text-white/85">{ask ? "Look through the pages first, then send a message." : "Look through the pages and see how it feels on your phone."}</p>
+          <p className="mx-auto mt-3 max-w-[46ch] text-lg text-muted">{ask ? "Look through the pages first, then send a message." : "Look through the pages and see how it feels on your phone."}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {ask && <a className="btn btn-sun btn-lg" href={ask} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Message on WhatsApp</a>}
-            <a className="btn btn-ghost btn-lg" href={import.meta.env.BASE_URL}>See the website<ArrowRight size={20} aria-hidden /></a>
+            {ask && <a className="btn btn-primary btn-lg" href={ask} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Message on WhatsApp</a>}
+            <a className="btn btn-lg" href={import.meta.env.BASE_URL}>See the website<ArrowRight size={20} aria-hidden /></a>
           </div>
         </div>
       </section>
