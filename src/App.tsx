@@ -25,8 +25,9 @@ export default function App({ page }: { page: keyof typeof views }) {
 
   return (
     <>
+      <a href="#main" className="btn btn-primary fixed top-3 left-3 z-50 -translate-y-20 focus:translate-y-0">Skip to content</a>
       <Header page={page} />
-      <main className="overflow-x-clip"><Page /></main>
+      <main id="main" tabIndex={-1} className="overflow-x-clip outline-none"><Page /></main>
 
       <Footer />
 
