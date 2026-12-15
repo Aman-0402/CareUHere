@@ -4,7 +4,7 @@ import { PHOTO_FOCUS, SERVICE_PHOTOS } from "../site";
 export default function Photo({ title, className = "" }: { title: string; className?: string }) {
   if (!SERVICE_PHOTOS[title]) return null;
   return (
-    <img src={SERVICE_PHOTOS[title]} alt="" loading="lazy" style={{ objectPosition: PHOTO_FOCUS[title] }}
+    <img src={SERVICE_PHOTOS[title]} alt="" loading="lazy" decoding="async" style={{ objectPosition: PHOTO_FOCUS[title] }}
       className={`zoom size-full object-cover ${className}`} onError={(e) => e.currentTarget.remove()} />
   );
 }

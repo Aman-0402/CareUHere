@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appointmentMessage, dayPercent, groupHours, indiaDate, indiaNow, openStatus, startDate, whatsappUrl } from "../src/logic.js";
+import { appointmentMessage, dayPercent, groupHours, indiaDate, indiaNow, openStatus, startDate, validateAppointment, whatsappUrl } from "../src/logic.js";
 
 const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
 
@@ -50,4 +50,51 @@ test("groupHours joins days that share the same timings", () => {
     { days: [0], label: "Sunday", text: "10:00 am to 1:00 pm" },
   ]);
   assert.equal(groupHours({ 1: [["09:00", "10:00"]], 2: [["09:00", "10:00"]] })[0].label, "Monday and Tuesday");
+});
+
+const rules = {
+  today: "2026-12-15", // a Tuesday
+  now: { day: 2, time: "10:00" },
+  hours: { 1: [["09:00", "13:00"]], 2: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] },
+  doctors: ["Dr. Ira Sengar"],
+};
+const good = { patient: "Ravi Kumar", doctor: "Any available doctor", date: "2026-12-16", note: "" };
+const check = (change, over = {}) => validateAppointment({ ...good, ...change }, { ...rules, ...over });
+
+test("validateAppointment accepts a good request", () => {
+  assert.deepEqual(check({}), {});
+  assert.deepEqual(check({ patient: "  Anita D'Souza-Rao  ", doctor: "Dr. Ira Sengar", date: "2026-12-15" }), {});
+  assert.deepEqual(check({ patient: "रवि कुमार" }), {});
+});
+
+test("validateAppointment checks the patient name", () => {
+  assert.equal(check({ patient: "   " }).patient, "Enter the patient's name.");
+  assert.equal(check({ patient: "R" }).patient, "The name is too short.");
+  assert.equal(check({ patient: "A".repeat(61) }).patient, "Keep the name to 60 letters or fewer.");
+  assert.match(check({ patient: "Ravi 123" }).patient, /letters/);
+  assert.match(check({ patient: "<b>Ravi</b>" }).patient, /letters/);
+});
+
+test("validateAppointment checks the doctor", () => {
+  assert.equal(check({ doctor: "Dr. Nobody" }).doctor, "Choose a doctor from the list.");
+});
+
+test("validateAppointment checks the date", () => {
+  assert.equal(check({ date: "" }).date, "Choose a date.");
+  assert.equal(check({ date: "2026-02-30" }).date, "Choose a date.");
+  assert.equal(check({ date: "2026-12-14" }).date, "Choose today or a later date.");
+  assert.equal(check({ date: "2027-03-01" }).date, "Bookings open up to 60 days ahead.");
+  assert.equal(check({ date: "2026-12-17" }).date, "The clinic is closed on Thursdays. Choose another day.");
+  assert.equal(check({ date: "2026-12-15" }, { now: { day: 2, time: "21:00" } }).date, "The clinic is closed for today. Choose another day.");
+  assert.deepEqual(check({ date: "2026-12-15" }, { now: { day: 2, time: "14:00" } }), {});
+});
+
+test("validateAppointment limits the note", () => {
+  assert.equal(check({ note: "x".repeat(300) }).note, undefined);
+  assert.equal(check({ note: "x".repeat(301) }).note, "Keep it to 300 characters or fewer.");
+});
+
+test("appointmentMessage tidies spaces and hidden characters", () => {
+  const text = appointmentMessage("CareUHere", { patient: "Ravi   Kumar", doctor: "Any", date: "2026-12-20", note: "cough\u0007  and   fever" });
+  assert.equal(text, "Appointment request for CareUHere\nPatient: Ravi Kumar\nDoctor: Any\nPreferred date: 20-12-2026\nProblem: cough and fever");
 });

@@ -41,7 +41,9 @@ Done:
 - Animations in `src/motion.css` and `src/motion.ts`: heartbeat line, scroll reveals, card glow,
   moving service strip, live day timeline, page transitions, hero photo zoom on scroll (`.hero-zoom`),
   card tilt toward the mouse (`data-glow` cards). All stop for reduced motion.
-- Booking form with live WhatsApp message preview and doctor preselect.
+- Booking form with live WhatsApp message preview and doctor preselect. Checked by
+  `validateAppointment` in `src/logic.js` (name, doctor, date, closed days, note length); errors show
+  under each field after leaving it or on send, and the first bad field gets focus.
 - Mobile bottom bar (Call shows once a clinic phone is set).
 - Home upgrade pass 1: photo-led first screen, quick booking strip (doctor and date go to the
   contact form through `?doctor=` and `?date=`), "When and where" section with address and 112.
@@ -81,3 +83,5 @@ Pending:
 - 2026-12-15: Added hero photo zoom on scroll and card tilt. CSS and a few lines in `motion.ts`, no new package. Both off for reduced motion; tilt is mouse only.
 - 2026-12-15: New ECG photo (Pexels 8460089): a patient with electrodes next to an ECG machine. Replaces the blood pressure monitor picture.
 - 2026-12-15: Fixed `#section` links (for example `services/#ecg`, `contact/#book`) not jumping on a fresh page load: `App` now scrolls to the section once the page is drawn.
+- 2026-12-15: Form validation: `validateAppointment` (with tests), inline errors, focus on the first bad field, sent message with a fallback link, cleaned message text. Contact map now loads only after "Show map" (lazy and private). Fixed a long note stretching the preview bubble and squeezing the form. Photos decode async.
+- 2026-12-15: Lighthouse varies on the first run after a server starts (Contact 94 then 100). Run it twice and use the second.

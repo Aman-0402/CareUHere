@@ -34,13 +34,16 @@ export function openStatus(hours, { day, time }) {
 export const whatsappUrl = (phone, text) =>
   `https://wa.me/${phone ? `91${phone}` : ""}?text=${encodeURIComponent(text)}`;
 
+/** Hidden control characters out, runs of spaces made single. */
+const clean = (text) => text.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").replace(/[ \t]+/g, " ").trim();
+
 export function appointmentMessage(clinic, { patient, doctor, date, note }) {
   return [
     `Appointment request for ${clinic}`,
-    `Patient: ${patient.trim()}`,
+    `Patient: ${clean(patient)}`,
     `Doctor: ${doctor}`,
     `Preferred date: ${date.split("-").reverse().join("-")}`,
-    note.trim() && `Problem: ${note.trim()}`,
+    clean(note) && `Problem: ${clean(note)}`,
   ].filter(Boolean).join("\n");
 }
 
@@ -74,4 +77,36 @@ export function groupHours(hours) {
     const label = days.length === 1 ? DAYS[first] : days.length === 2 ? `${DAYS[first]} and ${DAYS[last]}` : `${DAYS[first]} to ${DAYS[last]}`;
     return { days, label, text };
   });
+}
+
+const addDays = (date, days) => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * Problems with an appointment request, by field. Empty when it is fine.
+ * @returns {Record<string, string>}
+ */
+export function validateAppointment({ patient, doctor, date, note }, { today, now, hours, doctors }) {
+  const errors = {};
+
+  const name = patient.trim();
+  if (!name) errors.patient = "Enter the patient's name.";
+  else if (name.length < 2) errors.patient = "The name is too short.";
+  else if (name.length > 60) errors.patient = "Keep the name to 60 letters or fewer.";
+  else if (!/^\p{L}[\p{L}\p{M}\s.'-]*$/u.test(name)) errors.patient = "Use letters only. Spaces, dots, apostrophes and hyphens are fine.";
+
+  if (doctor !== "Any available doctor" && !doctors.includes(doctor)) errors.doctor = "Choose a doctor from the list.";
+
+  const real = !Number.isNaN(Date.parse(date)) && new Date(Date.parse(date)).toISOString().slice(0, 10) === date;
+  if (!real) errors.date = "Choose a date.";
+  else if (date < today) errors.date = "Choose today or a later date.";
+  else if (date > addDays(today, 60)) errors.date = "Bookings open up to 60 days ahead.";
+  else {
+    const day = new Date(Date.parse(date)).getUTCDay();
+    const sessions = hours[day] ?? [];
+    if (!sessions.length) errors.date = `The clinic is closed on ${DAYS[day]}s. Choose another day.`;
+    else if (date === today && now.time >= sessions[sessions.length - 1][1]) errors.date = "The clinic is closed for today. Choose another day.";
+  }
+
+  if (note.length > 300) errors.note = "Keep it to 300 characters or fewer.";
+  return errors;
 }
