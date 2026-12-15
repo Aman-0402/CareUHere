@@ -2,10 +2,10 @@ import { useState, type FormEvent } from "react";
 import { MapPin, MessageCircle } from "lucide-react";
 import { PageHead } from "../components/Blocks";
 import DayLine from "../components/DayLine";
-import { directions, sessions } from "../clinic";
-import { DAYS, appointmentMessage, indiaDate, startDate, whatsappUrl } from "../logic.js";
+import { directions } from "../clinic";
+import { appointmentMessage, groupHours, indiaDate, startDate, whatsappUrl } from "../logic.js";
 import { useNow } from "../motion";
-import { CLINIC } from "../site";
+import { CLINIC, SERVICE_PHOTOS } from "../site";
 
 function Appointment() {
   const today = indiaDate();
@@ -22,6 +22,7 @@ function Appointment() {
     onChange: (e: { target: { value: string } }) => setForm({ ...form, [name]: e.target.value }),
   });
   const message = appointmentMessage(CLINIC.name, form);
+  const preview = appointmentMessage(CLINIC.name, { ...form, patient: form.patient.trim() ? form.patient : "your name" });
 
   function send(e: FormEvent) {
     e.preventDefault();
@@ -51,10 +52,10 @@ function Appointment() {
         <p className="text-sm text-muted">Opens WhatsApp with your details filled in. This website stores nothing.</p>
       </form>
 
-      <div data-reveal className="flex flex-col justify-center rounded-[2rem] bg-[#e6ddd2] p-6 sm:p-8">
+      <div data-reveal className="rounded-[2rem] bg-[#e4eefd] p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">
         <h2 className="font-display text-2xl font-bold">Your message</h2>
-        <p className="mb-6 text-muted">This is what the clinic will receive.</p>
-        <p key={form.doctor} className="bubble ml-auto max-w-full rounded-2xl rounded-br-sm bg-[#d8f5c8] p-4 break-words whitespace-pre-wrap shadow">{message}</p>
+        <p className="mb-6 text-muted">This is what {CLINIC.name} will receive on WhatsApp.</p>
+        <p key={form.doctor} className="bubble ml-auto max-w-full rounded-2xl rounded-br-sm bg-[#d8f5c8] p-4 break-words whitespace-pre-wrap shadow">{preview}</p>
       </div>
     </div>
   );
@@ -65,23 +66,22 @@ export default function Contact() {
 
   return (
     <>
-      <PageHead title="Visit or book" text="Send a request, check today's hours and find your way here." />
+      <PageHead title="Visit or book" text="Send a request, check today's hours and find your way here." photo={SERVICE_PHOTOS["Home visit"]} focus="55% 30%" />
       <section id="book" className="wrap scroll-mt-24 py-14"><Appointment /></section>
-      <section className="wrap py-6" aria-label="Today's hours"><DayLine /></section>
-
       <section className="wrap grid gap-6 py-14 lg:grid-cols-2">
         <div data-reveal>
           <h2 className="title">Timings</h2>
           <table className="mt-6 w-full text-left text-lg">
             <tbody>
-              {[1, 2, 3, 4, 5, 6, 0].map((day) => (
-                <tr key={day} className={`border-b border-line ${day === now.day ? "bg-sun-soft font-bold" : ""}`}>
-                  <th scope="row" className="p-3 font-[inherit]">{DAYS[day]}</th>
-                  <td className="p-3">{sessions(day)}</td>
+              {groupHours(CLINIC.hours).map(({ days, label, text }) => (
+                <tr key={label} className={`border-b border-line ${days.includes(now.day) ? "bg-sun-soft font-bold" : ""}`}>
+                  <th scope="row" className="p-3 font-[inherit]">{label}</th>
+                  <td className="p-3">{text}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <div className="mt-8"><DayLine /></div>
         </div>
         <div data-reveal>
           <h2 className="title">Find us</h2>

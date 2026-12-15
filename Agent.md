@@ -48,13 +48,15 @@ Done:
   form's problem box with the service (`?note=`).
 - Doctors upgrade: photo page head, bigger cards with two different drawn figures, "Not sure who
   to see?" block, headed hours section.
+- Contact upgrade: photo page head, blue message preview that stays in view, identical days
+  joined in the timings table (`groupHours`), day timeline moved under the timings.
+- All four pages upgraded. `PageHead` takes an optional `photo`.
 
 Pending:
 
 - "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
 - Store copies of the stock photos in the repo (needs the photo sites allowed).
 - Doctor pictures are drawings until a clinic gives real photos.
-- Upgrade the Contact page the same way (`PageHead` takes an optional `photo`).
 - The ECG service photo shows a blood pressure monitor; find a better ECG photo.
 - Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
 
@@ -72,3 +74,4 @@ Pending:
 - 2026-12-15: Services upgrade: photo `PageHead`, jump chips, service-aware Book buttons.
 - 2026-12-15: Dev note: a dev server can cache an empty file if it is read while being rewritten; touching the file fixes it.
 - 2026-12-15: Doctors upgrade: photo `PageHead`, bigger cards, different drawn figures, "Not sure who to see?" block.
+- 2026-12-15: Contact upgrade: photo `PageHead`, sticky message preview, grouped timings, timeline under timings. Added `groupHours` with a test.

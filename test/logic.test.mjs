@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appointmentMessage, dayPercent, indiaDate, indiaNow, openStatus, startDate, whatsappUrl } from "../src/logic.js";
+import { appointmentMessage, dayPercent, groupHours, indiaDate, indiaNow, openStatus, startDate, whatsappUrl } from "../src/logic.js";
 
 const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
 
@@ -39,4 +39,15 @@ test("startDate keeps a real date from today on, else today", () => {
   assert.equal(startDate("2027-02-30", "2026-12-15"), "2026-12-15");
   assert.equal(startDate("soon", "2026-12-15"), "2026-12-15");
   assert.equal(startDate(null, "2026-12-15"), "2026-12-15");
+});
+
+test("groupHours joins days that share the same timings", () => {
+  const week = { 0: [["10:00", "13:00"]], 1: [["09:00", "13:00"]], 2: [["09:00", "13:00"]], 3: [["09:00", "13:00"]], 4: [["09:00", "13:00"]], 6: [["09:00", "13:00"]] };
+  assert.deepEqual(groupHours(week), [
+    { days: [1, 2, 3, 4], label: "Monday to Thursday", text: "9:00 am to 1:00 pm" },
+    { days: [5], label: "Friday", text: "Closed" },
+    { days: [6], label: "Saturday", text: "9:00 am to 1:00 pm" },
+    { days: [0], label: "Sunday", text: "10:00 am to 1:00 pm" },
+  ]);
+  assert.equal(groupHours({ 1: [["09:00", "10:00"]], 2: [["09:00", "10:00"]] })[0].label, "Monday and Tuesday");
 });

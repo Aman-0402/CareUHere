@@ -59,3 +59,19 @@ export function startDate(asked, today) {
   const real = !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === asked;
   return real && asked >= today ? asked : today;
 }
+
+/** Opening times for the whole week, Monday first, with days that share the same times joined. */
+export function groupHours(hours) {
+  const text = (day) => hours[day]?.map(([from, to]) => `${time12(from)} to ${time12(to)}`).join(", ") || "Closed";
+  const groups = [];
+  for (const day of [1, 2, 3, 4, 5, 6, 0]) {
+    const last = groups[groups.length - 1];
+    if (last && last.text === text(day)) last.days.push(day);
+    else groups.push({ days: [day], text: text(day) });
+  }
+  return groups.map(({ days, text }) => {
+    const [first, last] = [days[0], days[days.length - 1]];
+    const label = days.length === 1 ? DAYS[first] : days.length === 2 ? `${DAYS[first]} and ${DAYS[last]}` : `${DAYS[first]} to ${DAYS[last]}`;
+    return { days, label, text };
+  });
+}
