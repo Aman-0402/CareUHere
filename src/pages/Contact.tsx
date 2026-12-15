@@ -3,17 +3,17 @@ import { MapPin, MessageCircle } from "lucide-react";
 import { PageHead } from "../components/Blocks";
 import DayLine from "../components/DayLine";
 import { directions, sessions } from "../clinic";
-import { DAYS, appointmentMessage, whatsappUrl } from "../logic.js";
+import { DAYS, appointmentMessage, indiaDate, startDate, whatsappUrl } from "../logic.js";
 import { useNow } from "../motion";
 import { CLINIC } from "../site";
 
 function Appointment() {
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-  const asked = new URLSearchParams(location.search).get("doctor");
+  const today = indiaDate();
+  const asked = new URLSearchParams(location.search);
   const [form, setForm] = useState({
     patient: "",
-    doctor: CLINIC.doctors.find((d) => d.name === asked)?.name ?? "Any available doctor",
-    date: today,
+    doctor: CLINIC.doctors.find((d) => d.name === asked.get("doctor"))?.name ?? "Any available doctor",
+    date: startDate(asked.get("date"), today),
     note: "",
   });
   const field = (name: keyof typeof form) => ({

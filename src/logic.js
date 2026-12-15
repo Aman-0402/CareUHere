@@ -49,3 +49,13 @@ export function dayPercent(time, start, end) {
   const mins = (value) => value.split(":").reduce((h, m) => h * 60 + Number(m), 0);
   return Math.min(100, Math.max(0, ((mins(time) - mins(start)) / (mins(end) - mins(start))) * 100));
 }
+
+/** Today's date in India as "YYYY-MM-DD". */
+export const indiaDate = (date = new Date()) => date.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+/** A date asked for in the page address, if it is a real day from today on. */
+export function startDate(asked, today) {
+  const time = Date.parse(asked ?? "");
+  const real = !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === asked;
+  return real && asked >= today ? asked : today;
+}

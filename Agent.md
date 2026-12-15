@@ -42,12 +42,17 @@ Done:
   moving service strip, live day timeline, page transitions. All stop for reduced motion.
 - Booking form with live WhatsApp message preview and doctor preselect.
 - Mobile bottom bar (Call shows once a clinic phone is set).
+- Home upgrade pass 1: photo-led first screen, quick booking strip (doctor and date go to the
+  contact form through `?doctor=` and `?date=`), "When and where" section with address and 112.
 
 Pending:
 
 - "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
 - Store copies of the stock photos in the repo (needs the photo sites allowed).
 - Doctor pictures are drawings until a clinic gives real photos.
+- Upgrade the other pages the same way (Services, Doctors, Contact), one at a time.
+- The ECG service photo shows a blood pressure monitor; find a better ECG photo.
+- Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
 
 ## Log
 
@@ -59,3 +64,4 @@ Pending:
 - 2026-12-15: Checked the live photos and reframed the blood pressure photo.
 - 2026-12-15: Completed all pages with animations; new child health, ECG and home visit photos.
 - 2026-12-15: Removed sample wording; added made-up doctor names and address.
+- 2026-12-15: Home upgrade: photo-led hero, quick booking strip, lighter card shading, "When and where" section, heartbeat moved to the closing banner. Added `indiaDate` and `startDate` with tests.

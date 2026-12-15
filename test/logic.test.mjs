@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appointmentMessage, dayPercent, indiaNow, openStatus, whatsappUrl } from "../src/logic.js";
+import { appointmentMessage, dayPercent, indiaDate, indiaNow, openStatus, startDate, whatsappUrl } from "../src/logic.js";
 
 const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
 
@@ -27,4 +27,16 @@ test("dayPercent places a time on the day bar and stays inside it", () => {
   assert.equal(dayPercent("14:00", "08:00", "20:00"), 50);
   assert.equal(dayPercent("06:00", "08:00", "20:00"), 0);
   assert.equal(dayPercent("23:00", "08:00", "20:00"), 100);
+});
+
+test("indiaDate is the calendar date in India", () => {
+  assert.equal(indiaDate(new Date("2026-12-13T20:00:00Z")), "2026-12-14");
+});
+
+test("startDate keeps a real date from today on, else today", () => {
+  assert.equal(startDate("2026-12-20", "2026-12-15"), "2026-12-20");
+  assert.equal(startDate("2026-12-01", "2026-12-15"), "2026-12-15");
+  assert.equal(startDate("2027-02-30", "2026-12-15"), "2026-12-15");
+  assert.equal(startDate("soon", "2026-12-15"), "2026-12-15");
+  assert.equal(startDate(null, "2026-12-15"), "2026-12-15");
 });

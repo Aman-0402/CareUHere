@@ -30,6 +30,7 @@ export function CallToAction() {
     <section className="wrap py-14">
       <div data-reveal className="rounded-[2rem] bg-accent px-6 py-12 text-center text-white sm:py-16">
         <h2 className="title text-balance">Not feeling well? Send us a message.</h2>
+        <Heartbeat className="mx-auto mt-6 max-w-3xl text-sun" />
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a className="btn btn-sun btn-lg" href={BOOK}>Book appointment</a>
           <a className="btn btn-ghost btn-lg" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />WhatsApp us</a>

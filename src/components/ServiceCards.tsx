@@ -21,7 +21,7 @@ export default function ServiceCards() {
           <li key={title} data-reveal className={spans[i % spans.length]} style={{ "--delay": `${(i % 2) * 0.12}s` } as React.CSSProperties}>
             <article data-glow className="isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:p-8 lg:min-h-[28rem]">
               <div className="absolute inset-0 -z-20"><Photo title={title} /></div>
-              <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 via-35% to-transparent to-70%" />
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/45 via-30% to-transparent to-55%" />
               <h3 className="font-display text-3xl font-bold tracking-tight">{title}</h3>
               <p className="mt-1 text-lg text-white/85">{text}</p>
             </article>
