@@ -72,6 +72,9 @@ Done:
 - "Skip to content" link (first Tab stop, in `App.tsx`) jumps to `<main id="main">`.
 - "Add to contacts" button (`SaveContact`) on Contact and in the Footer: builds `CareUHere.vcf` in the browser
   from `CLINIC` with `clinicVCard` in `src/logic.js` (tested). Hidden with the phone if no phone is set (Footer).
+- Pitch page `get-a-website/` (`src/pages/Pitch.tsx`, page `pitch`): for clinic owners. Only claims what the
+  site really does; no prices, no reviews. Not in the main menu. The WhatsApp button and the footer link
+  to it appear only once `DEVELOPER` is filled in `src/site.ts`.
 - All four pages upgraded. `PageHead` takes an optional `photo`.
 - Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
   practices 100. SEO is 63 only because of the deliberate `noindex`.
@@ -112,3 +115,4 @@ Pending:
 - 2026-12-15: Added a branded page not found page (`404.html`, `NotFound.tsx`): big 404, heartbeat line, Book, WhatsApp, Call and page links. Checked on a static build at desktop and 390 px.
 - 2026-12-15: Added a skip to content link: hidden until keyboard focus, first Tab stop on every page, moves focus into `main`.
 - 2026-12-15: Added an Add to contacts button (vCard 3.0 download: name, tagline, phone, address) on Contact and in the footer. `clinicVCard` tested. Tests: 18 pass.
+- 2026-12-15: Added the "Get a website like this" pitch page (`get-a-website/`): what patients get, what is in the site, 3 steps, WhatsApp button to the developer (hidden until `DEVELOPER` is set). Footer links to it next to "Website by".

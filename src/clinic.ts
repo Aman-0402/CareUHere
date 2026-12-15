@@ -9,6 +9,7 @@ export const PAGES = [
   { id: "doctors", label: "Doctors", href: `${base}doctors/` },
   { id: "contact", label: "Contact", href: `${base}contact/` },
 ];
+export const PITCH = `${base}get-a-website/`;
 export const BOOK = `${base}contact/#book`;
 export const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.mapQuery)}`;
 export const enquiry = whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about an appointment.`);

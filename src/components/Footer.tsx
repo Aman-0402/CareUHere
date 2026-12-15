@@ -1,5 +1,5 @@
 import { MapPin, MessageCircle, Phone, UserPlus } from "lucide-react";
-import { BOOK, PAGES, directions, enquiry } from "../clinic";
+import { BOOK, PAGES, PITCH, directions, enquiry } from "../clinic";
 import { groupHours, openStatus, whatsappUrl } from "../logic.js";
 import { useNow } from "../motion";
 import { CLINIC, DEVELOPER } from "../site";
@@ -61,6 +61,7 @@ export default function Footer() {
             Website by {DEVELOPER.phone
               ? <a className="font-semibold text-white underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${CLINIC.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a>
               : <span className="font-semibold text-white">{DEVELOPER.name}</span>}
+            {" · "}<a className="underline" href={PITCH}>Get a website like this</a>
           </p>
         )}
       </div>

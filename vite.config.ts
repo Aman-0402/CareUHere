@@ -7,5 +7,5 @@ export default defineConfig(({ command }) => ({
   base: command === "build" ? "/CareUHere/" : "/",
   plugins: [react(), tailwindcss()],
   server: { port: 5181 },
-  build: { rolldownOptions: { input: ["index.html", "services/index.html", "doctors/index.html", "contact/index.html", "404.html"] } },
+  build: { rolldownOptions: { input: ["index.html", "services/index.html", "doctors/index.html", "contact/index.html", "get-a-website/index.html", "404.html"] } },
 }));
