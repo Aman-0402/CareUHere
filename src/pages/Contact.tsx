@@ -14,7 +14,7 @@ function Appointment() {
     patient: "",
     doctor: CLINIC.doctors.find((d) => d.name === asked.get("doctor"))?.name ?? "Any available doctor",
     date: startDate(asked.get("date"), today),
-    note: "",
+    note: (asked.get("note") ?? "").slice(0, 300),
   });
   const field = (name: keyof typeof form) => ({
     name,

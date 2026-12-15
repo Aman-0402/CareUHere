@@ -13,13 +13,23 @@ export function Words({ text }: { text: string }) {
   );
 }
 
-export function PageHead({ title, text }: { title: string; text: string }) {
+export function PageHead({ title, text, photo, focus = "60% 30%" }: { title: string; text: string; photo?: string; focus?: string }) {
   return (
     <section className="wrap pt-4 sm:pt-6">
-      <div className="overflow-hidden rounded-[2rem] bg-ink px-6 pt-12 pb-6 text-white sm:px-12 sm:pt-20">
-        <h1 className="max-w-[16ch] font-display text-[clamp(2.5rem,1.4rem+3.4vw,4.75rem)] leading-[1.02] font-bold tracking-tight"><Words text={title} /></h1>
-        <p className="rise mt-4 max-w-[48ch] text-lg text-white/80 sm:text-xl" style={{ "--delay": "0.35s" } as React.CSSProperties}>{text}</p>
-        <Heartbeat className="mt-8 text-sun" />
+      <div className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-ink text-white lg:min-h-[22rem] lg:justify-center">
+        {photo && (
+          <div className="relative h-48 overflow-hidden sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[60%]">
+            <div className="settle absolute inset-0">
+              <img src={photo} alt="" fetchPriority="high" style={{ objectPosition: focus }} className="absolute inset-0 size-full object-cover" onError={(e) => e.currentTarget.remove()} />
+            </div>
+            <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:to-55%" />
+          </div>
+        )}
+        <div className={`relative px-6 pb-8 sm:px-12 ${photo ? "pt-2 lg:w-[55%] lg:py-14" : "pt-12 sm:pt-20"}`}>
+          <h1 className="max-w-[16ch] font-display text-[clamp(2.5rem,1.4rem+3.4vw,4.75rem)] leading-[1.02] font-bold tracking-tight text-balance"><Words text={title} /></h1>
+          <p className="rise mt-4 max-w-[44ch] text-lg text-white/85 sm:text-xl" style={{ "--delay": "0.35s" } as React.CSSProperties}>{text}</p>
+          {!photo && <Heartbeat className="mt-8 text-sun" />}
+        </div>
       </div>
     </section>
   );
