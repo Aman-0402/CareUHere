@@ -59,7 +59,6 @@ Pending:
 
 - "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
 - Doctor pictures are drawings until a clinic gives real photos.
-- The ECG service photo shows a blood pressure monitor; find a better ECG photo.
 - Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
 
 ## Log
@@ -80,3 +79,4 @@ Pending:
 - 2026-12-15: Lighthouse fixes: stock photos saved in the repo as small WebP files (no more third-party cookie), hero and page head images preloaded, doctor names are `h2` on the Doctors page. LCP fell from about 4 s to 1.3 to 2.5 s.
 - 2026-12-15: `vite preview` served the JS as HTML under the `/CareUHere/` base (blank page). Test a production build with a plain static server instead.
 - 2026-12-15: Added hero photo zoom on scroll and card tilt. CSS and a few lines in `motion.ts`, no new package. Both off for reduced motion; tilt is mouse only.
+- 2026-12-15: New ECG photo (Pexels 8460089): a patient with electrodes next to an ECG machine. Replaces the blood pressure monitor picture.
