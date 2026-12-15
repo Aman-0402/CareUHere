@@ -70,6 +70,8 @@ Done:
 - Page not found: `404.html` (page `notfound`, `src/pages/NotFound.tsx`). GitHub Pages serves it for
   any unknown address; it is a Vite input and uses absolute `/CareUHere/` asset paths so it works at any depth.
 - "Skip to content" link (first Tab stop, in `App.tsx`) jumps to `<main id="main">`.
+- "Add to contacts" button (`SaveContact`) on Contact and in the Footer: builds `CareUHere.vcf` in the browser
+  from `CLINIC` with `clinicVCard` in `src/logic.js` (tested). Hidden with the phone if no phone is set (Footer).
 - All four pages upgraded. `PageHead` takes an optional `photo`.
 - Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
   practices 100. SEO is 63 only because of the deliberate `noindex`.
@@ -109,3 +111,4 @@ Pending:
 - 2026-12-15: Added morning/evening preferred time to the booking form (`sessionsFor`, session rules in `validateAppointment`, "Preferred time" line in the message). Choice resets if the new date lacks that session. Tests: 16 pass.
 - 2026-12-15: Added a branded page not found page (`404.html`, `NotFound.tsx`): big 404, heartbeat line, Book, WhatsApp, Call and page links. Checked on a static build at desktop and 390 px.
 - 2026-12-15: Added a skip to content link: hidden until keyboard focus, first Tab stop on every page, moves focus into `main`.
+- 2026-12-15: Added an Add to contacts button (vCard 3.0 download: name, tagline, phone, address) on Contact and in the footer. `clinicVCard` tested. Tests: 18 pass.

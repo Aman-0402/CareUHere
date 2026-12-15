@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appointmentMessage, dayPercent, groupHours, indiaDate, indiaNow, openStatus, sessionsFor, startDate, validateAppointment, whatsappUrl } from "../src/logic.js";
+import { appointmentMessage, clinicVCard, dayPercent, groupHours, indiaDate, indiaNow, openStatus, sessionsFor, startDate, validateAppointment, whatsappUrl } from "../src/logic.js";
 
 const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
 
@@ -126,4 +126,19 @@ test("validateAppointment checks the preferred time", () => {
   assert.equal(check({ date: "2026-12-15", session: "morning" }, { now: { day: 2, time: "14:00" } }).session, "The morning session has ended for today. Choose another time.");
   // a date problem is reported on the date, not twice
   assert.equal(check({ date: "", session: "evening" }).session, undefined);
+});
+
+test("clinicVCard builds a vCard 3.0 with escaped fields and CRLF lines", () => {
+  const card = clinicVCard({ name: "Care, U; Here", phone: "9852104967", address: "Main Road, Sector 4, Bokaro", tagline: "Family clinic" });
+  assert.ok(card.startsWith("BEGIN:VCARD\r\nVERSION:3.0\r\n"));
+  assert.ok(card.endsWith("END:VCARD\r\n"));
+  assert.ok(card.includes("FN:Care\\, U\\; Here\r\n"));
+  assert.ok(card.includes("ORG:Care\\, U\\; Here\r\n"));
+  assert.ok(card.includes("TEL;TYPE=WORK,VOICE:+919852104967\r\n"));
+  assert.ok(card.includes("ADR;TYPE=WORK:;;Main Road\\, Sector 4\\, Bokaro;;;;\r\n"));
+  assert.ok(!/[^\r]\n/.test(card));
+});
+
+test("clinicVCard leaves out the phone when none is set", () => {
+  assert.ok(!clinicVCard({ name: "X", phone: "", address: "A", tagline: "" }).includes("TEL"));
 });

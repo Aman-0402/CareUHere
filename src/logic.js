@@ -127,3 +127,13 @@ export function sessionsFor(hours, day) {
     return { id, from, to, label: `${id === "morning" ? "Morning" : "Evening"} (${time12(from)} to ${time12(to)})` };
   });
 }
+
+/** One vCard 3.0 text for the clinic, ready to save as a .vcf file. */
+export function clinicVCard({ name, phone, address, tagline }) {
+  const esc = (t) => String(t).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${esc(name)}`, `N:${esc(name)};;;;`, `ORG:${esc(name)}`];
+  if (tagline) lines.push(`TITLE:${esc(tagline)}`);
+  if (phone) lines.push(`TEL;TYPE=WORK,VOICE:+91${phone}`);
+  lines.push(`ADR;TYPE=WORK:;;${esc(address)};;;;`, "END:VCARD");
+  return lines.join("\r\n") + "\r\n";
+}
