@@ -22,7 +22,7 @@ export default function Faq() {
         <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
           <h2 id="faq-title" className="title text-balance">{t("Common questions")}</h2>
           <p className="mt-3 max-w-[34ch] text-lg text-muted">{t("Quick answers before you book. Still unsure? Ask us on WhatsApp.")}</p>
-          <a className="btn btn-lg mt-6" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("Ask on WhatsApp")}</a>
+          <a className="btn btn-lg mt-6" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("Ask on WhatsApp")}</a>
         </div>
 
         <div data-reveal className="grid gap-3">

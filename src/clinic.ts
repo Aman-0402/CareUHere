@@ -1,4 +1,4 @@
-import { getLang } from "./i18n";
+import { getLang, t } from "./i18n";
 import { time12, whatsappUrl } from "./logic.js";
 import { loc } from "./locale.js";
 import { CLINIC } from "./site";
@@ -14,7 +14,8 @@ export const PAGES = [
 export const PITCH = `${base}get-a-website/`;
 export const BOOK = `${base}contact/#book`;
 export const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.mapQuery)}`;
-export const enquiry = whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about an appointment.`);
+/** The general WhatsApp enquiry link, in the language being shown. */
+export const enquiry = () => whatsappUrl(CLINIC.phone, t("Hello {name}, I want to ask about an appointment.", { name: CLINIC.name }));
 export const sessions = (day: number, lang = getLang()) =>
   CLINIC.hours[day]?.map(([from, to]) => `${time12(from)} ${loc(lang).to} ${time12(to)}`).join(", ") || loc(lang).closed;
 

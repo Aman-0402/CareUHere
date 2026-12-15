@@ -40,14 +40,16 @@ export const whatsappUrl = (phone, text) =>
 /** Hidden control characters out, runs of spaces made single. */
 const clean = (text) => text.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").replace(/[ \t]+/g, " ").trim();
 
-export function appointmentMessage(clinic, { patient, doctor, date, note, time }) {
+/** The WhatsApp message. `doctor` and `time` arrive already in the right language. */
+export function appointmentMessage(clinic, { patient, doctor, date, note, time }, lang = "en") {
+  const M = loc(lang).message;
   return [
-    `Appointment request for ${clinic}`,
-    `Patient: ${clean(patient)}`,
-    `Doctor: ${doctor}`,
-    `Preferred date: ${date.split("-").reverse().join("-")}`,
-    time && `Preferred time: ${time}`,
-    clean(note) && `Problem: ${clean(note)}`,
+    M.title(clinic),
+    `${M.patient}: ${clean(patient)}`,
+    `${M.doctor}: ${doctor}`,
+    `${M.date}: ${date.split("-").reverse().join("-")}`,
+    time && `${M.time}: ${time}`,
+    clean(note) && `${M.problem}: ${clean(note)}`,
   ].filter(Boolean).join("\n");
 }
 

@@ -28,7 +28,7 @@ const STEPS = [
 ];
 
 export default function Pitch() {
-  const ask = DEVELOPER.phone ? whatsappUrl(DEVELOPER.phone, `Hello ${DEVELOPER.name}, I want a website like ${CLINIC.name} for my clinic.`) : "";
+  const ask = DEVELOPER.phone ? whatsappUrl(DEVELOPER.phone, t("Hello {developer}, I want a website like {name} for my clinic.", { developer: DEVELOPER.name, name: CLINIC.name })) : "";
   return (
     <>
       <PageHead title="A website like this for your clinic" text="Patients find your hours, see your doctors and book on WhatsApp, all from their phone." photo={HERO_PHOTO} focus="70% 30%" />

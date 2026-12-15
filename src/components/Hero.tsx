@@ -61,7 +61,7 @@ export default function Hero() {
             {t("{tagline}. Send one message and the clinic confirms your time.", { tagline: t(CLINIC.tagline) })}
           </p>
           <p className="rise mt-6 flex flex-wrap items-center gap-3" style={delay(0.55)}>
-            <a className="btn btn-ghost btn-lg" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("WhatsApp us")}</a>
+            <a className="btn btn-ghost btn-lg" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("WhatsApp us")}</a>
             <a className="btn btn-ghost btn-lg" href={PAGES[1].href}>{t("What we treat")}</a>
             {CLINIC.phone && <a className="btn btn-ghost btn-lg" href={`tel:+91${CLINIC.phone}`}><Phone size={20} aria-hidden />{t("Call")}</a>}
           </p>

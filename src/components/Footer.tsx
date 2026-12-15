@@ -33,7 +33,7 @@ export default function Footer() {
           {CLINIC.phone && (
             <a className={`flex items-center gap-2 font-semibold text-white ${link}`} href={`tel:+91${CLINIC.phone}`}><Phone size={18} aria-hidden />{CLINIC.phone.slice(0, 5)} {CLINIC.phone.slice(5)}</a>
           )}
-          <a className={`flex items-center gap-2 font-semibold text-white ${link}`} href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />{t("WhatsApp us")}</a>
+          <a className={`flex items-center gap-2 font-semibold text-white ${link}`} href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />{t("WhatsApp us")}</a>
           {CLINIC.phone && <SaveContact className={`flex items-center gap-2 text-left font-semibold text-white ${link}`}><UserPlus size={18} aria-hidden />{t("Add to contacts")}</SaveContact>}
         </div>
 
@@ -60,7 +60,7 @@ export default function Footer() {
         {DEVELOPER.name && (
           <p>
             {t("Website by")} {DEVELOPER.phone
-              ? <a className="font-semibold text-white underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${CLINIC.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a>
+              ? <a className="font-semibold text-white underline" href={whatsappUrl(DEVELOPER.phone, t("I want a website like {name}.", { name: CLINIC.name }))} target="_blank" rel="noreferrer">{DEVELOPER.name}</a>
               : <span className="font-semibold text-white">{DEVELOPER.name}</span>}
             {" · "}<a className="underline" href={PITCH}>{t("Get a website like this")}</a>
           </p>

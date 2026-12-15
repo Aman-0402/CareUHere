@@ -63,10 +63,11 @@ function Appointment() {
     "aria-describedby": shown(name) ? `e-${name}` : undefined,
   });
 
-  // The WhatsApp message is always English, so the clinic reads one format.
-  const time = form.session === "any" ? "" : sessionsFor(CLINIC.hours, dayOfForm, "en").find((x: { id: string }) => x.id === form.session)?.label;
-  const message = appointmentMessage(CLINIC.name, { ...form, time });
-  const preview = appointmentMessage(CLINIC.name, { ...form, time, patient: form.patient.trim() ? form.patient : "your name" });
+  // The WhatsApp message is written in the language being shown.
+  const time = form.session === "any" ? "" : daySessions.find((x: { id: string }) => x.id === form.session)?.label;
+  const doctor = t(form.doctor);
+  const message = appointmentMessage(CLINIC.name, { ...form, doctor, time }, lang);
+  const preview = appointmentMessage(CLINIC.name, { ...form, doctor, time, patient: form.patient.trim() ? form.patient : t("your name") }, lang);
   const link = whatsappUrl(CLINIC.phone, message);
 
   function send(e: FormEvent) {
@@ -149,7 +150,7 @@ function Appointment() {
         <p role="status" className="min-h-6 text-sm font-semibold text-open">
           {sent && rich("WhatsApp is opening in a new tab. Nothing opened? {link}.", { link: <a className="underline" href={link} target="_blank" rel="noreferrer">{t("Open WhatsApp")}</a> })}
         </p>
-        <p className="text-sm text-muted">{t("Opens WhatsApp with your details filled in. This website stores nothing.")}{lang === "hi" && ` ${t("The message is sent in English.")}`}</p>
+        <p className="text-sm text-muted">{t("Opens WhatsApp with your details filled in. This website stores nothing.")}</p>
       </form>
 
       <div data-reveal className="rounded-[2rem] bg-[#e4eefd] p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">

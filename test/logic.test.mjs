@@ -161,3 +161,12 @@ test("Hindi validation messages follow the same rules", () => {
   assert.equal(validateAppointment({ ...ok, patient: "" }, rules).patient, "Enter the patient's name.");
   assert.equal(validateAppointment({ ...ok, date: "2026-12-17" }, { ...rules, lang: "hi" }).date, "गुरुवार को क्लिनिक बंद रहता है। कोई और दिन चुनें।");
 });
+
+test("appointmentMessage can be written in Hindi and stays English by default", () => {
+  const fields = { patient: "रवि कुमार", doctor: "डॉ. इरा सेंगर", date: "2026-12-16", note: "बुखार", time: "सुबह (9:00 am से 1:00 pm)" };
+  assert.equal(
+    appointmentMessage("CareUHere", fields, "hi"),
+    "CareUHere के लिए अपॉइंटमेंट अनुरोध\nमरीज़: रवि कुमार\nडॉक्टर: डॉ. इरा सेंगर\nपसंदीदा तारीख़: 16-12-2026\nपसंदीदा समय: सुबह (9:00 am से 1:00 pm)\nसमस्या: बुखार",
+  );
+  assert.ok(appointmentMessage("CareUHere", { ...fields, doctor: "Dr. Ira Sengar", time: "" }).startsWith("Appointment request for CareUHere\nPatient: "));
+});

@@ -9,7 +9,7 @@ import { CLINIC, SERVICE_DETAILS, SERVICE_PHOTOS } from "../site";
 
 const book = (title: string, doctor?: string) =>
   `${PAGES[3].href}?${doctor ? `doctor=${encodeURIComponent(doctor)}&` : ""}note=${encodeURIComponent(title)}#book`;
-const ask = (title: string) => whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about ${title}.`);
+const ask = (title: string) => whatsappUrl(CLINIC.phone, t("Hello {name}, I want to ask about {title}.", { name: CLINIC.name, title: t(title) }));
 
 export default function Services() {
   return (

@@ -19,7 +19,7 @@ export default function NotFound() {
         <Heartbeat className="mt-8 text-sun" />
         <div className="mt-8 flex flex-wrap gap-3">
           <a className="btn btn-primary btn-lg" href={BOOK}>{t("Book appointment")}</a>
-          <a className="btn btn-lg" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+          <a className="btn btn-lg" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
           {CLINIC.phone && <a className="btn btn-lg" href={`tel:+91${CLINIC.phone}`}><Phone size={18} aria-hidden />{t("Call")}</a>}
         </div>
       </div>

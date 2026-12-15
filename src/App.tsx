@@ -36,7 +36,7 @@ export default function App({ page }: { page: keyof typeof views }) {
 
       <nav aria-label={t("Quick actions")} className="fixed inset-x-0 bottom-0 z-20 flex gap-2 border-t border-line bg-white p-3 md:hidden">
         {CLINIC.phone && <a className="btn flex-1 whitespace-nowrap" href={`tel:+91${CLINIC.phone}`}><Phone size={18} aria-hidden />{t("Call")}</a>}
-        <a className="btn flex-1" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+        <a className="btn flex-1" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
         <a className="btn btn-primary flex-1" href={BOOK}>{t("Book")}</a>
       </nav>
     </>

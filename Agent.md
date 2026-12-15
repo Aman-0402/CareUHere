@@ -106,8 +106,8 @@ Done:
   (`careuhere-lang`); `?lang=hi` or `?lang=en` in the address wins; first visit follows the browser language.
   All pages, form errors, open status and FAQ switch without a reload; `<html lang>` and the tab title
   follow. Devanagari font `Noto Sans Devanagari` (self-hosted, loads only when Hindi is shown). The
-  WhatsApp message to the clinic stays English on purpose (one format for the clinic); the form says so
-  in Hindi. Doctor names, services and address have Hindi spellings in `src/hi.js`.
+  WhatsApp messages (booking request, general enquiry, doctor and service questions, pitch) are written
+  in the language being shown; the booking message labels are in `src/locale.js` (`message`). Doctor names, services and address have Hindi spellings in `src/hi.js`.
 - All four pages upgraded. `PageHead` takes an optional `photo`.
 - Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
   practices 100. SEO is 63 only because of the deliberate `noindex`.
@@ -153,3 +153,4 @@ Pending:
 - 2026-12-16: Lighthouse on the colour pass (mobile, production build, second run): Home, Services, Doctors, Contact 100 / 100 / 100. Pitch page was 93 (no image preload); added the hero preload to `get-a-website/index.html`, now 98. Checked Home and Pitch at 390 px: no sideways overflow. Added the New clinic checklist.
 - 2026-12-16: Added the Hindi/English switch: `src/i18n.tsx` (language store, `t`, `rich`), `src/hi.js` (dictionary), `src/locale.js` (days, status and error words for `logic.js`, with a `lang` argument that defaults to English), Devanagari font, Hindi line-height and letter-spacing rules. Tests: 23 pass (Hindi logic, every key has Hindi). Lighthouse (mobile, production build): English and Hindi Home 100 / 100 / 100, Hindi Contact 100 / 100 / 100.
 - 2026-12-16: Stale dev server lock ("Found another Vite dev process ... PID 9704"): that process was a leftover from an earlier session and no longer listened on 5181. Stopped it by PID and started `npm run dev` again.
+- 2026-12-16: WhatsApp messages now follow the chosen language (booking request with doctor and time in Hindi, general enquiry, ask about a doctor or service, pitch and developer messages). `appointmentMessage(clinic, fields, lang)` stays English by default; `enquiry` in `src/clinic.ts` is now a function. Tests: 24 pass. Replaces the earlier choice to keep the message in English.

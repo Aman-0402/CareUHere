@@ -7,7 +7,7 @@ import { Figure, LOOKS } from "./Doctors";
 import Heartbeat from "./Heartbeat";
 
 const book = (doctor: string) => `${PAGES[3].href}?doctor=${encodeURIComponent(doctor)}#book`;
-const ask = (doctor: string) => whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about seeing ${doctor}.`);
+const ask = (doctor: string) => whatsappUrl(CLINIC.phone, t("Hello {name}, I want to ask about seeing {doctor}.", { name: CLINIC.name, doctor: t(doctor) }));
 
 /** One large panel per doctor, for the Doctors page. */
 export default function DoctorPanels() {
