@@ -2,7 +2,7 @@ import { CalendarDays, MessageCircle, Phone } from "lucide-react";
 import { BOOK, PAGES, enquiry, sessions } from "../clinic";
 import { DAYS, indiaDate, openStatus } from "../logic.js";
 import { useNow } from "../motion";
-import { CLINIC, HERO_PHOTO } from "../site";
+import { CLINIC, HERO_PHOTO, HERO_PHOTO_SMALL } from "../site";
 import { Words } from "./Blocks";
 import ClinicScene from "./ClinicScene";
 
@@ -45,7 +45,7 @@ export default function Hero() {
           <div className="settle absolute inset-0">
             <ClinicScene name={CLINIC.name} />
             {HERO_PHOTO && (
-              <img src={HERO_PHOTO} alt="A doctor talking with a patient" fetchPriority="high"
+              <img src={HERO_PHOTO} srcSet={`${HERO_PHOTO_SMALL} 800w, ${HERO_PHOTO} 1600w`} sizes="(min-width: 1024px) 68vw, 100vw" alt="A doctor talking with a patient" fetchPriority="high"
                 className="absolute inset-0 size-full object-cover object-[60%_25%]" onError={(e) => e.currentTarget.remove()} />
             )}
           </div>

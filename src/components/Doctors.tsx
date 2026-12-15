@@ -22,7 +22,7 @@ function Figure({ coat, look }: { coat: string; look: { skin: string; hair: stri
   );
 }
 
-export default function Doctors() {
+export default function Doctors({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   return (
     <ul className="grid gap-6 lg:grid-cols-2">
       {CLINIC.doctors.map((d, i) => (
@@ -30,7 +30,7 @@ export default function Doctors() {
           <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-[2rem] p-8 text-center sm:p-10 sm:flex-row sm:text-left ${i % 2 ? "bg-sun-soft" : "bg-[#e4eefd]"}`}>
             <div className="size-40 shrink-0 overflow-hidden rounded-full sm:size-44"><div className="zoom size-full"><Figure coat={i % 2 ? "#f5b544" : "#1f57c3"} look={LOOKS[i % LOOKS.length]} /></div></div>
             <div>
-              <h3 className="font-display text-3xl font-bold tracking-tight">{d.name}</h3>
+              <Heading className="font-display text-3xl font-bold tracking-tight">{d.name}</Heading>
               <p className="text-lg font-semibold text-accent">{d.role}</p>
               <p className="mt-2 text-muted">{d.note}</p>
               <a className="btn btn-primary relative z-10 mt-4" href={`${PAGES[3].href}?doctor=${encodeURIComponent(d.name)}#book`}>Book with this doctor</a>

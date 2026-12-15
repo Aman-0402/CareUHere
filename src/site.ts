@@ -30,21 +30,21 @@ export const CLINIC = {
   ],
 };
 
-// Stock photos, linked from Pexels and Unsplash. They are not this clinic or its staff.
-const pexels = (id: number, width: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+// Stock photos from Pexels, saved in public/photos/. They are not this clinic or its staff.
+const photo = (file: string) => `${import.meta.env.BASE_URL}photos/${file}.webp`;
 
-// Big home picture. Empty shows a drawing.
-export const HERO_PHOTO: string = pexels(39192382, 1600);
+// Big home picture, small and large. Empty shows a drawing.
+export const HERO_PHOTO: string = photo("hero-1600");
+export const HERO_PHOTO_SMALL: string = photo("hero-800");
 
 // Keyed by the service name above.
 export const SERVICE_PHOTOS: Record<string, string> = {
-  "General check-up": pexels(7579831, 1200),
-  "Diabetes and BP care": pexels(39192356, 1200),
-  "Child health": pexels(8460043, 1200),
-  "Blood tests": pexels(6285358, 1200),
-  "ECG": pexels(32236830, 1200),
-  "Home visit": pexels(7345460, 1200),
+  "General check-up": photo("general-check-up"),
+  "Diabetes and BP care": photo("diabetes-and-bp-care"),
+  "Child health": photo("child-health"),
+  "Blood tests": photo("blood-tests"),
+  "ECG": photo("ecg"),
+  "Home visit": photo("home-visit"),
 };
 
 // Where to centre a photo when a card crops it (CSS object-position).

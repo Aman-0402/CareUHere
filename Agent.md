@@ -9,7 +9,7 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 
 - Name, phone, address, timings, doctors, services and the "Website by" line: `src/site.ts`.
 - Pages: `src/pages/` (Home, Services, Doctors, Contact), shared header in `src/components/`.
-- Pictures: `HERO_PHOTO` and `SERVICE_PHOTOS` in `src/site.ts`.
+- Pictures: `public/photos/*.webp`, named in `HERO_PHOTO` and `SERVICE_PHOTOS` in `src/site.ts`. Each page head image is preloaded in that page's `index.html`: change both together.
 - Logic (open status, WhatsApp message): `src/logic.js`, tested in `test/`.
 - Commands: `npm run dev` (port 5181), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/CareUHere/
@@ -37,7 +37,7 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 Done:
 
 - All four pages designed: Home, Services, Doctors, Contact.
-- Photos for all six services and the home first screen (linked from Pexels and Unsplash).
+- Photos for all six services and the home first screen, saved as WebP in `public/photos/` (from Pexels).
 - Animations in `src/motion.css` and `src/motion.ts`: heartbeat line, scroll reveals, card glow,
   moving service strip, live day timeline, page transitions. All stop for reduced motion.
 - Booking form with live WhatsApp message preview and doctor preselect.
@@ -51,11 +51,12 @@ Done:
 - Contact upgrade: photo page head, blue message preview that stays in view, identical days
   joined in the timings table (`groupHours`), day timeline moved under the timings.
 - All four pages upgraded. `PageHead` takes an optional `photo`.
+- Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
+  practices 100. SEO is 63 only because of the deliberate `noindex`.
 
 Pending:
 
 - "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
-- Store copies of the stock photos in the repo (needs the photo sites allowed).
 - Doctor pictures are drawings until a clinic gives real photos.
 - The ECG service photo shows a blood pressure monitor; find a better ECG photo.
 - Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
@@ -75,3 +76,5 @@ Pending:
 - 2026-12-15: Dev note: a dev server can cache an empty file if it is read while being rewritten; touching the file fixes it.
 - 2026-12-15: Doctors upgrade: photo `PageHead`, bigger cards, different drawn figures, "Not sure who to see?" block.
 - 2026-12-15: Contact upgrade: photo `PageHead`, sticky message preview, grouped timings, timeline under timings. Added `groupHours` with a test.
+- 2026-12-15: Lighthouse fixes: stock photos saved in the repo as small WebP files (no more third-party cookie), hero and page head images preloaded, doctor names are `h2` on the Doctors page. LCP fell from about 4 s to 1.3 to 2.5 s.
+- 2026-12-15: `vite preview` served the JS as HTML under the `/CareUHere/` base (blank page). Test a production build with a plain static server instead.
