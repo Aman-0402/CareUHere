@@ -50,6 +50,8 @@ Done:
   contact form through `?doctor=` and `?date=`), "When and where" section with address and 112.
 - Services upgrade: photo page head, sticky jump chips, bigger photos, each Book button fills the
   form's problem box with the service (`?note=`).
+- Services rows: tinted panels with a "What we help with" list, "Bring with you" tip, the doctor who
+  sees it, and a WhatsApp question button. Text lives in `SERVICE_DETAILS` in `src/site.ts`.
 - Doctors upgrade: photo page head, bigger cards with two different drawn figures, "Not sure who
   to see?" block, headed hours section.
 - Contact upgrade: photo page head, blue message preview that stays in view, identical days
@@ -87,3 +89,4 @@ Pending:
 - 2026-12-15: Form validation: `validateAppointment` (with tests), inline errors, focus on the first bad field, sent message with a fallback link, cleaned message text. Contact map now loads only after "Show map" (lazy and private). Fixed a long note stretching the preview bubble and squeezing the form. Photos decode async.
 - 2026-12-15: Lighthouse varies on the first run after a server starts (Contact 94 then 100). Run it twice and use the second.
 - 2026-12-15: Set the clinic phone (9852104967): Call buttons now show, WhatsApp goes to that number, Call link on the Contact page. Removed the scroll progress bar.
+- 2026-12-15: Services page made more detailed: each service has a panel with what it covers, what to bring, who sees it, Book and Ask on WhatsApp buttons (`SERVICE_DETAILS`).

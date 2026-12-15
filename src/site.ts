@@ -47,6 +47,37 @@ export const SERVICE_PHOTOS: Record<string, string> = {
   "Home visit": photo("home-visit"),
 };
 
+// More about each service, keyed by the service name above. `doctor` must match a doctor's name.
+export const SERVICE_DETAILS: Record<string, { covers: string[]; bring: string; doctor?: string }> = {
+  "General check-up": {
+    covers: ["Fever", "Cold and cough", "Stomach upset", "Headache", "Body pain"],
+    bring: "Any earlier prescriptions or reports.",
+    doctor: "Dr. Ira Sengar",
+  },
+  "Diabetes and BP care": {
+    covers: ["Sugar checks", "Blood pressure checks", "Medicine review", "Reading records"],
+    bring: "Your medicines, your last readings and earlier reports.",
+    doctor: "Dr. Ira Sengar",
+  },
+  "Child health": {
+    covers: ["Vaccination schedule", "Growth checks", "Childhood illness", "Growth records"],
+    bring: "The child's vaccination card, if you have one.",
+    doctor: "Dr. Kabir Ahlawat",
+  },
+  "Blood tests": {
+    covers: ["Sample collection at the clinic", "Tests your doctor advises"],
+    bring: "Your doctor's test advice. Some tests need an empty stomach, so ask when you book.",
+  },
+  "ECG": {
+    covers: ["Heart tracing at the clinic", "Done during consultation hours"],
+    bring: "Wear loose clothing that is easy to open at the chest.",
+  },
+  "Home visit": {
+    covers: ["For elderly patients", "On request", "Check-up at home"],
+    bring: "Your address and a phone number, so the clinic can confirm a time.",
+  },
+};
+
 // Where to centre a photo when a card crops it (CSS object-position).
 export const PHOTO_FOCUS: Record<string, string> = { "Diabetes and BP care": "25% center" };
 

@@ -1,11 +1,15 @@
+import { Check, ClipboardList, MessageCircle, Stethoscope } from "lucide-react";
 import { CallToAction, PageHead } from "../components/Blocks";
 import Photo from "../components/Photo";
 import Steps from "../components/Steps";
 import { PAGES } from "../clinic";
-import { CLINIC, SERVICE_PHOTOS } from "../site";
+import { whatsappUrl } from "../logic.js";
+import { CLINIC, SERVICE_DETAILS, SERVICE_PHOTOS } from "../site";
 
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const book = (title: string) => `${PAGES[3].href}?note=${encodeURIComponent(title)}#book`;
+const book = (title: string, doctor?: string) =>
+  `${PAGES[3].href}?${doctor ? `doctor=${encodeURIComponent(doctor)}&` : ""}note=${encodeURIComponent(title)}#book`;
+const ask = (title: string) => whatsappUrl(CLINIC.phone, `Hello ${CLINIC.name}, I want to ask about ${title}.`);
 
 export default function Services() {
   return (
@@ -20,19 +24,50 @@ export default function Services() {
         </nav>
       </div>
 
-      <section className="wrap grid gap-16 py-12 lg:gap-24 lg:py-16">
-        {CLINIC.services.map(([title, text], i) => (
-          <article key={title} id={slug(title)} className="grid scroll-mt-40 items-center gap-6 md:grid-cols-2 md:gap-12">
-            <div data-reveal className={i % 2 ? "md:order-2" : ""}>
-              <div data-glow className="aspect-[5/4] overflow-hidden rounded-[2rem] bg-ink"><Photo title={title} /></div>
-            </div>
-            <div data-reveal style={{ "--delay": "0.15s" } as React.CSSProperties}>
-              <h2 className="title">{title}</h2>
-              <p className="mt-3 max-w-[40ch] text-xl text-muted">{text}</p>
-              <a className="btn btn-primary btn-lg mt-6" href={book(title)}>Book {title}</a>
-            </div>
-          </article>
-        ))}
+      <section className="wrap grid gap-8 py-12 lg:gap-12 lg:py-16">
+        {CLINIC.services.map(([title, text], i) => {
+          const { covers, bring, doctor } = SERVICE_DETAILS[title];
+          return (
+            <article key={title} id={slug(title)}
+              className={`scroll-mt-40 rounded-[2rem] p-4 sm:p-6 lg:p-8 ${i % 2 ? "bg-[#e9f0fc]" : "border border-line bg-white"}`}>
+              <div className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
+                <div data-reveal className={i % 2 ? "md:order-2" : ""}>
+                  <div data-glow className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-ink">
+                    <Photo title={title} />
+                    <p className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold shadow-lg">
+                      <Stethoscope size={16} className="text-accent" aria-hidden />
+                      {doctor ? `Seen by ${doctor}` : "Any available doctor"}
+                    </p>
+                  </div>
+                </div>
+
+                <div data-reveal style={{ "--delay": "0.15s" } as React.CSSProperties}>
+                  <h2 className="title">{title}</h2>
+                  <p className="mt-3 max-w-[40ch] text-xl text-muted">{text}</p>
+
+                  <h3 className="mt-6 font-display text-xl font-bold">What we help with</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {covers.map((item) => (
+                      <li key={item} className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold">
+                        <Check size={14} className="shrink-0 text-open" aria-hidden />{item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex gap-3 rounded-2xl bg-sun-soft p-4">
+                    <ClipboardList size={22} className="mt-0.5 shrink-0 text-ink" aria-hidden />
+                    <p><strong>Bring with you.</strong> {bring}</p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a className="btn btn-primary btn-lg" href={book(title, doctor)}>Book {title}</a>
+                    <a className="btn btn-lg" href={ask(title)} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Ask on WhatsApp</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </section>
       <Steps />
       <CallToAction />
