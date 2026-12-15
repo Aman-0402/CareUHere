@@ -2,14 +2,19 @@ import { PAGES } from "../clinic";
 import { CLINIC } from "../site";
 
 /** A drawn figure, so no stranger's face is presented as a doctor. */
-function Figure({ coat }: { coat: string }) {
+const LOOKS = [
+  { skin: "#c98e66", hair: "#1d2b45" },
+  { skin: "#a8714b", hair: "#3a2a22" },
+];
+
+function Figure({ coat, look }: { coat: string; look: { skin: string; hair: string } }) {
   return (
     <svg viewBox="0 0 240 240" className="size-full" aria-hidden>
       <circle cx="120" cy="120" r="120" fill={coat} />
       <path d="M40 222c6-54 36-78 80-78s74 24 80 78a120 120 0 0 1-160 0z" fill="#fff" />
       <path d="M100 146l20 38 20-38z" fill="#cfe3fb" />
-      <circle cx="120" cy="96" r="40" fill="#c98e66" />
-      <path d="M78 98c-4-38 18-56 44-56s46 18 40 56c-8-24-24-30-42-30s-32 8-42 30z" fill="#1d2b45" />
+      <circle cx="120" cy="96" r="40" fill={look.skin} />
+      <path d="M78 98c-4-38 18-56 44-56s46 18 40 56c-8-24-24-30-42-30s-32 8-42 30z" fill={look.hair} />
       <path d="M92 152c-10 30-4 46 14 46m42-46c8 20 6 34 4 40" fill="none" stroke="#10233f" strokeWidth="5" strokeLinecap="round" />
       <circle cx="110" cy="200" r="8" fill="#10233f" />
       <circle cx="152" cy="198" r="7" fill="#f5b544" />
@@ -22,8 +27,8 @@ export default function Doctors() {
     <ul className="grid gap-6 lg:grid-cols-2">
       {CLINIC.doctors.map((d, i) => (
         <li key={d.name} data-reveal style={{ "--delay": `${i * 0.15}s` } as React.CSSProperties}>
-          <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-[2rem] p-8 text-center sm:flex-row sm:text-left ${i % 2 ? "bg-sun-soft" : "bg-[#e4eefd]"}`}>
-            <div className="size-40 shrink-0 overflow-hidden rounded-full"><div className="zoom size-full"><Figure coat={i % 2 ? "#f5b544" : "#1f57c3"} /></div></div>
+          <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-[2rem] p-8 text-center sm:p-10 sm:flex-row sm:text-left ${i % 2 ? "bg-sun-soft" : "bg-[#e4eefd]"}`}>
+            <div className="size-40 shrink-0 overflow-hidden rounded-full sm:size-44"><div className="zoom size-full"><Figure coat={i % 2 ? "#f5b544" : "#1f57c3"} look={LOOKS[i % LOOKS.length]} /></div></div>
             <div>
               <h3 className="font-display text-3xl font-bold tracking-tight">{d.name}</h3>
               <p className="text-lg font-semibold text-accent">{d.role}</p>

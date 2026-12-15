@@ -46,13 +46,15 @@ Done:
   contact form through `?doctor=` and `?date=`), "When and where" section with address and 112.
 - Services upgrade: photo page head, sticky jump chips, bigger photos, each Book button fills the
   form's problem box with the service (`?note=`).
+- Doctors upgrade: photo page head, bigger cards with two different drawn figures, "Not sure who
+  to see?" block, headed hours section.
 
 Pending:
 
 - "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
 - Store copies of the stock photos in the repo (needs the photo sites allowed).
 - Doctor pictures are drawings until a clinic gives real photos.
-- Upgrade Doctors and Contact the same way, one at a time (`PageHead` takes an optional `photo`).
+- Upgrade the Contact page the same way (`PageHead` takes an optional `photo`).
 - The ECG service photo shows a blood pressure monitor; find a better ECG photo.
 - Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
 
@@ -69,3 +71,4 @@ Pending:
 - 2026-12-15: Home upgrade: photo-led hero, quick booking strip, lighter card shading, "When and where" section, heartbeat moved to the closing banner. Added `indiaDate` and `startDate` with tests.
 - 2026-12-15: Services upgrade: photo `PageHead`, jump chips, service-aware Book buttons.
 - 2026-12-15: Dev note: a dev server can cache an empty file if it is read while being rewritten; touching the file fixes it.
+- 2026-12-15: Doctors upgrade: photo `PageHead`, bigger cards, different drawn figures, "Not sure who to see?" block.
