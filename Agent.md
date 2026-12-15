@@ -52,6 +52,11 @@ Done:
   form's problem box with the service (`?note=`).
 - Services rows: tinted panels with a "What we help with" list, "Bring with you" tip, the doctor who
   sees it, and a WhatsApp question button. Text lives in `SERVICE_DETAILS` in `src/site.ts`.
+- Share preview: each page has Open Graph tags and `public/og.jpg` (1200x630, drawn from the hero
+  photo). The image URL in the four `index.html` files is the live address; change it if the site moves.
+- Footer (`Footer`): address, directions, phone, WhatsApp, hours with today marked, page links.
+- FAQ (`Faq`) on Home and Contact: native open/close list, one answer open at a time. Answers use
+  only what the site already says; hours come from `src/site.ts`.
 - Doctors page: one large panel per doctor (`DoctorPanels`) with what they see patients for
   (`DOCTOR_DETAILS` in `src/site.ts`), their services (from `SERVICE_DETAILS`), Book and Ask on
   WhatsApp buttons. Home keeps the compact cards (`Doctors`).
@@ -94,3 +99,4 @@ Pending:
 - 2026-12-15: Set the clinic phone (9852104967): Call buttons now show, WhatsApp goes to that number, Call link on the Contact page. Removed the scroll progress bar.
 - 2026-12-15: Services page made more detailed: each service has a panel with what it covers, what to bring, who sees it, Book and Ask on WhatsApp buttons (`SERVICE_DETAILS`).
 - 2026-12-15: Doctors page made more detailed the same way as Services: large panels, "Sees patients for", linked services, Ask on WhatsApp. `slug` moved to `src/clinic.ts`.
+- 2026-12-15: Added the WhatsApp share preview (Open Graph tags and `og.jpg`), a richer navy footer and a FAQ section on Home and Contact. Lighthouse stays at 100 for speed, accessibility and best practices.

@@ -1,0 +1,42 @@
+import { MessageCircle, Plus } from "lucide-react";
+import { PAGES, enquiry } from "../clinic";
+import { groupHours } from "../logic.js";
+import { CLINIC } from "../site";
+
+const hours = groupHours(CLINIC.hours).map(({ label, text }) => `${label}: ${text}`).join(". ");
+
+const QUESTIONS: [string, React.ReactNode][] = [
+  ["How do I book an appointment?", "Choose a doctor and a date on the Contact page and press Send on WhatsApp. Your details open as a ready message. You press send, and the clinic replies to confirm your time."],
+  ["Is my appointment confirmed when I send the message?", "Not yet. It is confirmed when the clinic replies with your time."],
+  ["Do I need an account?", "No. The form only prepares a WhatsApp message. This website stores nothing."],
+  ["When is the clinic open?", `${hours}.`],
+  ["What should I bring?", <>Any earlier prescriptions and reports. For a child, the vaccination card. Each service on the <a className="font-semibold text-accent underline" href={PAGES[1].href}>Services page</a> lists what to bring.</>],
+  ["Do you make home visits?", "For elderly patients, on request. Ask on WhatsApp or call the clinic to arrange a time."],
+  ["What if it is an emergency?", <>Call <a className="font-bold underline" href="tel:112">112</a> or go to the nearest hospital. Do not wait for a reply on WhatsApp.</>],
+];
+
+export default function Faq() {
+  return (
+    <section className="wrap py-14 sm:py-20" aria-labelledby="faq-title">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
+          <h2 id="faq-title" className="title text-balance">Common questions</h2>
+          <p className="mt-3 max-w-[34ch] text-lg text-muted">Quick answers before you book. Still unsure? Ask us on WhatsApp.</p>
+          <a className="btn btn-lg mt-6" href={enquiry} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />Ask on WhatsApp</a>
+        </div>
+
+        <div data-reveal className="grid gap-3">
+          {QUESTIONS.map(([question, answer]) => (
+            <details key={question} name="faq" className="group rounded-2xl border border-line bg-white open:border-accent/40 open:shadow-lg open:shadow-ink/5">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-display text-lg font-bold marker:hidden [&::-webkit-details-marker]:hidden">
+                {question}
+                <Plus size={22} className="shrink-0 text-accent transition-transform duration-200 group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="max-w-[60ch] px-5 pb-5 text-lg text-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

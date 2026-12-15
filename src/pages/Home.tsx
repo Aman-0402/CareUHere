@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import { CallToAction } from "../components/Blocks";
 import DayLine from "../components/DayLine";
 import Doctors from "../components/Doctors";
+import Faq from "../components/Faq";
 import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import ServiceCards from "../components/ServiceCards";
@@ -32,6 +33,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Faq />
       <CallToAction />
     </>
   );

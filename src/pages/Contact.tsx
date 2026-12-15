@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CircleAlert, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHead } from "../components/Blocks";
 import DayLine from "../components/DayLine";
+import Faq from "../components/Faq";
 import { directions } from "../clinic";
 import { appointmentMessage, groupHours, indiaDate, startDate, validateAppointment, whatsappUrl } from "../logic.js";
 import { useNow } from "../motion";
@@ -164,6 +165,7 @@ export default function Contact() {
           </p>
         </div>
       </section>
+      <Faq />
     </>
   );
 }
