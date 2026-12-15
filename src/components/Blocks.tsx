@@ -20,7 +20,7 @@ export function PageHead({ title, text, photo, focus = "60% 30%" }: { title: str
         {photo && (
           <div className="relative h-48 overflow-hidden sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[60%]">
             <div className="settle absolute inset-0">
-              <img src={photo} alt="" fetchPriority="high" style={{ objectPosition: focus }} className="absolute inset-0 size-full object-cover" onError={(e) => e.currentTarget.remove()} />
+              <img src={photo} alt="" fetchPriority="high" style={{ objectPosition: focus }} className="hero-zoom absolute inset-0 size-full object-cover" onError={(e) => e.currentTarget.remove()} />
             </div>
             <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:to-55%" />
           </div>

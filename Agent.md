@@ -39,7 +39,8 @@ Done:
 - All four pages designed: Home, Services, Doctors, Contact.
 - Photos for all six services and the home first screen, saved as WebP in `public/photos/` (from Pexels).
 - Animations in `src/motion.css` and `src/motion.ts`: heartbeat line, scroll reveals, card glow,
-  moving service strip, live day timeline, page transitions. All stop for reduced motion.
+  moving service strip, live day timeline, page transitions, hero photo zoom on scroll (`.hero-zoom`),
+  card tilt toward the mouse (`data-glow` cards). All stop for reduced motion.
 - Booking form with live WhatsApp message preview and doctor preselect.
 - Mobile bottom bar (Call shows once a clinic phone is set).
 - Home upgrade pass 1: photo-led first screen, quick booking strip (doctor and date go to the
@@ -78,3 +79,4 @@ Pending:
 - 2026-12-15: Contact upgrade: photo `PageHead`, sticky message preview, grouped timings, timeline under timings. Added `groupHours` with a test.
 - 2026-12-15: Lighthouse fixes: stock photos saved in the repo as small WebP files (no more third-party cookie), hero and page head images preloaded, doctor names are `h2` on the Doctors page. LCP fell from about 4 s to 1.3 to 2.5 s.
 - 2026-12-15: `vite preview` served the JS as HTML under the `/CareUHere/` base (blank page). Test a production build with a plain static server instead.
+- 2026-12-15: Added hero photo zoom on scroll and card tilt. CSS and a few lines in `motion.ts`, no new package. Both off for reduced motion; tilt is mouse only.

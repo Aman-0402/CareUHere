@@ -46,7 +46,7 @@ export default function Hero() {
             <ClinicScene name={CLINIC.name} />
             {HERO_PHOTO && (
               <img src={HERO_PHOTO} srcSet={`${HERO_PHOTO_SMALL} 800w, ${HERO_PHOTO} 1600w`} sizes="(min-width: 1024px) 68vw, 100vw" alt="A doctor talking with a patient" fetchPriority="high"
-                className="absolute inset-0 size-full object-cover object-[60%_25%]" onError={(e) => e.currentTarget.remove()} />
+                className="hero-zoom absolute inset-0 size-full object-cover object-[60%_25%]" onError={(e) => e.currentTarget.remove()} />
             )}
           </div>
           <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:to-55%" />

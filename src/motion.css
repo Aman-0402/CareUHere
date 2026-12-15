@@ -47,9 +47,23 @@
   translate: 0 0;
 }
 
-/* Photo cards: light follows the pointer, photo leans in. */
+/* Hero and page head photos zoom in slowly and drift up as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .motion .hero-zoom {
+    animation: hero-zoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+}
+
+/* Photo cards: light follows the pointer, photo leans in, card tilts toward the pointer. */
 [data-glow] {
   position: relative;
+}
+
+.motion [data-glow] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 [data-glow]::after {
@@ -135,6 +149,7 @@
   animation: rise 0.3s ease both;
 }
 
+@keyframes hero-zoom { to { scale: 1.14; translate: 0 -4%; } }
 @keyframes grow-x { to { transform: scaleX(1); } }
 @keyframes rise { from { opacity: 0; translate: 0 28px; } }
 @keyframes settle { from { scale: 1.14; } }
