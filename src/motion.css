@@ -3,23 +3,6 @@
   navigation: auto;
 }
 
-.scroll-progress {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 40;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-sun));
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
 /* Arrival on first load */
 .rise {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -150,7 +133,6 @@
 }
 
 @keyframes hero-zoom { to { scale: 1.14; translate: 0 -4%; } }
-@keyframes grow-x { to { transform: scaleX(1); } }
 @keyframes rise { from { opacity: 0; translate: 0 28px; } }
 @keyframes settle { from { scale: 1.14; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }

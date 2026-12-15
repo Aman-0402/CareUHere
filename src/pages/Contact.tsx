@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { CircleAlert, MapPin, MessageCircle } from "lucide-react";
+import { CircleAlert, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHead } from "../components/Blocks";
 import DayLine from "../components/DayLine";
 import { directions } from "../clinic";
@@ -154,6 +154,9 @@ export default function Contact() {
         <div data-reveal>
           <h2 className="title">Find us</h2>
           <p className="mt-6 text-lg text-muted">{CLINIC.address}</p>
+          {CLINIC.phone && (
+            <a className="btn btn-lg mt-4" href={`tel:+91${CLINIC.phone}`}><Phone size={20} aria-hidden />Call {CLINIC.phone.slice(0, 5)} {CLINIC.phone.slice(5)}</a>
+          )}
           <MapEmbed />
           <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
           <p className="mt-4 rounded-2xl bg-sun-soft p-4">

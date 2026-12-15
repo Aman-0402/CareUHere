@@ -24,6 +24,7 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
   Keep the small footer demo line and `noindex`, since the clinic is fictional.
 - Names and address are made up. No real clinic's or doctor's name, no made-up phone number
   (it could be a stranger's), no invented reviews, ratings, patient counts or qualifications.
+  The clinic phone in `src/site.ts` (9852104967) was given by the owner on 2026-12-15 and is public.
 - This repository is public: no lead data, no secrets.
 
 ## Design
@@ -44,7 +45,7 @@ Done:
 - Booking form with live WhatsApp message preview and doctor preselect. Checked by
   `validateAppointment` in `src/logic.js` (name, doctor, date, closed days, note length); errors show
   under each field after leaving it or on send, and the first bad field gets focus.
-- Mobile bottom bar (Call shows once a clinic phone is set).
+- Mobile bottom bar (Call shows once a clinic phone is set; it is set now).
 - Home upgrade pass 1: photo-led first screen, quick booking strip (doctor and date go to the
   contact form through `?doctor=` and `?date=`), "When and where" section with address and 112.
 - Services upgrade: photo page head, sticky jump chips, bigger photos, each Book button fills the
@@ -59,7 +60,7 @@ Done:
 
 Pending:
 
-- "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
+- "Website by" name and number (line hidden until then) in `src/site.ts`.
 - Doctor pictures are drawings until a clinic gives real photos.
 - Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
 
@@ -85,3 +86,4 @@ Pending:
 - 2026-12-15: Fixed `#section` links (for example `services/#ecg`, `contact/#book`) not jumping on a fresh page load: `App` now scrolls to the section once the page is drawn.
 - 2026-12-15: Form validation: `validateAppointment` (with tests), inline errors, focus on the first bad field, sent message with a fallback link, cleaned message text. Contact map now loads only after "Show map" (lazy and private). Fixed a long note stretching the preview bubble and squeezing the form. Photos decode async.
 - 2026-12-15: Lighthouse varies on the first run after a server starts (Contact 94 then 100). Run it twice and use the second.
+- 2026-12-15: Set the clinic phone (9852104967): Call buttons now show, WhatsApp goes to that number, Call link on the Contact page. Removed the scroll progress bar.

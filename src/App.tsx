@@ -24,7 +24,6 @@ export default function App({ page }: { page: keyof typeof views }) {
 
   return (
     <>
-      <div className="scroll-progress" aria-hidden />
       <Header page={page} />
       <main className="overflow-x-clip"><Page /></main>
 

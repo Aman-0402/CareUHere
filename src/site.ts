@@ -3,7 +3,7 @@ export const CLINIC = {
   name: "CareUHere",
   tagline: "Family clinic in Bokaro Steel City",
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
-  phone: "",
+  phone: "9852104967",
   address: "Main Road, Sector 4, Bokaro Steel City, Jharkhand 827004",
   mapQuery: "Sector 4, Bokaro Steel City",
   // 0 is Sunday. Times are India time, 24 hour.
