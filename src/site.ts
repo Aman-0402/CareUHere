@@ -1,10 +1,10 @@
-// Everything to change before showing this demo to a clinic.
+// Made-up details. Replace all of them with the real clinic's before it goes live for them.
 export const CLINIC = {
   name: "CareUHere",
   tagline: "Family clinic in Bokaro Steel City",
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
   phone: "",
-  address: "Sector 4, Bokaro Steel City, Jharkhand (sample address)",
+  address: "Main Road, Sector 4, Bokaro Steel City, Jharkhand 827004",
   mapQuery: "Sector 4, Bokaro Steel City",
   // 0 is Sunday. Times are India time, 24 hour.
   hours: {
@@ -17,8 +17,8 @@ export const CLINIC = {
     6: [["09:00", "13:00"], ["17:00", "20:30"]],
   } as Record<number, [string, string][]>,
   doctors: [
-    { name: "Dr. Your Name", role: "General physician", note: "Fever, sugar, blood pressure and family health." },
-    { name: "Dr. Second Doctor", role: "Child specialist", note: "Vaccination, growth checks and childhood illness." },
+    { name: "Dr. Ira Sengar", role: "General physician", note: "Fever, sugar, blood pressure and family health." },
+    { name: "Dr. Kabir Ahlawat", role: "Child specialist", note: "Vaccination, growth checks and childhood illness." },
   ],
   services: [
     ["General check-up", "Fever, cold, stomach and body pain."],
@@ -50,5 +50,5 @@ export const SERVICE_PHOTOS: Record<string, string> = {
 // Where to centre a photo when a card crops it (CSS object-position).
 export const PHOTO_FOCUS: Record<string, string> = { "Diabetes and BP care": "25% center" };
 
-// "Website by" line. Fill in your own name and number.
-export const DEVELOPER = { name: "Your web developer", phone: "" };
+// "Website by" line in the footer. Hidden until a name is filled in.
+export const DEVELOPER = { name: "", phone: "" };

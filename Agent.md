@@ -20,8 +20,10 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
   without waiting to be asked.
 - No `Co-Authored-By` line or other co-author or tool attribution in commits.
 - Add a log entry below with every change.
-- Keep the "Sample website" banner and `noindex`. No real clinic's or doctor's name, no invented
-  reviews, ratings, patient counts or qualifications.
+- The site should read like a real clinic's: no "sample" banner or wording (decided 2026-12-15).
+  Keep the small footer demo line and `noindex`, since the clinic is fictional.
+- Names and address are made up. No real clinic's or doctor's name, no made-up phone number
+  (it could be a stranger's), no invented reviews, ratings, patient counts or qualifications.
 - This repository is public: no lead data, no secrets.
 
 ## Design
@@ -43,7 +45,7 @@ Done:
 
 Pending:
 
-- "Website by" name and number, and clinic phone, in `src/site.ts`.
+- "Website by" name and number (line hidden until then), and clinic phone, in `src/site.ts`.
 - Store copies of the stock photos in the repo (needs the photo sites allowed).
 - Doctor pictures are drawings until a clinic gives real photos.
 
@@ -56,3 +58,4 @@ Pending:
 - 2026-12-15: Added the large service cards to the home page.
 - 2026-12-15: Checked the live photos and reframed the blood pressure photo.
 - 2026-12-15: Completed all pages with animations; new child health, ECG and home visit photos.
+- 2026-12-15: Removed sample wording; added made-up doctor names and address.

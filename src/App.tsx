@@ -18,9 +18,6 @@ export default function App({ page }: { page: keyof typeof views }) {
   return (
     <>
       <div className="scroll-progress" aria-hidden />
-      <p className="bg-ink px-4 py-2 text-center text-sm text-white">
-        Sample website. Names, doctors and address are placeholders.
-      </p>
       <Header page={page} />
       <main className="overflow-x-clip"><Page /></main>
 
@@ -30,12 +27,14 @@ export default function App({ page }: { page: keyof typeof views }) {
           <nav aria-label="Footer" className="flex flex-wrap gap-4">
             {PAGES.map((p) => <a key={p.id} href={p.href}>{p.label}</a>)}
           </nav>
-          <p>Stock photos from Pexels and Unsplash.</p>
-          <p>
-            Website by {DEVELOPER.phone
+          <p>Demo site for a fictional clinic. Photos from Pexels and Unsplash.</p>
+          {DEVELOPER.name && (
+            <p>
+              Website by {DEVELOPER.phone
               ? <a className="font-semibold text-accent underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${CLINIC.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a>
               : <span className="font-semibold">{DEVELOPER.name}</span>}
-          </p>
+            </p>
+          )}
         </div>
       </footer>
 
