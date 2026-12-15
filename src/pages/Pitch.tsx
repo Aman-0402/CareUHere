@@ -2,7 +2,7 @@ import { Check, Gauge, MessageCircle, ArrowRight, Smartphone, Clock, ShieldCheck
 import { PageHead } from "../components/Blocks";
 import { t } from "../i18n";
 import { whatsappUrl } from "../logic.js";
-import { CLINIC, DEVELOPER, HERO_PHOTO } from "../site";
+import { CLINIC, DEVELOPER, HERO_PHOTO, HERO_PHOTO_SMALL } from "../site";
 
 const FEATURES = [
   [MessageCircle, "Booking on WhatsApp", "Patients pick a doctor, a date and morning or evening. They see the exact message before it opens in your WhatsApp."],
@@ -31,7 +31,7 @@ export default function Pitch() {
   const ask = DEVELOPER.phone ? whatsappUrl(DEVELOPER.phone, t("Hello {developer}, I want a website like {name} for my clinic.", { developer: DEVELOPER.name, name: CLINIC.name })) : "";
   return (
     <>
-      <PageHead title="A website like this for your clinic" text="Patients find your hours, see your doctors and book on WhatsApp, all from their phone." photo={HERO_PHOTO} focus="70% 30%" />
+      <PageHead title="A website like this for your clinic" text="Patients find your hours, see your doctors and book on WhatsApp, all from their phone." photo={HERO_PHOTO} small={HERO_PHOTO_SMALL} focus="70% 30%" />
 
       <section className="wrap py-14" aria-labelledby="feat-title">
         <h2 id="feat-title" data-reveal className="title mb-8">{t("What your patients get")}</h2>
