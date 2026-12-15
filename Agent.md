@@ -33,6 +33,24 @@ City to sell them a website. React, Vite, Tailwind. English. No backend.
 - Bricolage Grotesque for headings, Figtree for text. Max width 1500px, phones from 360px.
 - Picture-led, icons only where needed. Design one section at a time, homepage first.
 
+## New clinic checklist
+
+Making this site for a real clinic (do not push a real clinic's data to this public repo; work in a copy):
+
+1. `src/site.ts`: `CLINIC` (name, tagline, phone without +91, address, `mapQuery`, `hours`, doctors, services),
+   `DOCTOR_DETAILS`, `SERVICE_DETAILS`, `DEVELOPER`. Keep the doctor names, qualifications and services
+   exactly as the clinic confirms. Nothing invented.
+2. Photos: replace `public/photos/*.webp` (keep the file names or update `HERO_PHOTO` and `SERVICE_PHOTOS`).
+   Use the clinic's own photos if it has them. Update the preload tags in each `index.html` if a name changes.
+3. Doctor pictures: swap the drawn `Figure` for real photos once the clinic gives them.
+4. `public/og.jpg`: redraw the 1200x630 share image with the new name.
+5. Web address: `base` in `vite.config.ts`, the `/CareUHere/` links in the four page `index.html` files
+   (`og:url`, `og:image`), and `.github/workflows` if the repository name changes.
+6. `404.html` and `get-a-website/` have no share tags. Add them only if those pages are shared.
+7. Remove the `noindex` meta tag and the footer demo line, and delete `get-a-website/` (and its link in
+   `Footer.tsx`), because the clinic is real and the pitch page is for selling.
+8. `npm test`, `npm run check`, `npm run build`, then check Home and Contact at 390 px and run Lighthouse twice.
+
 ## Progress
 
 Done:
@@ -120,3 +138,4 @@ Pending:
 - 2026-12-15: Added an Add to contacts button (vCard 3.0 download: name, tagline, phone, address) on Contact and in the footer. `clinicVCard` tested. Tests: 18 pass.
 - 2026-12-15: Added the "Get a website like this" pitch page (`get-a-website/`): what patients get, what is in the site, 3 steps, WhatsApp button to the developer (hidden until `DEVELOPER` is set). Footer links to it next to "Website by".
 - 2026-12-15: Colour pass: warmer page background, lighter closing banner and day timeline, green "Open now" pill (marigold pill when closed). Less navy overall. Revert with `git revert` if not liked.
+- 2026-12-16: Lighthouse on the colour pass (mobile, production build, second run): Home, Services, Doctors, Contact 100 / 100 / 100. Pitch page was 93 (no image preload); added the hero preload to `get-a-website/index.html`, now 98. Checked Home and Pitch at 390 px: no sideways overflow. Added the New clinic checklist.
