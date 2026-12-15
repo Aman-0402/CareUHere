@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import Header, { Logo } from "./components/Header";
 import { BOOK, PAGES, enquiry } from "./clinic";
@@ -14,6 +15,12 @@ const views = { home: Home, services: Services, doctors: Doctors, contact: Conta
 export default function App({ page }: { page: keyof typeof views }) {
   const Page = views[page];
   useMotion();
+
+  // The page is drawn after the browser looks for #section, so jump there once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   return (
     <>

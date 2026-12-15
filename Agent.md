@@ -80,3 +80,4 @@ Pending:
 - 2026-12-15: `vite preview` served the JS as HTML under the `/CareUHere/` base (blank page). Test a production build with a plain static server instead.
 - 2026-12-15: Added hero photo zoom on scroll and card tilt. CSS and a few lines in `motion.ts`, no new package. Both off for reduced motion; tilt is mouse only.
 - 2026-12-15: New ECG photo (Pexels 8460089): a patient with electrodes next to an ECG machine. Replaces the blood pressure monitor picture.
+- 2026-12-15: Fixed `#section` links (for example `services/#ecg`, `contact/#book`) not jumping on a fresh page load: `App` now scrolls to the section once the page is drawn.
