@@ -64,6 +64,9 @@ Done:
   to see?" block, headed hours section.
 - Contact upgrade: photo page head, blue message preview that stays in view, identical days
   joined in the timings table (`groupHours`), day timeline moved under the timings.
+- Booking form "Preferred time" (No preference, Morning, Evening). Options come from the real hours
+  of the chosen date (`sessionsFor` in `src/logic.js`); closed or already ended sessions are greyed and
+  rejected by `validateAppointment`. The choice goes into the WhatsApp message.
 - All four pages upgraded. `PageHead` takes an optional `photo`.
 - Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
   practices 100. SEO is 63 only because of the deliberate `noindex`.
@@ -100,3 +103,4 @@ Pending:
 - 2026-12-15: Services page made more detailed: each service has a panel with what it covers, what to bring, who sees it, Book and Ask on WhatsApp buttons (`SERVICE_DETAILS`).
 - 2026-12-15: Doctors page made more detailed the same way as Services: large panels, "Sees patients for", linked services, Ask on WhatsApp. `slug` moved to `src/clinic.ts`.
 - 2026-12-15: Added the WhatsApp share preview (Open Graph tags and `og.jpg`), a richer navy footer and a FAQ section on Home and Contact. Lighthouse stays at 100 for speed, accessibility and best practices.
+- 2026-12-15: Added morning/evening preferred time to the booking form (`sessionsFor`, session rules in `validateAppointment`, "Preferred time" line in the message). Choice resets if the new date lacks that session. Tests: 16 pass.

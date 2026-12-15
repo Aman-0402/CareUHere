@@ -4,12 +4,12 @@ import { PageHead } from "../components/Blocks";
 import DayLine from "../components/DayLine";
 import Faq from "../components/Faq";
 import { directions } from "../clinic";
-import { appointmentMessage, groupHours, indiaDate, startDate, validateAppointment, whatsappUrl } from "../logic.js";
+import { appointmentMessage, groupHours, indiaDate, sessionsFor, startDate, time12, validateAppointment, whatsappUrl } from "../logic.js";
 import { useNow } from "../motion";
 import { CLINIC, SERVICE_PHOTOS } from "../site";
 
-type Name = "patient" | "doctor" | "date" | "note";
-const ORDER: Name[] = ["patient", "doctor", "date", "note"];
+type Name = "patient" | "doctor" | "date" | "session" | "note";
+const ORDER: Name[] = ["patient", "doctor", "date", "session", "note"];
 const NOTE_LIMIT = 300;
 
 function FieldError({ name, text }: { name: Name; text?: string }) {
@@ -30,11 +30,20 @@ function Appointment() {
     patient: "",
     doctor: CLINIC.doctors.find((d) => d.name === asked.get("doctor"))?.name ?? "Any available doctor",
     date: startDate(asked.get("date"), today),
+    session: "any",
     note: (asked.get("note") ?? "").slice(0, NOTE_LIMIT),
   });
   const [touched, setTouched] = useState<Partial<Record<Name, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [sent, setSent] = useState(false);
+
+  // A session can be chosen if the clinic has it on that day and it has not ended yet today.
+  const canBook = (date: string, id: string) => {
+    const day = new Date(Date.parse(date)).getUTCDay();
+    const found = sessionsFor(CLINIC.hours, day).find((x: { id: string }) => x.id === id);
+    return !!found && !(date === today && now.time >= found.to);
+  };
+  const daySessions = sessionsFor(CLINIC.hours, new Date(Date.parse(form.date)).getUTCDay());
 
   const errors = validateAppointment(form, { today, now, hours: CLINIC.hours, doctors: CLINIC.doctors.map((d) => d.name) });
   const shown = (name: Name) => (touched[name] || submitted ? errors[name] : undefined);
@@ -48,8 +57,9 @@ function Appointment() {
     "aria-describedby": shown(name) ? `e-${name}` : undefined,
   });
 
-  const message = appointmentMessage(CLINIC.name, form);
-  const preview = appointmentMessage(CLINIC.name, { ...form, patient: form.patient.trim() ? form.patient : "your name" });
+  const time = form.session === "any" ? "" : daySessions.find((x: { id: string }) => x.id === form.session)?.label;
+  const message = appointmentMessage(CLINIC.name, { ...form, time });
+  const preview = appointmentMessage(CLINIC.name, { ...form, time, patient: form.patient.trim() ? form.patient : "your name" });
   const link = whatsappUrl(CLINIC.phone, message);
 
   function send(e: FormEvent) {
@@ -57,7 +67,7 @@ function Appointment() {
     setSubmitted(true);
     const first = ORDER.find((name) => errors[name]);
     if (first) {
-      document.getElementById(`f-${first}`)?.focus();
+      document.getElementById(first === "session" ? "f-session-any" : `f-${first}`)?.focus();
       return;
     }
     window.open(link, "_blank", "noopener");
@@ -83,9 +93,43 @@ function Appointment() {
         </label>
 
         <label className="label">Preferred date
-          <input className="field" type="date" min={today} max={lastDay} {...field("date")} />
+          <input className="field" type="date" min={today} max={lastDay} {...field("date")}
+            onChange={(e) => {
+              const date = e.target.value;
+              setForm((f) => ({ ...f, date, session: f.session === "any" || canBook(date, f.session) ? f.session : "any" }));
+              setSent(false);
+            }} />
           <FieldError name="date" text={shown("date")} />
         </label>
+
+        <fieldset className="grid gap-2" aria-describedby={shown("session") ? "e-session" : undefined}>
+          <legend className="mb-1 text-sm font-semibold">Preferred time</legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {[
+              { id: "any", title: "No preference", hint: "Any open time", enabled: true },
+              ...(["morning", "evening"] as const).map((id) => {
+                const found = daySessions.find((x: { id: string }) => x.id === id);
+                const enabled = canBook(form.date, id);
+                return {
+                  id,
+                  title: id === "morning" ? "Morning" : "Evening",
+                  hint: !found ? "Not open this day" : enabled ? `${time12(found.from)} to ${time12(found.to)}` : "Ended for today",
+                  enabled,
+                };
+              }),
+            ].map((option) => (
+              <label key={option.id}
+                className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-white p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-[#e4eefd] has-[:checked]:ring-2 has-[:checked]:ring-accent/30 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sun">
+                <input className="sr-only" type="radio" name="session" id={`f-session-${option.id}`} value={option.id} disabled={!option.enabled}
+                  checked={form.session === option.id}
+                  onChange={() => { setForm({ ...form, session: option.id }); setTouched((t) => ({ ...t, session: true })); setSent(false); }} />
+                <span className="font-semibold">{option.title}</span>
+                <span className="text-sm text-muted">{option.hint}</span>
+              </label>
+            ))}
+          </div>
+          <FieldError name="session" text={shown("session")} />
+        </fieldset>
 
         <label className="label">Problem (optional)
           <textarea className="field min-h-24 py-2" {...field("note")} aria-describedby={shown("note") ? "e-note" : "count-note"} />

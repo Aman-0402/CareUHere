@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appointmentMessage, dayPercent, groupHours, indiaDate, indiaNow, openStatus, startDate, validateAppointment, whatsappUrl } from "../src/logic.js";
+import { appointmentMessage, dayPercent, groupHours, indiaDate, indiaNow, openStatus, sessionsFor, startDate, validateAppointment, whatsappUrl } from "../src/logic.js";
 
 const hours = { 1: [["09:00", "13:00"], ["17:00", "20:30"]], 3: [["09:00", "13:00"]] };
 
@@ -97,4 +97,33 @@ test("validateAppointment limits the note", () => {
 test("appointmentMessage tidies spaces and hidden characters", () => {
   const text = appointmentMessage("CareUHere", { patient: "Ravi   Kumar", doctor: "Any", date: "2026-12-20", note: "cough\u0007  and   fever" });
   assert.equal(text, "Appointment request for CareUHere\nPatient: Ravi Kumar\nDoctor: Any\nPreferred date: 20-12-2026\nProblem: cough and fever");
+});
+
+test("sessionsFor names the morning and evening sessions of a day", () => {
+  assert.deepEqual(sessionsFor(rules.hours, 2), [
+    { id: "morning", from: "09:00", to: "13:00", label: "Morning (9:00 am to 1:00 pm)" },
+    { id: "evening", from: "17:00", to: "20:30", label: "Evening (5:00 pm to 8:30 pm)" },
+  ]);
+  assert.deepEqual(sessionsFor(rules.hours, 3).map((s) => s.id), ["morning"]);
+  assert.deepEqual(sessionsFor(rules.hours, 5), []);
+});
+
+test("appointmentMessage includes the preferred time when one is chosen", () => {
+  const base = { patient: "Ravi", doctor: "Any", date: "2026-12-20", note: "cough" };
+  assert.equal(
+    appointmentMessage("CareUHere", { ...base, time: "Morning (9:00 am to 1:00 pm)" }),
+    "Appointment request for CareUHere\nPatient: Ravi\nDoctor: Any\nPreferred date: 20-12-2026\nPreferred time: Morning (9:00 am to 1:00 pm)\nProblem: cough",
+  );
+  assert.ok(!appointmentMessage("CareUHere", base).includes("Preferred time"));
+});
+
+test("validateAppointment checks the preferred time", () => {
+  assert.deepEqual(check({ date: "2026-12-15", session: "evening" }, { now: { day: 2, time: "10:00" } }), {});
+  assert.deepEqual(check({ session: "any" }), {});
+  assert.equal(check({ session: "night" }).session, "Choose a time from the list.");
+  // 2026-12-16 is a Wednesday, which has a morning session only.
+  assert.equal(check({ date: "2026-12-16", session: "evening" }).session, "The clinic has no evening session on Wednesdays. Choose another time or day.");
+  assert.equal(check({ date: "2026-12-15", session: "morning" }, { now: { day: 2, time: "14:00" } }).session, "The morning session has ended for today. Choose another time.");
+  // a date problem is reported on the date, not twice
+  assert.equal(check({ date: "", session: "evening" }).session, undefined);
 });

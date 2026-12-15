@@ -37,12 +37,13 @@ export const whatsappUrl = (phone, text) =>
 /** Hidden control characters out, runs of spaces made single. */
 const clean = (text) => text.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").replace(/[ \t]+/g, " ").trim();
 
-export function appointmentMessage(clinic, { patient, doctor, date, note }) {
+export function appointmentMessage(clinic, { patient, doctor, date, note, time }) {
   return [
     `Appointment request for ${clinic}`,
     `Patient: ${clean(patient)}`,
     `Doctor: ${doctor}`,
     `Preferred date: ${date.split("-").reverse().join("-")}`,
+    time && `Preferred time: ${time}`,
     clean(note) && `Problem: ${clean(note)}`,
   ].filter(Boolean).join("\n");
 }
@@ -85,7 +86,7 @@ const addDays = (date, days) => new Date(Date.parse(date) + days * 86_400_000).t
  * Problems with an appointment request, by field. Empty when it is fine.
  * @returns {Record<string, string>}
  */
-export function validateAppointment({ patient, doctor, date, note }, { today, now, hours, doctors }) {
+export function validateAppointment({ patient, doctor, date, note, session = "any" }, { today, now, hours, doctors }) {
   const errors = {};
 
   const name = patient.trim();
@@ -107,6 +108,22 @@ export function validateAppointment({ patient, doctor, date, note }, { today, no
     else if (date === today && now.time >= sessions[sessions.length - 1][1]) errors.date = "The clinic is closed for today. Choose another day.";
   }
 
+  if (!["any", "morning", "evening"].includes(session)) errors.session = "Choose a time from the list.";
+  else if (session !== "any" && !errors.date) {
+    const day = new Date(Date.parse(date)).getUTCDay();
+    const chosen = sessionsFor(hours, day).find((x) => x.id === session);
+    if (!chosen) errors.session = `The clinic has no ${session} session on ${DAYS[day]}s. Choose another time or day.`;
+    else if (date === today && now.time >= chosen.to) errors.session = `The ${session} session has ended for today. Choose another time.`;
+  }
+
   if (note.length > 300) errors.note = "Keep it to 300 characters or fewer.";
   return errors;
+}
+
+/** The morning and evening sessions of one weekday, named for the booking form. */
+export function sessionsFor(hours, day) {
+  return (hours[day] ?? []).map(([from, to]) => {
+    const id = from < "12:00" ? "morning" : "evening";
+    return { id, from, to, label: `${id === "morning" ? "Morning" : "Evening"} (${time12(from)} to ${time12(to)})` };
+  });
 }
