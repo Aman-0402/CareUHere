@@ -59,6 +59,7 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 ## Progress
 
+- 2026-12-18: added README.md (what the site is, live link, pages).
 Done:
 
 - All four pages designed: Home, Services, Doctors, Contact.
