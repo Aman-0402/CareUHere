@@ -26,7 +26,7 @@ City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in
 - No `Co-Authored-By` line or other co-author or tool attribution in commits.
 - Add a log entry below with every change.
 - The site should read like a real clinic's: no "sample" banner or wording (decided 2026-12-15).
-  Keep the small footer demo line and `noindex`, since the clinic is fictional.
+  The footer demo line was removed too (2026-12-18). Keep `noindex`, since the clinic is fictional.
 - Names and address are made up. No real clinic's or doctor's name, no made-up phone number
   (it could be a stranger's), no invented reviews, ratings, patient counts or qualifications.
   The clinic phone in `src/site.ts` (9852104967) was given by the owner on 2026-12-15 and is public.
@@ -156,3 +156,5 @@ Pending:
 - 2026-12-16: WhatsApp messages now follow the chosen language (booking request with doctor and time in Hindi, general enquiry, ask about a doctor or service, pitch and developer messages). `appointmentMessage(clinic, fields, lang)` stays English by default; `enquiry` in `src/clinic.ts` is now a function. Tests: 24 pass. Replaces the earlier choice to keep the message in English.
 - 2026-12-16: Lighthouse on the Hindi pages (mobile, production build, second run): Home, Services, Doctors, Contact 100 / 100 / 100 (LCP 1.3 to 1.4 s). The pitch page was 86 because it preloaded the 1600 px photo on phones, which slowed the main script (the English pitch page had dropped to 90 too). `PageHead` takes an optional `small` photo (`srcSet`), and the pitch page now preloads the 800 px photo on phones like Home: performance 98 English, 94 Hindi, FCP 0.9 s, LCP 1.1 s. Open: layout shift on the pitch page only (0.084 English, 0.153 Hindi) from its long heading re-wrapping when the web fonts load.
 - 2026-12-16: Pitch page heading shift: `get-a-website/index.html` preloads the two main latin fonts (Vite rewrites the `/node_modules/@fontsource-variable/...` paths to the hashed build files). English pitch page: layout shift 0, performance 100. Hindi pitch page still shifts (0.152) because the Devanagari font (120 KB) arrives late; not preloaded, so English visitors do not download it. Font preloads on the other pages made slow Lighthouse runs more frequent (FCP 2.7 s instead of 0.9 s), so they were removed there. Lighthouse swings between two values on some runs; repeat three to five times before judging a change.
+
+- Footer now says only "Photos from Pexels." (removed the demo / fictional clinic wording, 2026-12-18). `noindex` kept.

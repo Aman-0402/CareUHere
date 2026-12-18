@@ -185,7 +185,7 @@ export const HI = {
   "The link may be old or mistyped. Your clinic is still open: pick a page below or message us.": "लिंक पुराना या ग़लत लिखा हो सकता है। आपका क्लिनिक फिर भी खुला है: नीचे से कोई पेज चुनें या हमें संदेश भेजें।",
 
   // Footer
-  "Demo site for a fictional clinic. Photos from Pexels.": "काल्पनिक क्लिनिक के लिए डेमो साइट। तस्वीरें Pexels से।",
+  "Photos from Pexels.": "तस्वीरें Pexels से।",
   "Website by": "वेबसाइट बनाने वाले:",
 
   // Get a website like this
