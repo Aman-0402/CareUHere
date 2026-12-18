@@ -158,3 +158,4 @@ Pending:
 - 2026-12-16: Pitch page heading shift: `get-a-website/index.html` preloads the two main latin fonts (Vite rewrites the `/node_modules/@fontsource-variable/...` paths to the hashed build files). English pitch page: layout shift 0, performance 100. Hindi pitch page still shifts (0.152) because the Devanagari font (120 KB) arrives late; not preloaded, so English visitors do not download it. Font preloads on the other pages made slow Lighthouse runs more frequent (FCP 2.7 s instead of 0.9 s), so they were removed there. Lighthouse swings between two values on some runs; repeat three to five times before judging a change.
 
 - Footer now says only "Photos from Pexels." (removed the demo / fictional clinic wording, 2026-12-18). `noindex` kept.
+- Design polish: the line between booking steps reveals with a clip instead of scaling from zero.

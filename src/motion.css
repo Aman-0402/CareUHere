@@ -115,13 +115,12 @@
 
 /* The line joining the booking steps fills as the section arrives. */
 .motion .step-line {
-  scale: 0 1;
-  transform-origin: left;
-  transition: scale 1.6s ease 0.2s;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
 }
 
 .motion .in .step-line {
-  scale: 1 1;
+  clip-path: inset(0);
 }
 
 .bubble {
