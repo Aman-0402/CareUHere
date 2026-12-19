@@ -88,4 +88,4 @@ export const SERVICE_DETAILS: Record<string, { covers: string[]; bring: string; 
 export const PHOTO_FOCUS: Record<string, string> = { "Diabetes and BP care": "25% center" };
 
 // "Website by" line in the footer. Hidden until a name is filled in.
-export const DEVELOPER = { name: "", phone: "" };
+export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };

@@ -40,16 +40,16 @@ export default function Header({ page }: { page: string }) {
     <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
       <div className="wrap flex min-h-18 items-center justify-between gap-4">
         <Logo />
-        <nav aria-label={t("Main")} className="hidden gap-2 md:flex">{links}</nav>
+        <nav aria-label={t("Main")} className="hidden gap-2 lg:flex">{links}</nav>
         <div className="flex items-center gap-2">
           <LanguageSwitch />
           <a className="btn btn-primary hidden md:inline-flex" href={BOOK}>{t("Book appointment")}</a>
-          <button className="btn size-11 px-0 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={t("Menu")}>
+          <button className="btn size-11 px-0 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={t("Menu")}>
             {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
         </div>
       </div>
-      {open && <nav id="menu" aria-label={t("Main")} className="menu wrap grid gap-1 pb-4 md:hidden">{links}</nav>}
+      {open && <nav id="menu" aria-label={t("Main")} className="menu wrap grid gap-1 pb-4 lg:hidden">{links}</nav>}
     </header>
   );
 }

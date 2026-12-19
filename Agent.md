@@ -16,6 +16,12 @@ City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in
   and its Hindi is in `src/hi.js`. Words that `logic.js` builds into sentences (days, open status, form
   errors) are in `src/locale.js`. `test/hi.test.mjs` fails if a `t("...")` text has no Hindi. In dev,
   `window.__missing` lists any English text shown in Hindi without a translation.
+- The clinic model ("Step inside the clinic" on Home): the building is `src/three/clinic.ts`, the camera
+  `src/three/tour.ts`, the section `src/components/Tour.tsx`. There is one room per service and `ROOMS`/`PLACES`
+  follow the service titles (`test/tour.test.mjs` fails if they differ). Phones show the pictures
+  `public/photos/room-*.webp` until asked for 3D. After changing the model, retake them: `npm run dev`, then in
+  the browser console `(await import("/src/stills.ts")).shoot()` and save each pair as `public/photos/<name>.webp`.
+- Intro: `src/components/Loader.tsx` with `src/three/intro.ts`. Once per visit; `?intro` replays it.
 - Commands: `npm run dev` (port 5181), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/CareUHere/
 
@@ -113,9 +119,18 @@ Done:
 - Lighthouse on the production build (mobile): performance 94 to 100, accessibility 100, best
   practices 100. SEO is 63 only because of the deliberate `noindex`.
 
+- Clinic model on Home: a cutaway 3D building with reception, a room for each service and the home-visit van.
+  Pick a room (chips or tap on the model), drag to turn, or "Take the tour". The card beside it has the service
+  details, Book and Ask on WhatsApp. English and Hindi. Three.js loads only near the section, on wide screens
+  with a real GPU; phones get pictures and an "Open the 3D view" button.
+- Intro (3.8 s): a 3D medical cross assembles, a heart beats and a pulse line runs past. Phones get a flat
+  drawn version without Three.js. Skip button; none with reduced motion.
+- "Website by" is filled in (`DEVELOPER` in `src/site.ts`), so the footer and pitch page show it.
+- Content Security Policy in the build (`vite.config.ts`): own files only, plus the Google map frame. A new
+  outside script, font or frame needs adding there.
+
 Pending:
 
-- "Website by" name and number (line hidden until then) in `src/site.ts`.
 - Doctor pictures are drawings until a clinic gives real photos.
 - Dev note: after adding a new component file, touch `src/index.css` if Tailwind classes are missing.
 
@@ -160,3 +175,6 @@ Pending:
 
 - Footer now says only "Photos from Pexels." (removed the demo / fictional clinic wording, 2026-12-18). `noindex` kept.
 - Design polish: the line between booking steps reveals with a clip instead of scaling from zero.
+- 2026-12-20: Added the 3D clinic model, the intro, the "Website by" line, the security policy and a pitch page
+  line about the model. Fixed the header pushing Book appointment off screen at about 768 px (the full menu
+  now starts at 1024 px). Tests: 25 pass. axe: no violations on the five pages.

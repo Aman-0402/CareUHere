@@ -7,6 +7,7 @@ import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import ServiceCards from "../components/ServiceCards";
 import Steps from "../components/Steps";
+import Tour from "../components/Tour";
 import { directions } from "../clinic";
 import { rich, t } from "../i18n";
 import { CLINIC } from "../site";
@@ -17,6 +18,7 @@ export default function Home() {
       <Hero />
 
       <Marquee />
+      <Tour />
       <ServiceCards />
       <Steps />
       <section className="wrap py-14" aria-labelledby="doctors-title">

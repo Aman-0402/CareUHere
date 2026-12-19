@@ -15,6 +15,7 @@ const FEATURES = [
 
 const GETS = [
   "Home, Services, Doctors and Contact pages with your name, doctors, services and photos",
+  "A 3D walk-through, so patients can see each service before they come",
   "Directions, timings table and a day timeline on the Contact page",
   "Common questions answered from your own details",
   "An Add to contacts button, so patients can save your number",

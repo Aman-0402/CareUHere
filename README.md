@@ -11,3 +11,5 @@ A frontend-only sample website for clinics, shown to clinic owners in Bokaro Ste
 
 Home, Services, Doctors and Contact, with live open or closed status and an appointment request sent by WhatsApp.
 
+On Home, a 3D model of the clinic can be turned and looked into room by room, with a guided tour. Phones show pictures of each room, with the 3D view one tap away.
+

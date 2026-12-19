@@ -222,4 +222,22 @@ export const HI = {
   "Look through the pages first, then send a message.": "पहले पेज देखें, फिर संदेश भेजें।",
   "Look through the pages and see how it feels on your phone.": "पेज देखें और फ़ोन पर इसका अनुभव परखें।",
   "See the website": "वेबसाइट देखें",
+
+  // The clinic model and the intro.
+  "A 3D walk-through, so patients can see each service before they come": "3D वॉक-थ्रू, ताकि मरीज़ आने से पहले हर सेवा देख सकें",
+  "Step inside the clinic": "क्लिनिक के अंदर झाँकें",
+  "See where you will be before you come. Pick a room to look inside.": "आने से पहले देख लें कि आप कहाँ होंगे। अंदर देखने के लिए कोई कमरा चुनें।",
+  "Rooms": "कमरे",
+  "Whole clinic": "पूरा क्लिनिक",
+  "Reception": "रिसेप्शन",
+  "3D model of the clinic: {room}": "क्लिनिक का 3D मॉडल: {room}",
+  "Take the tour": "टूर शुरू करें",
+  "Stop the tour": "टूर रोकें",
+  "Open the 3D view": "3D में देखें",
+  "Walk in, or message ahead and the clinic confirms your time.": "सीधे आएँ, या पहले संदेश भेजें और क्लिनिक आपका समय पक्का कर देगा।",
+  "A front desk, a room for each service and a van for home visits.": "आगे रिसेप्शन, हर सेवा के लिए एक कमरा और घर पर विज़िट के लिए एक वैन।",
+  "Hours today: {hours}": "आज का समय: {hours}",
+  "A sketch of how a visit looks, not a photo of the building.": "यह विज़िट का एक रेखाचित्र है, इमारत की फ़ोटो नहीं।",
+  "Loading {name}": "{name} खुल रहा है",
+  "Skip": "छोड़ें",
 };
