@@ -178,3 +178,4 @@ Pending:
 - 2026-12-20: Added the 3D clinic model, the intro, the "Website by" line, the security policy and a pitch page
   line about the model. Fixed the header pushing Book appointment off screen at about 768 px (the full menu
   now starts at 1024 px). Tests: 25 pass. axe: no violations on the five pages.
+- 2026-12-20: The bottom bar on phones clipped "Book" at 320 px. Call is now an icon there (WhatsApp too on the narrowest phones).
