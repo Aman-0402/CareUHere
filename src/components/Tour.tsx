@@ -7,7 +7,7 @@ import { useNow } from "../motion";
 import { CLINIC, SERVICE_DETAILS } from "../site";
 import { can3D, wants3D } from "../wants3d";
 import type { RoomId } from "../three/clinic";
-import type { TourView } from "../three/tour";
+import type { TourView } from "../three/view";
 
 const photo = (file: string) => `${import.meta.env.BASE_URL}photos/${file}.webp`;
 
@@ -39,10 +39,10 @@ export default function Tour() {
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();
-      import("../three/tour")
+      import("../three/view")
         .then(({ startTour }) => {
           if (over) return;
-          view.current = startTour(el, pick);
+          view.current = startTour(el, pick, () => setLive(false));
           view.current.focus(latest.current);
         })
         .catch(() => setLive(false));

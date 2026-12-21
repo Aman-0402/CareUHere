@@ -8,7 +8,7 @@ const FEATURES = [
   [MessageCircle, "Booking on WhatsApp", "Patients pick a doctor, a date and morning or evening. They see the exact message before it opens in your WhatsApp."],
   [Clock, "Hours that stay honest", "The site shows open or closed right now, and the form refuses closed days and sessions that have already ended."],
   [Smartphone, "Made for phones first", "Works from 360 px wide, with a Call, WhatsApp and Book bar at the bottom of every page."],
-  [Gauge, "Fast and accessible", "Scored 100 for speed, accessibility and best practices in Lighthouse on mobile, with keyboard and screen reader support."],
+  [Gauge, "Fast and accessible", "Scores above 95 for speed and 100 for accessibility and best practices in Lighthouse on mobile, with keyboard and screen reader support."],
   [Share2, "Looks right when shared", "A link sent on WhatsApp shows a clean preview picture, your name and a short line."],
   [ShieldCheck, "Private by design", "No patient data is stored. The Google map loads only when a visitor asks for it."],
 ] as const;

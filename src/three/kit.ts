@@ -33,11 +33,17 @@ export function tree(to: Object3D, x: number, z: number, size: number, leaf: Mat
   return t;
 }
 
-/** A canvas drawn once and used as a colour map. */
-export function painted(width: number, height: number, draw: (g: CanvasRenderingContext2D) => void) {
-  const c = document.createElement("canvas");
+/** A blank canvas to paint on, on the page or in a worker. */
+export function sheet(width: number, height: number) {
+  const c = typeof document === "undefined" ? new OffscreenCanvas(width, height) : document.createElement("canvas");
   c.width = width;
   c.height = height;
+  return c as HTMLCanvasElement;
+}
+
+/** A canvas drawn once and used as a colour map. */
+export function painted(width: number, height: number, draw: (g: CanvasRenderingContext2D) => void) {
+  const c = sheet(width, height);
   draw(c.getContext("2d")!);
   const map = new CanvasTexture(c);
   map.colorSpace = SRGBColorSpace;

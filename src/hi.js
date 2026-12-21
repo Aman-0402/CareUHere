@@ -200,7 +200,7 @@ export const HI = {
   "Made for phones first": "पहले फ़ोन के लिए बनी",
   "Works from 360 px wide, with a Call, WhatsApp and Book bar at the bottom of every page.": "360 px की छोटी स्क्रीन पर भी चलती है, और हर पेज के नीचे कॉल, WhatsApp और बुक का बटन रहता है।",
   "Fast and accessible": "तेज़ और सबके लिए आसान",
-  "Scored 100 for speed, accessibility and best practices in Lighthouse on mobile, with keyboard and screen reader support.": "मोबाइल पर Lighthouse में स्पीड, एक्सेसिबिलिटी और बेस्ट प्रैक्टिस, तीनों में 100 अंक, कीबोर्ड और स्क्रीन रीडर के साथ भी।",
+  "Scores above 95 for speed and 100 for accessibility and best practices in Lighthouse on mobile, with keyboard and screen reader support.": "मोबाइल पर Lighthouse में स्पीड के 95 से ज़्यादा और एक्सेसिबिलिटी व बेस्ट प्रैक्टिस के पूरे 100 अंक, कीबोर्ड और स्क्रीन रीडर के साथ भी।",
   "Looks right when shared": "शेयर करने पर भी अच्छी दिखती है",
   "A link sent on WhatsApp shows a clean preview picture, your name and a short line.": "WhatsApp पर भेजे गए लिंक में साफ़ तस्वीर, आपका नाम और एक छोटी पंक्ति दिखती है।",
   "Private by design": "निजता का पूरा ध्यान",

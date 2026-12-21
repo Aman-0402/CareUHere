@@ -7,12 +7,8 @@ import { viewpoint } from "./three/tour";
 
 export async function shoot() {
   await document.fonts.ready;
-  const host = document.createElement("div");
-  host.style.cssText = "position:fixed;left:0;top:0;width:1200px;height:800px;z-index:9999";
-  document.body.append(host);
-  const studio = makeStudio(host, { fov: 34, preserve: true });
+  const studio = makeStudio(document.createElement("canvas"), { fov: 34, preserve: true });
   const { renderer, scene, camera, sun, ambient } = studio;
-  renderer.setPixelRatio(1);
   renderer.toneMappingExposure = 0.82;
   ambient.intensity = 0.4;
   sun.position.set(8, 16, 10);
@@ -30,7 +26,7 @@ export async function shoot() {
   scene.background = background;
   const clinic = buildClinic();
   scene.add(clinic.group);
-  studio.fit(() => {});
+  studio.size(1200, 800);
   clinic.update(2.15);
 
   const shots: [string, string][] = [];
@@ -43,6 +39,5 @@ export async function shoot() {
     shots.push([`room-${room ?? "clinic"}`, renderer.domElement.toDataURL("image/webp", 0.84)]);
   }
   studio.dispose();
-  host.remove();
   return shots;
 }

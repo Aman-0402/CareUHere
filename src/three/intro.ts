@@ -2,6 +2,7 @@
 import { CatmullRomCurve3, ExtrudeGeometry, Group, Shape, SphereGeometry, TubeGeometry, Vector3 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { add, mat } from "./kit";
+import type { FromScene, Scene, Start } from "./messages";
 import { makeStudio } from "./studio";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -10,8 +11,8 @@ const settle = (t: number, a: number, b: number) => {
   return 1 + v * v * (2.4 * v + 1.4);
 };
 
-export function startIntro(host: HTMLElement) {
-  const studio = makeStudio(host, { fov: 30, shadows: false });
+export function playIntro(canvas: HTMLCanvasElement | OffscreenCanvas, start: Start, reply: (message: FromScene) => void): Scene {
+  const studio = makeStudio(canvas, { fov: 30, shadows: false, ratio: start.ratio });
   const { renderer, scene, camera } = studio;
   const all = new Group();
   scene.add(all);
@@ -41,12 +42,19 @@ export function startIntro(host: HTMLElement) {
   const total = line.index!.count;
 
   let distance = 15;
-  studio.fit((aspect) => (distance = Math.max(14, 6.2 / (Math.tan((15 * Math.PI) / 180) * aspect))));
+  const size = (width: number, height: number) => {
+    studio.size(width, height);
+    distance = Math.max(14, 6.2 / (Math.tan((15 * Math.PI) / 180) * camera.aspect));
+  };
+  size(start.width, start.height);
 
   let frame = 0;
-  const t0 = performance.now();
+  // The clock starts with the first picture, so a slow start does not eat the opening.
+  let t0 = -1;
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
+    const first = t0 < 0;
+    if (first) t0 = now;
     const t = (now - t0) / 1000;
     for (const b of blocks) {
       const k = settle(t, b.at, b.at + 0.8);
@@ -67,10 +75,13 @@ export function startIntro(host: HTMLElement) {
     camera.position.set(0, 0.6, distance - clamp((t - 2.6) / 1.4) * 2);
     camera.lookAt(0, -0.55, 0);
     renderer.render(scene, camera);
+    if (first) reply({ type: "ready" });
   };
   frame = requestAnimationFrame(draw);
 
-  return () => {
+  return (message) => {
+    if (message.type === "size") size(message.width, message.height);
+    if (message.type !== "stop") return;
     cancelAnimationFrame(frame);
     studio.dispose();
   };

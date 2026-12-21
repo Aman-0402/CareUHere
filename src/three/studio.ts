@@ -1,4 +1,5 @@
 // The photo studio every 3D view shares: renderer, lights, reflections and clean-up.
+// No DOM here: it runs in a worker (scene.worker.ts) as well as on the page.
 import {
   ACESFilmicToneMapping, AmbientLight, CanvasTexture, DirectionalLight, Material, Mesh, PCFShadowMap, PerspectiveCamera,
   PMREMGenerator, Scene, SRGBColorSpace, Texture, WebGLRenderer,
@@ -19,19 +20,15 @@ export function spot() {
   return new CanvasTexture(c);
 }
 
-export function makeStudio(host: HTMLElement, { fov = 30, shadows = true, preserve = false } = {}) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: preserve });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+export function makeStudio(canvas: HTMLCanvasElement | OffscreenCanvas, { fov = 30, shadows = true, preserve = false, ratio = 1 } = {}) {
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: preserve });
+  renderer.setPixelRatio(ratio);
   renderer.debug.checkShaderErrors = !import.meta.env.PROD; // the check stalls the page
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.9;
   renderer.shadowMap.enabled = shadows;
   renderer.shadowMap.type = PCFShadowMap;
-  const canvas = renderer.domElement;
-  host.appendChild(canvas);
-  // Without this the canvas shows at its buffer size: far too big on Retina and other high-density screens.
-  canvas.style.width = canvas.style.height = "100%";
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
@@ -49,31 +46,19 @@ export function makeStudio(host: HTMLElement, { fov = 30, shadows = true, preser
   scene.add(ambient, sun);
 
   const camera = new PerspectiveCamera(fov, 1, 0.1, 90);
-  let onSize = (_aspect: number) => {};
-  const size = () => {
-    const { width, height } = host.getBoundingClientRect();
-    renderer.setSize(width, height, false);
-    camera.aspect = width / Math.max(height, 1);
-    onSize(camera.aspect);
-    camera.updateProjectionMatrix();
-  };
-  const resize = new ResizeObserver(size);
-  resize.observe(host);
 
   return {
     renderer,
     scene,
     camera,
-    canvas,
     sun,
     ambient,
-    /** `fit` runs now and on every resize. */
-    fit(fit: (aspect: number) => void) {
-      onSize = fit;
-      size();
+    size(width: number, height: number) {
+      renderer.setSize(width, height, false);
+      camera.aspect = width / Math.max(height, 1);
+      camera.updateProjectionMatrix();
     },
     dispose() {
-      resize.disconnect();
       scene.traverse((o) => {
         if (!(o instanceof Mesh)) return;
         o.geometry.dispose();
@@ -87,7 +72,6 @@ export function makeStudio(host: HTMLElement, { fov = 30, shadows = true, preser
       pmrem.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
-      canvas.remove();
     },
   };
 }

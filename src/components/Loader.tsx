@@ -53,23 +53,27 @@ export default function Loader() {
     let gone = false;
     let stop = () => {};
     let timer = 0;
+    let stuck = 0;
     // The clock and the words start when there is something to see.
     const run = () => {
+      clearTimeout(stuck);
       setReady(true);
       timer = window.setTimeout(close, SECONDS * 1000);
     };
     if (flat) run();
-    else
-      import("../three/intro")
+    else {
+      // If the scene has not drawn soon, open the site rather than leave a blank screen.
+      stuck = window.setTimeout(close, 5000);
+      import("../three/view")
         .then(({ startIntro }) => {
-          if (gone || !host.current) return;
-          stop = startIntro(host.current);
-          run();
+          if (!gone && host.current) stop = startIntro(host.current, run, close);
         })
         .catch(close);
+    }
     return () => {
       gone = true;
       clearTimeout(timer);
+      clearTimeout(stuck);
       stop();
       html.classList.remove("intro");
     };

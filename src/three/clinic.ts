@@ -4,7 +4,7 @@ import {
   PlaneGeometry, SphereGeometry, TubeGeometry, Vector3,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { add, box, cyl, mat, painted } from "./kit";
+import { add, box, cyl, mat, painted, sheet } from "./kit";
 
 export const ROOMS = ["reception", "general-check-up", "diabetes-and-bp-care", "child-health", "blood-tests", "ecg", "home-visit"] as const;
 export type RoomId = (typeof ROOMS)[number];
@@ -317,9 +317,7 @@ export function buildClinic() {
     moving.push((t) => patient.scale.setScalar(1 + Math.sin(t * 1.6) * 0.006));
     soft(root, 0.8, 0.08, 0.55, m.steel, x + 0.9, 0.85, z - 0.6, 0.03);
     for (const i of [-1, 1]) for (const k of [-1, 1]) cyl(root, 0.025, 0.025, 0.8, m.steel, x + 0.9 + i * 0.33, 0.4, z - 0.6 + k * 0.22, 8);
-    const trace = document.createElement("canvas");
-    trace.width = 320;
-    trace.height = 190;
+    const trace = sheet(320, 190);
     const g = trace.getContext("2d")!;
     const map = new CanvasTexture(trace);
     const monitor = group(root, x + 0.9, 0.9, z - 0.65, -0.45);

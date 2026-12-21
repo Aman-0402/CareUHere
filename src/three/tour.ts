@@ -1,9 +1,8 @@
-// The camera for the clinic model: the whole building, or flown in to one room. Drag to turn, tap a room to pick it.
+// The camera for the clinic model: the whole building, or flown in to one room. The page side (view.ts) turns drags and taps into messages.
 import { Raycaster, Vector2, Vector3, Plane } from "three";
 import { buildClinic, PLACES, ROOMS, type RoomId } from "./clinic";
+import type { FromScene, Scene, Start, TourState } from "./messages";
 import { makeStudio } from "./studio";
-
-export type TourView = { focus: (room: RoomId | null) => void; dispose: () => void };
 
 /** Where the camera sits and what it looks at, for a room or (null) the whole clinic. */
 export function viewpoint(room: RoomId | null, turn: number, aspect: number) {
@@ -28,62 +27,32 @@ export function viewpoint(room: RoomId | null, turn: number, aspect: number) {
   return { eye, look };
 }
 
-export function startTour(host: HTMLElement, onPick: (room: RoomId) => void): TourView {
-  const studio = makeStudio(host, { fov: 34 });
-  const { renderer, scene, camera, canvas, sun, ambient } = studio;
+export function playTour(canvas: HTMLCanvasElement | OffscreenCanvas, start: Start & TourState, reply: (message: FromScene) => void): Scene {
+  const studio = makeStudio(canvas, { fov: 34, ratio: start.ratio });
+  const { renderer, scene, camera, sun, ambient } = studio;
   renderer.toneMappingExposure = 0.82;
   ambient.intensity = 0.4;
   sun.position.set(8, 16, 10);
   const clinic = buildClinic();
   scene.add(clinic.group);
 
-  let room: RoomId | null = null;
-  let turn = 0;
-  let aspect = 1.6;
-  studio.fit((a) => (aspect = a));
-  const eye = viewpoint(null, 0, aspect).eye.multiplyScalar(1.3);
+  let { room, turn, run } = start;
+  clinic.mark(room);
+  studio.size(start.width, start.height);
+  const eye = viewpoint(null, 0, camera.aspect).eye.multiplyScalar(1.3);
   const look = new Vector3(0, 0, 2.2);
-
-  let drag: { x: number; start: number } | null = null;
-  const down = (e: PointerEvent) => (drag = { x: e.clientX, start: e.clientX });
-  const move = (e: PointerEvent) => {
-    if (!drag) return;
-    turn = Math.max(-0.9, Math.min(0.9, turn - (e.clientX - drag.x) * 0.005));
-    drag.x = e.clientX;
-  };
   const ray = new Raycaster();
   const ground = new Plane(new Vector3(0, 1, 0), 0);
-  const up = (e: PointerEvent) => {
-    // A press that did not travel is a tap on a room.
-    if (drag && Math.abs(e.clientX - drag.start) < 6) {
-      const box = canvas.getBoundingClientRect();
-      ray.setFromCamera(new Vector2(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1), camera);
-      const at = ray.ray.intersectPlane(ground, new Vector3());
-      const hit = at && ROOMS.find((id) => Math.abs(at.x - PLACES[id][0]) < 2.65 && Math.abs(at.z - PLACES[id][1]) < (id === "home-visit" ? 1.8 : 2.65));
-      if (hit) onPick(hit);
-    }
-    drag = null;
-  };
-  const cancel = () => (drag = null);
-  canvas.addEventListener("pointerdown", down);
-  canvas.addEventListener("pointermove", move);
-  canvas.addEventListener("pointerup", up);
-  canvas.addEventListener("pointercancel", cancel);
-  canvas.addEventListener("pointerleave", cancel);
-
-  let visible = false;
-  const seen = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { rootMargin: "100px" });
-  seen.observe(host);
 
   let frame = 0;
-  let last = performance.now();
+  let last = 0;
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
-    if (!visible || document.documentElement.classList.contains("intro")) return;
+    if (!run) return;
     const t = now / 1000;
-    const goal = viewpoint(room, turn + (room ? Math.sin(t * 0.35) * 0.05 : Math.sin(t * 0.18) * 0.12), aspect);
+    const goal = viewpoint(room, turn + (room ? Math.sin(t * 0.35) * 0.05 : Math.sin(t * 0.18) * 0.12), camera.aspect);
     const ease = 1 - Math.exp(-dt * 3.2);
     eye.lerp(goal.eye, ease);
     look.lerp(goal.look, ease);
@@ -94,16 +63,19 @@ export function startTour(host: HTMLElement, onPick: (room: RoomId) => void): To
   };
   frame = requestAnimationFrame(draw);
 
-  return {
-    focus(next) {
-      room = next;
-      turn = 0;
-      clinic.mark(next);
-    },
-    dispose() {
+  return (message) => {
+    if (message.type === "size") studio.size(message.width, message.height);
+    else if (message.type === "state") {
+      if (message.room !== room) clinic.mark(message.room);
+      ({ room, turn, run } = message);
+    } else if (message.type === "tap") {
+      ray.setFromCamera(new Vector2(message.x, message.y), camera);
+      const at = ray.ray.intersectPlane(ground, new Vector3());
+      const hit = at && ROOMS.find((id) => Math.abs(at.x - PLACES[id][0]) < 2.65 && Math.abs(at.z - PLACES[id][1]) < (id === "home-visit" ? 1.8 : 2.65));
+      if (hit) reply({ type: "pick", room: hit });
+    } else {
       cancelAnimationFrame(frame);
-      seen.disconnect();
       studio.dispose();
-    },
+    }
   };
 }
