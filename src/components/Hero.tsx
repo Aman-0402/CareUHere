@@ -41,7 +41,7 @@ function QuickBook() {
 export default function Hero() {
   return (
     <section className="wrap py-4 sm:py-6">
-      <div className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-ink text-white lg:min-h-[max(32rem,min(44rem,calc(100svh-17rem)))] lg:justify-center">
+      <div className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-ink text-white lg:min-h-[max(28rem,min(44rem,calc(100svh-17rem)))] lg:justify-center">
         <div className="relative h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[68%]">
           <div className="settle absolute inset-0">
             <ClinicScene name={CLINIC.name} />
@@ -53,7 +53,7 @@ export default function Hero() {
           <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:to-55%" />
         </div>
 
-        <div className="relative px-6 pb-20 sm:px-12 lg:w-[58%] lg:py-20 xl:px-20">
+        <div className="relative px-6 pb-20 sm:px-12 lg:w-[58%] lg:py-20 lg:[@media(max-height:760px)]:py-10 xl:px-20">
           <h1 className="max-w-[14ch] font-display text-[clamp(2.5rem,1.2rem+3.6vw,5rem)] leading-[1.02] font-bold tracking-tight text-balance">
             <Words text={t("See a doctor near you, without the long wait")} />
           </h1>

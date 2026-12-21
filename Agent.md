@@ -65,6 +65,8 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 ## Progress
 
+- 2026-12-22: Retina and other high-density screens: the 3D canvases were drawn too big (zoomed and pushed to the bottom right, loading screen included). They now fit their boxes.
+- 2026-12-22: on short laptop screens (1280x690) the booking bar no longer runs off the first screen.
 - 2026-12-18: added README.md (what the site is, live link, pages).
 Done:
 
