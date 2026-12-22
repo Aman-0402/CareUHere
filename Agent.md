@@ -65,6 +65,7 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 ## Progress
 
+- 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: the two 3D scenes (intro and clinic model) now build and draw in a worker (`src/three/view.ts` is the page side, `scene.worker.ts` the worker, `messages.ts` what they say), so starting them no longer freezes the page: desktop Lighthouse speed on a local build went from 82 to 100. Older browsers draw on the page as before. Scene files must not use `document` or `window`.
 - 2026-12-22: the Lighthouse line on get-a-website now states measured scores (it said 100 for speed, which was not true of every page), and the page has a description.
 - 2026-12-22: Retina and other high-density screens: the 3D canvases were drawn too big (zoomed and pushed to the bottom right, loading screen included). They now fit their boxes.
