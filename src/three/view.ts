@@ -5,7 +5,7 @@ import type { FromScene, Scene, Size, Start, ToScene, TourState } from "./messag
 
 export type TourView = { focus: (room: RoomId | null) => void; dispose: () => void };
 
-type Kind = { kind: "intro" } | ({ kind: "tour" } & TourState);
+type Kind = { kind: "tour" } & TourState;
 
 function openScene(host: HTMLElement, what: () => Kind, heard: (message: FromScene) => void) {
   let canvas: HTMLCanvasElement | undefined;
@@ -66,12 +66,6 @@ function openScene(host: HTMLElement, what: () => Kind, heard: (message: FromSce
       canvas?.remove();
     },
   };
-}
-
-/** The opening scene. `onReady` runs when its first picture is on screen. */
-export function startIntro(host: HTMLElement, onReady: () => void, onFail: () => void) {
-  const scene = openScene(host, () => ({ kind: "intro" }), (message) => (message.type === "ready" ? onReady() : onFail()));
-  return scene.dispose;
 }
 
 /** The clinic model: drag to turn, tap a room to pick it. */

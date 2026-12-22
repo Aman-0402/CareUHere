@@ -10,10 +10,8 @@ const reply = (message: FromScene) => postMessage(message);
 
 async function begin(canvas: OffscreenCanvas, start: Start) {
   // The clinic's sign is painted in the heading font, which a worker has to load for itself.
-  if (start.kind === "tour") {
-    const face = new FontFace("Bricolage Grotesque Variable", `url(${heading})`, { weight: "200 800" });
-    await face.load().then(() => (self as unknown as { fonts: { add(f: FontFace): void } }).fonts.add(face)).catch(() => {});
-  }
+  const face = new FontFace("Bricolage Grotesque Variable", `url(${heading})`, { weight: "200 800" });
+  await face.load().then(() => (self as unknown as { fonts: { add(f: FontFace): void } }).fonts.add(face)).catch(() => {});
   try {
     scene = play(canvas, start, reply);
     early.splice(0).forEach(scene);

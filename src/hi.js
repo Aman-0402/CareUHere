@@ -238,6 +238,17 @@ export const HI = {
   "A front desk, a room for each service and a van for home visits.": "आगे रिसेप्शन, हर सेवा के लिए एक कमरा और घर पर विज़िट के लिए एक वैन।",
   "Hours today: {hours}": "आज का समय: {hours}",
   "A sketch of how a visit looks, not a photo of the building.": "यह विज़िट का एक रेखाचित्र है, इमारत की फ़ोटो नहीं।",
+  // Opening and facts strip
+  "Pulse": "नब्ज़",
+  "Temperature": "तापमान",
+  "{n} doctors": "{n} डॉक्टर",
+  "{n} services under one roof": "एक ही छत के नीचे {n} सेवाएँ",
+  "From check-ups and blood tests to ECG and home visits.": "सामान्य जाँच और ब्लड टेस्ट से लेकर ECG और घर पर विज़िट तक।",
+  "English and Hindi": "अंग्रेज़ी और हिंदी",
+  "Switch the language at the top of any page.": "किसी भी पेज के ऊपर से भाषा बदलें।",
+  "Booking on WhatsApp": "WhatsApp पर बुकिंग",
+  "No account and no app. The clinic confirms your time.": "न खाता, न ऐप। क्लिनिक आपका समय पक्का करता है।",
+  "At a glance": "एक नज़र में",
   "Loading {name}": "{name} खुल रहा है",
   "Skip": "छोड़ें",
 };

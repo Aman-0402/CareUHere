@@ -2,13 +2,13 @@
 import type { RoomId } from "./clinic";
 
 export type Size = { width: number; height: number; ratio: number };
-/** `run` is false while the model is off screen or behind the intro. */
+/** `run` is false while the model is off screen or behind the opening. */
 export type TourState = { room: RoomId | null; turn: number; run: boolean };
-export type Start = Size & ({ kind: "intro" } | ({ kind: "tour" } & TourState));
+export type Start = Size & { kind: "tour" } & TourState;
 export type ToScene =
   | ({ type: "size" } & Size)
   | ({ type: "state" } & TourState)
   | { type: "tap"; x: number; y: number }
   | { type: "stop" };
-export type FromScene = { type: "ready" } | { type: "failed" } | { type: "pick"; room: RoomId };
+export type FromScene = { type: "failed" } | { type: "pick"; room: RoomId };
 export type Scene = (message: ToScene) => void;

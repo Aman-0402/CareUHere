@@ -1,18 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { t } from "../i18n";
 import { CLINIC } from "../site";
 
 const KEY = "careuhere-intro";
-const SECONDS = 3.8;
 
-/** Phones get the flat drawing, so they never download Three.js. */
-const onPhone = () => !matchMedia("(min-width: 760px)").matches;
-
-/** Show the intro once per visit, and not with reduced motion. Wide screens also need WebGL2. `?intro` forces it. */
+/** Once per visit, and not with reduced motion. `?intro` forces it. Nothing to download: all of it is drawn. */
 function wantsIntro() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
-    if (!onPhone() && typeof WebGL2RenderingContext === "undefined") return false;
     if (new URLSearchParams(location.search).has("intro")) return true;
     return !sessionStorage.getItem(KEY);
   } catch {
@@ -20,22 +15,21 @@ function wantsIntro() {
   }
 }
 
-/** A heart and a pulse line, drawn. */
-function Flat() {
-  return (
-    <svg className="intro-pulse" viewBox="0 0 240 180" fill="none" strokeLinejoin="round" strokeLinecap="round">
-      <path className="draw d1" pathLength="1" stroke="#ff5c72" strokeWidth="6" d="M120 140 C40 92 58 24 120 60 C182 24 200 92 120 140 Z" />
-      <path className="draw d2" pathLength="1" stroke="#66f0b0" strokeWidth="5" d="M6 96 H70 L82 84 L92 96 L102 118 L118 44 L134 132 L144 96 H234" />
-    </svg>
-  );
-}
+/** One heartbeat, three times over, as a path on a 600 x 120 board. */
+const TRACE = Array.from({ length: 3 }, (_, i) => {
+  const x = i * 190;
+  return `H${x + 60} l10 -10 l10 10 h20 l8 12 l14 -62 l14 76 l8 -26 h24 l12 -14 l14 14 h20`;
+}).join(" ");
 
-/** A full-screen intro: the cross comes together, the name appears, and the page shows. */
+const VITALS = [
+  ["Pulse", "72"],
+  ["Blood pressure", "120/80"],
+  ["Temperature", "98.4°F"],
+] as const;
+
+/** Opens the site like a check-up: a pulse line is drawn, the vitals come up one by one, then the name. About 4.2 s. */
 export default function Loader() {
   const [open, setOpen] = useState(wantsIntro);
-  const [flat] = useState(onPhone);
-  const [ready, setReady] = useState(false);
-  const host = useRef<HTMLDivElement>(null);
 
   const close = () => {
     try {
@@ -50,47 +44,26 @@ export default function Loader() {
     if (!open) return;
     const html = document.documentElement;
     html.classList.add("intro");
-    let gone = false;
-    let stop = () => {};
-    let timer = 0;
-    let stuck = 0;
-    // The clock and the words start when there is something to see.
-    const run = () => {
-      clearTimeout(stuck);
-      setReady(true);
-      timer = window.setTimeout(close, SECONDS * 1000);
-    };
-    if (flat) run();
-    else {
-      // If the scene has not drawn soon, open the site rather than leave a blank screen.
-      stuck = window.setTimeout(close, 5000);
-      import("../three/view")
-        .then(({ startIntro }) => {
-          if (!gone && host.current) stop = startIntro(host.current, run, close);
-        })
-        .catch(close);
-    }
-    return () => {
-      gone = true;
-      clearTimeout(timer);
-      clearTimeout(stuck);
-      stop();
-      html.classList.remove("intro");
-    };
+    return () => html.classList.remove("intro");
   }, [open]);
 
   if (!open) return null;
   return (
-    <div className={`intro-screen ${ready ? "go" : ""}`} role="status" aria-label={t("Loading {name}", { name: CLINIC.name })}>
-      <div ref={host} className="absolute inset-0 grid place-items-center overflow-hidden" aria-hidden>
-        {flat && <Flat />}
+    <div className="intro-screen" role="status" aria-label={t("Loading {name}", { name: CLINIC.name })} onAnimationEnd={(e) => e.animationName === "cu-out" && close()}>
+      <div className="cu-panel" aria-hidden>
+        <svg className="cu-cross" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1f57c3" /><path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" fill="#fff" /></svg>
+        <svg className="cu-trace" viewBox="0 0 600 120" fill="none" strokeLinecap="round" strokeLinejoin="round" preserveAspectRatio="none">
+          <path d="M0 60 H600" stroke="#66f0b0" strokeOpacity="0.16" strokeWidth="2" />
+          <path className="cu-line" pathLength="1" stroke="#66f0b0" strokeWidth="4" d={`M0 60 ${TRACE} H600`} />
+        </svg>
+        <ul className="cu-vitals">
+          {VITALS.map(([label, value], i) => (
+            <li key={label} style={{ "--n": i } as React.CSSProperties}><span>{t(label)}</span><b>{value}</b></li>
+          ))}
+        </ul>
       </div>
-      {ready && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] px-4 text-center" aria-hidden>
-          <p className="intro-name font-display text-6xl font-bold sm:text-8xl">{CLINIC.name}</p>
-          <p className="intro-tag text-xl sm:text-2xl">{t(CLINIC.tagline)}</p>
-        </div>
-      )}
+      <p className="cu-name" aria-hidden>{CLINIC.name}</p>
+      <p className="cu-tag" aria-hidden>{t(CLINIC.tagline)}</p>
       <button type="button" onClick={close} className="btn btn-ghost absolute right-4 top-4">{t("Skip")}</button>
     </div>
   );

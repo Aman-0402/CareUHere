@@ -3,6 +3,7 @@ import { CallToAction } from "../components/Blocks";
 import DayLine from "../components/DayLine";
 import Doctors from "../components/Doctors";
 import Faq from "../components/Faq";
+import Facts from "../components/Facts";
 import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import ServiceCards from "../components/ServiceCards";
@@ -18,6 +19,7 @@ export default function Home() {
       <Hero />
 
       <Marquee />
+      <Facts />
       <Tour />
       <ServiceCards />
       <Steps />

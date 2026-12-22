@@ -21,7 +21,8 @@ City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in
   follow the service titles (`test/tour.test.mjs` fails if they differ). Phones show the pictures
   `public/photos/room-*.webp` until asked for 3D. After changing the model, retake them: `npm run dev`, then in
   the browser console `(await import("/src/stills.ts")).shoot()` and save each pair as `public/photos/<name>.webp`.
-- Intro: `src/components/Loader.tsx` with `src/three/intro.ts`. Once per visit; `?intro` replays it.
+- Opening: `src/components/Loader.tsx`, plain drawn SVG and CSS (`.cu-*` and `.intro-screen` in `src/index.css`), no WebGL: a pulse line is drawn, pulse, blood pressure and temperature come up, then the name. Once per visit; `?intro` replays it; reduced motion skips it. The only 3D left is the clinic model.
+- Facts strip on Home: `src/components/Facts.tsx` (doctors, services, languages, WhatsApp booking), text in `hi.js`.
 - Commands: `npm run dev` (port 5181), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/CareUHere/
 
@@ -65,6 +66,7 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 ## Progress
 
+- 2026-12-22: redesign and new opening. The 3D intro (`three/intro.ts` and its worker path) is replaced by an instant drawn check-up opening (pulse line, three vitals, name; about 4.2 s). Home has a facts strip after the moving band. Base font size is 106.25%, and the header was tightened so it fits at 320px in English and Hindi. Checked: tsc, 25 tests, build, axe 0 on all pages at 1280 and 390 (English) and on Home at 390 (Hindi), no sideways scroll 320 to 2560 in English and at 320, 390 and 1280 in Hindi. Not tested: real iPhone, Mac or Android devices.
 - 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: the two 3D scenes (intro and clinic model) now build and draw in a worker (`src/three/view.ts` is the page side, `scene.worker.ts` the worker, `messages.ts` what they say), so starting them no longer freezes the page: desktop Lighthouse speed on a local build went from 82 to 100. Older browsers draw on the page as before. Scene files must not use `document` or `window`.
 - 2026-12-22: the Lighthouse line on get-a-website now states measured scores (it said 100 for speed, which was not true of every page), and the page has a description.
