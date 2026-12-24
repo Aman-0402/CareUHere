@@ -186,3 +186,7 @@ Pending:
   line about the model. Fixed the header pushing Book appointment off screen at about 768 px (the full menu
   now starts at 1024 px). Tests: 25 pass. axe: no violations on the five pages.
 - 2026-12-20: The bottom bar on phones clipped "Book" at 320 px. Call is now an icon there (WhatsApp too on the narrowest phones).
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
