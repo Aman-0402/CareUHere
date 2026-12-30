@@ -17,6 +17,7 @@
 import { CallToAction, PageHead } from "../components/Blocks";
 import DayLine from "../components/DayLine";
 import DoctorPanels from "../components/DoctorPanels";
+import Registration from "../components/Registration";
 import { BOOK } from "../clinic";
 import { t } from "../i18n";
 import { SERVICE_PHOTOS } from "../site";
@@ -27,6 +28,8 @@ export default function Doctors() {
       <PageHead title="Our doctors" text="Choose who you would like to see, then send your request on WhatsApp."
         photo={SERVICE_PHOTOS["Diabetes and BP care"]} focus="75% 30%" />
       <section className="wrap py-14" aria-label={t("Doctor profiles")}><DoctorPanels /></section>
+
+      <Registration />
 
       <section className="wrap pb-6" aria-labelledby="unsure-title">
         <div data-reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-line bg-white p-6 sm:p-10">
