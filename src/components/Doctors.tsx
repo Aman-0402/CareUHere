@@ -30,13 +30,13 @@ export default function Doctors({ heading: Heading = "h3" }: { heading?: "h2" | 
     <ul className="grid gap-6 lg:grid-cols-2">
       {CLINIC.doctors.map((d, i) => (
         <li key={d.name} data-reveal style={{ "--delay": `${i * 0.15}s` } as React.CSSProperties}>
-          <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-xl p-8 text-center sm:p-10 sm:flex-row sm:text-left border-2 border-ink ${i % 2 ? "bg-sun" : "bg-sky"}`}>
+          <article data-glow className={`relative flex h-full flex-col items-center gap-6 rounded-xl p-8 text-center sm:p-10 sm:flex-row sm:text-left border-2 border-ink focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent ${i % 2 ? "bg-sun" : "bg-sky"}`}>
             <div className="size-40 shrink-0 overflow-hidden rounded-full sm:size-44"><div className="zoom size-full"><DoctorPhoto index={i} /></div></div>
             <div>
               <Heading className="font-display text-3xl font-bold tracking-tight">{t(d.name)}</Heading>
               <p className="text-lg font-semibold text-accent">{t(d.role)}</p>
               <p className="mt-2 text-muted">{t(d.note)}</p>
-              <a className="btn btn-primary relative z-10 mt-4" href={`${PAGES[3].href}?doctor=${encodeURIComponent(d.name)}#book`}>{t("Book with this doctor")}</a>
+              <a className="btn btn-primary stretch mt-4" href={`${PAGES[3].href}?doctor=${encodeURIComponent(d.name)}#book`}>{t("Book with this doctor")}</a>
             </div>
           </article>
         </li>

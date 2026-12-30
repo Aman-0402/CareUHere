@@ -14,7 +14,7 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { PAGES } from "../clinic";
+import { PAGES, slug } from "../clinic";
 import { t } from "../i18n";
 import { CLINIC } from "../site";
 import Photo from "./Photo";
@@ -36,10 +36,10 @@ export default function ServiceCards() {
       <ul className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-12">
         {CLINIC.services.map(([title, text], i) => (
           <li key={title} data-reveal className={spans[i % spans.length]} style={{ "--delay": `${(i % 2) * 0.12}s` } as React.CSSProperties}>
-            <article data-glow className="isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-xl bg-ink p-6 text-white sm:p-8 lg:min-h-[28rem]">
+            <article data-glow className="relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-xl bg-ink p-6 text-white focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent sm:p-8 lg:min-h-[28rem]">
               <div className="absolute inset-0 -z-20"><Photo title={title} /></div>
               <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/45 via-30% to-transparent to-55%" />
-              <h3 className="font-display text-3xl font-bold tracking-tight">{t(title)}</h3>
+              <h3 className="font-display text-3xl font-bold tracking-tight"><a className="stretch underline-offset-4 hover:underline" href={`${PAGES[1].href}#${slug(title)}`}>{t(title)}</a></h3>
               <p className="mt-1 text-lg text-white/85">{t(text)}</p>
             </article>
           </li>

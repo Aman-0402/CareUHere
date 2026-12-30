@@ -21,7 +21,7 @@ import { t } from "../i18n";
 import { whatsappUrl } from "../logic.js";
 import { useNow } from "../motion";
 import { CLINIC, SERVICE_DETAILS } from "../site";
-import { can3D, wants3D } from "../wants3d";
+import { can3D, lite3D, wants3D } from "../wants3d";
 import type { RoomId } from "../three/clinic";
 import type { TourView } from "../three/view";
 
@@ -30,9 +30,9 @@ const photo = (file: string) => `${import.meta.env.BASE_URL}photos/${file}.webp`
 /** The rooms in walking order: the front desk, then one for each service. */
 const rooms = () => [{ id: "reception" as RoomId, title: "Reception" }, ...CLINIC.services.map(([title]) => ({ id: slug(title) as RoomId, title }))];
 
-/** A model of the clinic you can look into, room by room. Wide screens get it live; phones get pictures until they ask. */
+/** A model of the clinic you can look into, room by room. Wide screens and phones get it live once it is near (a lighter picture on phones); pictures stay when reduced motion or Data Saver is on. */
 export default function Tour() {
-  const [live, setLive] = useState(wants3D);
+  const [live, setLive] = useState(() => wants3D() || lite3D());
   const [able] = useState(() => wants3D() || can3D());
   const [room, setRoom] = useState<RoomId | null>(null);
   const [walking, setWalking] = useState(false);

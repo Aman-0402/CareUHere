@@ -29,7 +29,7 @@ function openScene(host: HTMLElement, what: () => Kind, heard: (message: FromSce
   let stop = () => {};
   let gone = false;
 
-  const size = (): Size => ({ width: host.clientWidth, height: host.clientHeight, ratio: Math.min(devicePixelRatio, 1.75) });
+  const size = (): Size => ({ width: host.clientWidth, height: host.clientHeight, ratio: Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 1.75) });
   const start = (): Start => ({ ...what(), ...size() });
 
   /** A fresh canvas: one handed to a worker cannot be taken back. */
