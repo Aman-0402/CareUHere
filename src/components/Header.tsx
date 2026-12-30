@@ -53,7 +53,7 @@ export default function Header({ page }: { page: string }) {
   ));
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-20 bg-white">
       <div className="wrap flex min-h-18 items-center justify-between gap-2 sm:gap-4">
         <Logo />
         <nav aria-label={t("Main")} className="hidden gap-2 lg:flex">{links}</nav>
@@ -65,6 +65,7 @@ export default function Header({ page }: { page: string }) {
           </button>
         </div>
       </div>
+      <div className="stripe" aria-hidden />
       {open && <nav id="menu" aria-label={t("Main")} className="menu wrap grid gap-1 pb-4 lg:hidden">{links}</nav>}
     </header>
   );

@@ -47,7 +47,7 @@ export default function Home() {
         <h2 id="when-title" data-reveal className="title mb-8">{t("When and where")}</h2>
         <div className="grid gap-4 sm:gap-6 lg:grid-cols-[2fr_1fr]">
           <DayLine />
-          <div data-reveal className="flex flex-col justify-center gap-4 rounded-[2rem] bg-sun-soft p-6 sm:p-10">
+          <div data-reveal className="flex flex-col justify-center gap-4 rounded-xl border-2 border-ink bg-sun p-6 sm:p-10">
             <p className="font-display text-2xl font-bold text-balance">{t(CLINIC.address)}</p>
             <a className="btn self-start" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />{t("Get directions")}</a>
             <p className="text-muted">{rich("In an emergency, call {link} or go to the nearest hospital.", { link: <a className="font-bold text-ink underline" href="tel:112">112</a> })}</p>

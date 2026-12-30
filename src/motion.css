@@ -61,8 +61,7 @@
 }
 
 .motion [data-glow] {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  transform: none;
 }
 
 [data-glow]::after {
@@ -71,7 +70,7 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.22), transparent 65%);
+  background: none;
   opacity: 0;
   transition: opacity 0.3s;
 }

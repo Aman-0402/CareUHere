@@ -24,7 +24,7 @@ import { CLINIC } from "../site";
 export default function NotFound() {
   return (
     <section className="wrap pt-4 sm:pt-6 pb-14">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-white sm:px-12 sm:py-24">
+      <div className="relative isolate overflow-hidden rounded-xl bg-ink px-6 py-14 text-white sm:px-12 sm:py-24">
         <p className="font-display text-[clamp(5rem,3rem+10vw,11rem)] leading-none font-bold tracking-tight text-sun">404</p>
         <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2rem,1.2rem+2.6vw,3.75rem)] leading-[1.05] font-bold tracking-tight text-balance">
           <Words text={t("This page is not here")} />

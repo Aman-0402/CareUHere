@@ -67,10 +67,10 @@ export default function Loader() {
   return (
     <div className="intro-screen" role="status" aria-label={t("Loading {name}", { name: CLINIC.name })} onAnimationEnd={(e) => e.animationName === "cu-out" && close()}>
       <div className="cu-panel" aria-hidden>
-        <svg className="cu-cross" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1f57c3" /><path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" fill="#fff" /></svg>
+        <svg className="cu-cross" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e6b4f" /><path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" fill="#fff" /></svg>
         <svg className="cu-trace" viewBox="0 0 600 120" fill="none" strokeLinecap="round" strokeLinejoin="round" preserveAspectRatio="none">
-          <path d="M0 60 H600" stroke="#66f0b0" strokeOpacity="0.16" strokeWidth="2" />
-          <path className="cu-line" pathLength="1" stroke="#66f0b0" strokeWidth="4" d={`M0 60 ${TRACE} H600`} />
+          <path d="M0 60 H600" stroke="#ffc94d" strokeOpacity="0.16" strokeWidth="2" />
+          <path className="cu-line" pathLength="1" stroke="#ffc94d" strokeWidth="4" d={`M0 60 ${TRACE} H600`} />
         </svg>
         <ul className="cu-vitals">
           {VITALS.map(([label, value], i) => (

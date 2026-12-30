@@ -34,7 +34,7 @@ export function Words({ text }: { text: string }) {
 export function PageHead({ title, text, photo, small, focus = "60% 30%" }: { title: string; text: string; photo?: string; small?: string; focus?: string }) {
   return (
     <section className="wrap pt-4 sm:pt-6">
-      <div className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-ink text-white lg:min-h-[22rem] lg:justify-center">
+      <div className="relative isolate flex flex-col overflow-hidden rounded-xl bg-ink text-white lg:min-h-[22rem] lg:justify-center">
         {photo && (
           <div className="relative h-48 overflow-hidden sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[60%]">
             <div className="settle absolute inset-0">
@@ -56,9 +56,9 @@ export function PageHead({ title, text, photo, small, focus = "60% 30%" }: { tit
 export function CallToAction() {
   return (
     <section className="wrap py-14">
-      <div data-reveal className="rounded-[2rem] bg-sun-soft px-6 py-12 text-center sm:py-16">
+      <div data-reveal className="bandtop rounded-xl bg-accent px-6 py-12 pt-16 text-center text-white sm:py-16 sm:pt-20">
         <h2 className="title text-balance">{t("Not feeling well? Send us a message.")}</h2>
-        <Heartbeat className="mx-auto mt-6 max-w-3xl text-accent" />
+        <Heartbeat className="mx-auto mt-6 max-w-3xl text-sun" />
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a className="btn btn-primary btn-lg" href={BOOK}>{t("Book appointment")}</a>
           <a className="btn btn-lg" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("WhatsApp us")}</a>

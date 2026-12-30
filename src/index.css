@@ -22,16 +22,20 @@
 @theme {
   --font-sans: "Figtree Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
-  --color-page: #f9f8f5;
-  --color-sun: #f5b544;
-  --color-sun-soft: #fff4dc;
-  --color-ink: #10233f;
-  --color-muted: oklch(46% 0.03 255);
-  --color-line: oklch(90% 0.015 250);
-  --color-accent: #1f57c3;
+  /* Pine, coral and butter, with a sky tint: a family clinic that feels like a garden, not a hospital corridor. */
+  --color-page: #f4f8f2;
+  --color-sun: #ffc94d;
+  --color-sun-soft: #fff0c2;
+  --color-sky: #d3eaf7;
+  --color-ink: #0f2a24;
+  --color-muted: #3d564e;
+  --color-line: #c9d9cf;
+  --color-accent: #0e6b4f;
+  --color-coral: #c8432a;
   --color-open: oklch(48% 0.12 150);
   --color-open-soft: oklch(95% 0.04 150);
   --color-closed: oklch(48% 0.14 45);
+  --tri: linear-gradient(90deg, #0e6b4f 0 33.33%, #ffc94d 0 66.66%, #c8432a 0);
 }
 
 html {
@@ -51,7 +55,7 @@ body {
 }
 
 @utility wrap {
-  @apply mx-auto w-full max-w-[1500px] px-4 sm:px-8;
+  @apply mx-auto w-full max-w-[1450px] px-4 sm:px-8;
 }
 
 @utility title {
@@ -67,68 +71,19 @@ body {
 }
 
 @layer components {
-.btn {
-  display: inline-flex;
-  min-height: 2.75rem;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-line);
-  background: white;
-  color: var(--color-ink);
-  padding: 0 1rem;
-  font-weight: 600;
-}
-
-.btn {
-  transition: translate 0.2s, box-shadow 0.2s, scale 0.1s;
-}
-
-.btn:hover {
-  translate: 0 -2px;
-  box-shadow: 0 8px 20px rgb(16 35 63 / 0.18);
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn-primary {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: white;
-}
-
-.btn-lg {
-  min-height: 3.5rem;
-  padding: 0 1.75rem;
-  font-size: 1.0625rem;
-}
-
-.btn-sun {
-  border-color: var(--color-sun);
-  background: var(--color-sun);
-}
-
-.btn-ghost {
-  border-color: rgb(255 255 255 / 0.35);
-  background: transparent;
-  color: white;
-}
-
-.nav-link {
-  border-radius: 999px;
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-}
-
-.nav-link:hover,
-.nav-link[aria-current="page"] {
-  background: var(--color-page);
-  color: var(--color-accent);
-}
+/* Stamped plates: a flat colour with a dark outline. Hover swaps the colour, nothing lifts or glows. */
+.btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 8px; border: 2px solid var(--color-ink); background: white; color: var(--color-ink); padding: 0 1.1rem; font-weight: 700; transition: background-color 0.15s, color 0.15s; }
+.btn:hover { background: var(--color-sun-soft); }
+.btn:active { scale: 0.97; }
+.btn-primary { background: var(--color-coral); border-color: var(--color-ink); color: white; }
+.btn-primary:hover { background: var(--color-accent); }
+.btn-lg { min-height: 3.5rem; padding: 0 1.75rem; font-size: 1.0625rem; }
+.btn-sun { background: var(--color-sun); color: var(--color-ink); }
+.btn-sun:hover { background: #fff; }
+.btn-ghost { border-color: rgb(255 255 255 / 0.8); background: transparent; color: white; }
+.btn-ghost:hover { background: white; color: var(--color-ink); }
+.nav-link { border-radius: 6px; padding: 0.5rem 0.9rem; font-weight: 700; }
+.nav-link:hover, .nav-link[aria-current="page"] { background: var(--color-sun); color: var(--color-ink); }
 }
 
 :focus-visible {
@@ -149,41 +104,41 @@ html:lang(hi) h1 { line-height: 1.2; }
 
 /* The clinic model. */
 .tour-rooms { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.5rem 1rem; }
-.tour-chip { min-height: 2.75rem; cursor: pointer; border: 1px solid var(--color-line); border-radius: 999px; background: white; padding: 0 1rem; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.tour-chip { min-height: 2.75rem; cursor: pointer; border: 2px solid var(--color-line); border-radius: 6px; background: white; padding: 0 1rem; font-weight: 700; transition: background-color 0.2s, color 0.2s; }
 .tour-chip:hover { border-color: var(--color-accent); }
 .tour-chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: white; }
-.tour-stage { position: relative; overflow: hidden; min-width: 0; border: 1px solid var(--color-line); border-radius: 2rem; background: linear-gradient(#cfe3fb, #f9f8f5); }
+.tour-stage { position: relative; overflow: hidden; min-width: 0; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-sky); }
 .tour-canvas { height: clamp(22rem, 68svh, 38rem); cursor: grab; touch-action: pan-y; }
 .tour-canvas:active { cursor: grabbing; }
 .tour-canvas canvas { display: block; width: 100%; height: 100%; }
 .tour-still { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.tour-walk { position: absolute; right: 0.75rem; bottom: 0.75rem; display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; gap: 0.4rem; border-radius: 999px; background: var(--color-ink); padding: 0 1.1rem; color: white; font-weight: 600; box-shadow: 0 8px 20px rgb(16 35 63 / 0.25); }
+.tour-walk { position: absolute; right: 0.75rem; bottom: 0.75rem; display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; gap: 0.4rem; border-radius: 6px; background: var(--color-ink); padding: 0 1.1rem; color: white; font-weight: 600; }
 @media (max-width: 47.99rem) {
   .tour-rooms { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
   .tour-chip { flex: none; }
   .tour-canvas { height: min(78vw, 22rem); }
   .tour-walk { position: static; display: flex; margin: 0 auto 0.75rem; }
 }
-.tour-card { min-width: 0; border: 1px solid var(--color-line); border-radius: 2rem; background: white; padding: 1.5rem; }
+.tour-card { min-width: 0; border: 2px solid var(--color-ink); border-radius: 12px; background: white; padding: 1.5rem; }
 .tour-info { display: grid; gap: 1rem; align-content: start; }
 
 /* The opening (src/components/Loader.tsx), about 4.2 s: trace 0.3-2.3 s, vitals 0.8-1.8, name 2.4, fade at 3.8. */
 html.intro, html.intro body { overflow: hidden; }
 @keyframes intro-up { from { opacity: 0; translate: 0 0.75rem; } }
 @keyframes cu-up { from { opacity: 0; translate: 0 0.75rem; } to { opacity: 1; translate: 0 0; } }
-.intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; gap: 0.25rem; padding: 2.5rem 1rem 2rem; color: white; background: radial-gradient(90% 70% at 50% 42%, #1d3f74, #07101f 75%); animation: cu-out 0.45s ease 3.8s forwards; }
+.intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; gap: 0.25rem; padding: 2.5rem 1rem 2rem; color: white; background: #0b4a38; animation: cu-out 0.45s ease 3.8s forwards; }
 @keyframes cu-out { to { opacity: 0; visibility: hidden; } }
-.cu-panel { position: relative; width: min(92vw, 34rem); display: grid; gap: 1rem; padding: clamp(0.9rem, 3vw, 1.25rem); border: 1px solid rgb(255 255 255 / 0.18); border-radius: 1.5rem; background: rgb(255 255 255 / 0.06); box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.4); animation: intro-up 0.5s ease both; }
+.cu-panel { position: relative; width: min(92vw, 34rem); display: grid; gap: 1rem; padding: clamp(0.9rem, 3vw, 1.25rem); border: 2px solid rgb(255 255 255 / 0.5); border-radius: 12px; background: #0e6b4f; animation: intro-up 0.5s ease both; }
 .cu-cross { width: 2.75rem; height: 2.75rem; animation: cu-beat 0.9s ease-in-out 2.3s 2; }
-.cu-trace { width: 100%; height: 6rem; overflow: visible; filter: drop-shadow(0 0 6px rgb(102 240 176 / 0.6)); }
+.cu-trace { width: 100%; height: 6rem; overflow: visible;  }
 .cu-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cu-draw 2s cubic-bezier(0.4, 0, 0.3, 1) 0.3s forwards; }
 @keyframes cu-draw { to { stroke-dashoffset: 0; } }
 .cu-vitals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.cu-vitals li { display: grid; gap: 0.15rem; min-width: 0; padding: 0.6rem clamp(0.4rem, 2vw, 0.75rem); border-radius: 0.9rem; background: rgb(255 255 255 / 0.08); opacity: 0; animation: cu-up 0.45s ease calc(0.8s + var(--n) * 0.5s) forwards; }
+.cu-vitals li { display: grid; gap: 0.15rem; min-width: 0; padding: 0.6rem clamp(0.4rem, 2vw, 0.75rem); border-radius: 6px; background: #0b4a38; opacity: 0; animation: cu-up 0.45s ease calc(0.8s + var(--n) * 0.5s) forwards; }
 .cu-vitals span { overflow-wrap: anywhere; font-size: clamp(0.6rem, 2.6vw, 0.78rem); font-weight: 700; color: rgb(255 255 255 / 0.7); }
-.cu-vitals b { font: 700 clamp(1.05rem, 5vw, 1.9rem)/1.1 var(--font-display); color: #66f0b0; font-variant-numeric: tabular-nums; }
+.cu-vitals b { font: 700 clamp(1.05rem, 5vw, 1.9rem)/1.1 var(--font-display); color: var(--color-sun); font-variant-numeric: tabular-nums; }
 @keyframes cu-beat { 50% { scale: 1.18; } }
-.cu-name { margin: 1.25rem 0 0; font: 700 clamp(2.8rem, 14vw, 6.5rem)/1 var(--font-display); text-shadow: 0 4px 28px rgb(0 0 0 / 0.7); opacity: 0; animation: cu-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) 2.4s forwards; }
+.cu-name { margin: 1.25rem 0 0; font: 700 clamp(2.8rem, 14vw, 6.5rem)/1 var(--font-display);  opacity: 0; animation: cu-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) 2.4s forwards; }
 .cu-tag { margin: 0.4rem 0 0; font-size: clamp(1.1rem, 4vw, 1.5rem); color: var(--color-sun); text-align: center; opacity: 0; animation: cu-up 0.7s ease 2.8s forwards; }
 @media (prefers-reduced-motion: no-preference) { .tour-info { animation: intro-up 0.35s ease both; } .tour-still { animation: intro-up 0.35s ease both; } }
 
@@ -196,15 +151,22 @@ html.intro, html.intro body { overflow: hidden; }
 }
 
 /* Facts strip on Home (src/components/Facts.tsx). */
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: clip; border: 1px solid var(--color-line); border-radius: 2rem; background: white; box-shadow: 0 1rem 3rem rgb(16 35 63 / 0.07); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: clip; border: 2px solid var(--color-ink); border-radius: 12px; }
 .facts li { display: grid; align-content: start; gap: 0.35rem; padding: 1.5rem; }
-.facts li + li { border-left: 1px solid var(--color-line); }
-.facts svg { margin-bottom: 0.25rem; color: var(--color-accent); }
-.facts b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
-.facts span { color: var(--color-muted); }
+.facts li + li { border-left: 2px solid var(--color-ink); }
+.facts li:nth-child(1) { background: var(--color-sun); }
+.facts li:nth-child(2) { background: var(--color-accent); color: white; }
+.facts li:nth-child(3) { background: var(--color-sky); }
+.facts li:nth-child(4) { background: var(--color-coral); color: white; }
+.facts b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 750; line-height: 1.15; }
 @media (max-width: 63.99rem) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts li:nth-child(3) { border-left: 0; }
-  .facts li:nth-child(n + 3) { border-top: 1px solid var(--color-line); }
+  .facts li:nth-child(n + 3) { border-top: 2px solid var(--color-ink); }
 }
 @media (max-width: 29.99rem) { .facts li { padding: 1rem; } .facts b { font-size: 1.15rem; } .facts span { font-size: 0.9rem; } }
+
+/* Three flat colours side by side: under the header and over the closing block. */
+.stripe { height: 8px; background: var(--tri); }
+.bandtop { position: relative; }
+.bandtop::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: var(--tri); border-radius: 12px 12px 0 0; }

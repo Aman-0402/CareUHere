@@ -155,7 +155,7 @@ export function buildClinic() {
   }
   soft(root, 3.1, 0.5, 0.22, m.trim, 0, 2.45, 4.95, 0.08);
   const sign = painted(600, 90, (g) => {
-    g.fillStyle = "#1f57c3";
+    g.fillStyle = "#0e6b4f";
     g.fillRect(0, 0, 600, 90);
     g.fillStyle = "#fff";
     g.font = "800 58px 'Bricolage Grotesque Variable', system-ui, sans-serif";
@@ -201,7 +201,7 @@ export function buildClinic() {
     poster(root, x + 0.6, -5.62, (g) => {
       g.fillStyle = "#fff";
       g.fillRect(0, 0, 260, 180);
-      g.strokeStyle = "#1f57c3";
+      g.strokeStyle = "#0e6b4f";
       g.lineWidth = 5;
       g.beginPath();
       g.arc(70, 50, 22, 0, Math.PI * 2);
@@ -227,7 +227,7 @@ export function buildClinic() {
     const reading = painted(128, 80, (g) => {
       g.fillStyle = "#cfe9d8";
       g.fillRect(0, 0, 128, 80);
-      g.fillStyle = "#10233f";
+      g.fillStyle = "#0f2a24";
       g.font = "700 34px monospace";
       g.fillText("118", 20, 34);
       g.fillText(" 76", 20, 70);
@@ -280,7 +280,7 @@ export function buildClinic() {
     poster(root, x + 0.2, -5.62, (g) => {
       g.fillStyle = "#fff6d8";
       g.fillRect(0, 0, 260, 180);
-      g.fillStyle = "#f5b544";
+      g.fillStyle = "#ffc94d";
       g.beginPath();
       g.arc(65, 60, 30, 0, Math.PI * 2);
       g.fill();
@@ -289,7 +289,7 @@ export function buildClinic() {
       g.arc(70, 210, 90, 0, Math.PI * 2);
       g.arc(200, 220, 100, 0, Math.PI * 2);
       g.fill();
-      ["#e8718d", "#1f57c3", "#d83a45"].forEach((c, i) => {
+      ["#e8718d", "#0e6b4f", "#d83a45"].forEach((c, i) => {
         g.fillStyle = c;
         g.beginPath();
         g.ellipse(140 + i * 38, 55 + (i % 2) * 22, 15, 19, 0, 0, Math.PI * 2);

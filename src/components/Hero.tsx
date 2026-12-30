@@ -33,11 +33,9 @@ function QuickBook() {
 
   return (
     <form action={BOOK} method="get" aria-label={t("Start a booking")}
-      className="rise relative mx-3 -mt-10 grid gap-4 rounded-3xl border border-line bg-white p-5 shadow-xl shadow-ink/10 sm:mx-8 sm:p-6 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_auto] xl:items-end" style={delay(0.6)}>
+      className="rise relative mx-3 -mt-10 grid gap-4 rounded-lg border-2 border-ink bg-white p-5 sm:mx-8 sm:p-6 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_auto] xl:items-end" style={delay(0.6)}>
       <div className="self-center">
-        <p className={`inline-flex items-center gap-3 rounded-2xl px-4 py-1.5 font-display text-xl font-bold ${status.open ? "bg-open-soft text-open" : "bg-sun-soft text-closed"}`}>
-          <span className="live-dot size-2.5 shrink-0 rounded-full bg-current" aria-hidden />{status.text}
-        </p>
+        <p className={`font-display text-xl font-bold ${status.open ? "text-open" : "text-closed"}`}>{status.text}</p>
         <p className="mt-1 text-sm text-muted">{dayName(now.day)}: {sessions(now.day)}</p>
       </div>
       <label className="label">{t("Doctor")}
@@ -57,7 +55,7 @@ function QuickBook() {
 export default function Hero() {
   return (
     <section className="wrap py-4 sm:py-6">
-      <div className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-ink text-white lg:min-h-[max(28rem,min(44rem,calc(100svh-17rem)))] lg:justify-center">
+      <div className="relative isolate flex flex-col overflow-hidden rounded-xl bg-ink text-white lg:min-h-[max(19rem,min(44rem,calc(100svh-20rem)))] lg:justify-center">
         <div className="relative h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[68%]">
           <div className="settle absolute inset-0">
             <ClinicScene name={CLINIC.name} />
@@ -69,15 +67,15 @@ export default function Hero() {
           <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:to-55%" />
         </div>
 
-        <div className="relative px-6 pb-20 sm:px-12 lg:w-[58%] lg:py-20 lg:[@media(max-height:760px)]:py-10 xl:px-20">
-          <h1 className="max-w-[14ch] font-display text-[clamp(2.5rem,1.2rem+3.6vw,5rem)] leading-[1.02] font-bold tracking-tight text-balance">
+        <div className="relative px-6 pb-20 sm:px-12 lg:w-[58%] lg:py-20 lg:[@media(max-height:760px)]:py-6 xl:px-20">
+          <h1 className="max-w-[14ch] font-display text-[clamp(2.25rem,min(1rem+3vw,8.5svh),4.5rem)] leading-[1.02] font-bold tracking-tight text-balance">
             <Words text={t("See a doctor near you, without the long wait")} />
           </h1>
           <p className="rise mt-5 max-w-[38ch] text-lg text-white/85 sm:text-xl" style={delay(0.45)}>
             {t("{tagline}. Send one message and the clinic confirms your time.", { tagline: t(CLINIC.tagline) })}
           </p>
           <p className="rise mt-6 flex flex-wrap items-center gap-3" style={delay(0.55)}>
-            <a className="btn btn-ghost btn-lg" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("WhatsApp us")}</a>
+            <a className="btn btn-sun btn-lg" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("WhatsApp us")}</a>
             <a className="btn btn-ghost btn-lg" href={PAGES[1].href}>{t("What we treat")}</a>
             {CLINIC.phone && <a className="btn btn-ghost btn-lg" href={`tel:+91${CLINIC.phone}`}><Phone size={20} aria-hidden />{t("Call")}</a>}
           </p>

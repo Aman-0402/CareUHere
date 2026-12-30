@@ -19,19 +19,19 @@ export default function ClinicScene({ name }: { name: string }) {
   return (
     <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" className="size-full" role="img" aria-label="Drawing of a clinic entrance with trees and a bench">
       <rect width="800" height="640" fill="#cfe3fb" />
-      <circle cx="650" cy="120" r="62" fill="#f5b544" />
+      <circle cx="650" cy="120" r="62" fill="#ffc94d" />
       <path d="M0 430q130-90 260-30t270-20q150-70 270 20v240H0z" fill="#a9cdb8" />
       <rect x="150" y="190" width="500" height="350" rx="10" fill="#fff" />
-      <rect x="130" y="170" width="540" height="42" rx="10" fill="#10233f" />
-      <rect x="250" y="232" width="300" height="62" rx="31" fill="#1f57c3" />
+      <rect x="130" y="170" width="540" height="42" rx="10" fill="#0f2a24" />
+      <rect x="250" y="232" width="300" height="62" rx="31" fill="#0e6b4f" />
       <text x="400" y="274" textAnchor="middle" fontSize="34" fontWeight="700" fill="#fff" className="font-display">{name}</text>
-      <g fill="#dbeafd" stroke="#10233f" strokeWidth="6">
+      <g fill="#dbeafd" stroke="#0f2a24" strokeWidth="6">
         <rect x="190" y="330" width="110" height="110" rx="6" />
         <rect x="500" y="330" width="110" height="110" rx="6" />
         <rect x="340" y="340" width="120" height="200" rx="6" />
       </g>
-      <path d="M400 340v200M190 385h110M500 385h110" stroke="#10233f" strokeWidth="5" />
-      <path d="M322 326h156l18 30H304z" fill="#f5b544" />
+      <path d="M400 340v200M190 385h110M500 385h110" stroke="#0f2a24" strokeWidth="5" />
+      <path d="M322 326h156l18 30H304z" fill="#ffc94d" />
       <rect y="540" width="800" height="100" fill="#e9dcc8" />
       <path d="M340 540h120l60 100H280z" fill="#f6efe3" />
       <g fill="#2f7d5b">

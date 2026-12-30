@@ -32,9 +32,9 @@ export function Figure({ coat, look }: { coat: string; look: { skin: string; hai
       <path d="M100 146l20 38 20-38z" fill="#cfe3fb" />
       <circle cx="120" cy="96" r="40" fill={look.skin} />
       <path d="M78 98c-4-38 18-56 44-56s46 18 40 56c-8-24-24-30-42-30s-32 8-42 30z" fill={look.hair} />
-      <path d="M92 152c-10 30-4 46 14 46m42-46c8 20 6 34 4 40" fill="none" stroke="#10233f" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="110" cy="200" r="8" fill="#10233f" />
-      <circle cx="152" cy="198" r="7" fill="#f5b544" />
+      <path d="M92 152c-10 30-4 46 14 46m42-46c8 20 6 34 4 40" fill="none" stroke="#0f2a24" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="110" cy="200" r="8" fill="#0f2a24" />
+      <circle cx="152" cy="198" r="7" fill="#ffc94d" />
     </svg>
   );
 }
@@ -44,8 +44,8 @@ export default function Doctors({ heading: Heading = "h3" }: { heading?: "h2" | 
     <ul className="grid gap-6 lg:grid-cols-2">
       {CLINIC.doctors.map((d, i) => (
         <li key={d.name} data-reveal style={{ "--delay": `${i * 0.15}s` } as React.CSSProperties}>
-          <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-[2rem] p-8 text-center sm:p-10 sm:flex-row sm:text-left ${i % 2 ? "bg-sun-soft" : "bg-[#e4eefd]"}`}>
-            <div className="size-40 shrink-0 overflow-hidden rounded-full sm:size-44"><div className="zoom size-full"><Figure coat={i % 2 ? "#f5b544" : "#1f57c3"} look={LOOKS[i % LOOKS.length]} /></div></div>
+          <article data-glow className={`flex h-full flex-col items-center gap-6 rounded-xl p-8 text-center sm:p-10 sm:flex-row sm:text-left border-2 border-ink ${i % 2 ? "bg-sun" : "bg-sky"}`}>
+            <div className="size-40 shrink-0 overflow-hidden rounded-full sm:size-44"><div className="zoom size-full"><Figure coat={i % 2 ? "#ffc94d" : "#0e6b4f"} look={LOOKS[i % LOOKS.length]} /></div></div>
             <div>
               <Heading className="font-display text-3xl font-bold tracking-tight">{t(d.name)}</Heading>
               <p className="text-lg font-semibold text-accent">{t(d.role)}</p>

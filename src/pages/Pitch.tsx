@@ -54,7 +54,7 @@ export default function Pitch() {
         <h2 id="feat-title" data-reveal className="title mb-8">{t("What your patients get")}</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(([Icon, title, text]) => (
-            <li key={title} data-reveal className="rounded-3xl border border-line bg-white p-6">
+            <li key={title} data-reveal className="rounded-xl border border-line bg-white p-6">
               <Icon size={26} className="text-accent" aria-hidden />
               <h3 className="mt-4 font-display text-xl font-bold">{t(title)}</h3>
               <p className="mt-2 text-muted">{t(text)}</p>
@@ -64,7 +64,7 @@ export default function Pitch() {
       </section>
 
       <section className="wrap py-10" aria-labelledby="gets-title">
-        <div data-reveal className="grid gap-8 rounded-[2rem] bg-sun-soft p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+        <div data-reveal className="grid gap-8 rounded-xl bg-sun-soft p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
           <h2 id="gets-title" className="title text-balance">{t("What is in your website")}</h2>
           <ul className="grid gap-3">
             {GETS.map((g) => (
@@ -78,8 +78,8 @@ export default function Pitch() {
         <h2 id="steps-title" data-reveal className="title mb-8">{t("How it works")}</h2>
         <ol className="grid gap-4 sm:grid-cols-3">
           {STEPS.map(([title, text], i) => (
-            <li key={title} data-reveal className="rounded-3xl border border-line bg-white p-6">
-              <span className="grid size-10 place-items-center rounded-full bg-ink font-display font-bold text-white">{i + 1}</span>
+            <li key={title} data-reveal className="rounded-xl border border-line bg-white p-6">
+              <span className="grid size-10 place-items-center rounded-md bg-ink font-display font-bold text-white">{i + 1}</span>
               <h3 className="mt-4 font-display text-xl font-bold">{t(title)}</h3>
               <p className="mt-2 text-muted">{t(text)}</p>
             </li>
@@ -88,7 +88,7 @@ export default function Pitch() {
       </section>
 
       <section className="wrap pb-14">
-        <div data-reveal className="rounded-[2rem] bg-sun-soft px-6 py-12 text-center sm:py-16">
+        <div data-reveal className="rounded-xl bg-sun-soft px-6 py-12 text-center sm:py-16">
           <h2 className="title text-balance">{t("Want this for your clinic?")}</h2>
           <p className="mx-auto mt-3 max-w-[46ch] text-lg text-muted">{ask ? t("Look through the pages first, then send a message.") : t("Look through the pages and see how it feels on your phone.")}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

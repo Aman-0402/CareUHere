@@ -32,7 +32,7 @@ export default function Doctors() {
       <Registration />
 
       <section className="wrap pb-6" aria-labelledby="unsure-title">
-        <div data-reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-line bg-white p-6 sm:p-10">
+        <div data-reveal className="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-line bg-white p-6 sm:p-10">
           <div>
             <h2 id="unsure-title" className="font-display text-3xl font-bold tracking-tight">{t("Not sure who to see?")}</h2>
             <p className="mt-2 max-w-[48ch] text-lg text-muted">{t("Pick any available doctor in the form. The clinic confirms who will see you when it replies.")}</p>

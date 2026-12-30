@@ -26,7 +26,7 @@ export default function Registration() {
       <h2 id="reg-title" data-reveal className="title mb-3 text-balance">{t("Registration and rates")}</h2>
       <p data-reveal className="mb-8 max-w-[60ch] text-lg text-muted">{t("What a patient is entitled to see before choosing a clinic.")}</p>
       <div data-reveal className="grid gap-6 lg:grid-cols-2">
-        <div className="self-start rounded-[2rem] border border-line bg-white p-6 sm:p-8">
+        <div className="self-start rounded-xl border border-line bg-white p-6 sm:p-8">
           <h3 className="flex items-center gap-2 font-display text-2xl font-bold"><BadgeCheck size={24} className="text-accent" aria-hidden />{t("Our doctors are registered")}</h3>
           <p className="mt-2 text-lg text-muted">{t("Registered with the {council}.", { council: t(REGISTRATION.council) })}</p>
           <ul className="mt-5 grid gap-4">
@@ -41,7 +41,7 @@ export default function Registration() {
           <p className="mt-2 text-muted">{t("These are sample numbers for a sample site. A real clinic shows its own, on this page and at the clinic desk.")}</p>
         </div>
 
-        <div className="grid content-start gap-4 rounded-[2rem] bg-sun-soft p-6 sm:p-8">
+        <div className="grid content-start gap-4 rounded-xl bg-sun-soft p-6 sm:p-8">
           <h3 className="flex items-center gap-2 font-display text-2xl font-bold"><FileText size={24} className="text-accent" aria-hidden />{t("Rate list")}</h3>
           <table className="w-full text-lg">
             <caption className="sr-only">{t("Rate list")}</caption>

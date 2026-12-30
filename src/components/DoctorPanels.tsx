@@ -33,15 +33,15 @@ export default function DoctorPanels() {
         const services = CLINIC.services.map(([title]) => title).filter((title) => SERVICE_DETAILS[title]?.doctor === d.name);
         const blue = i % 2 === 0;
         return (
-          <article key={d.name} className={`rounded-[2rem] p-4 sm:p-6 lg:p-8 ${blue ? "border border-line bg-white" : "bg-[#e9f0fc]"}`}>
+          <article key={d.name} className={`rounded-xl p-4 sm:p-6 lg:p-8 ${blue ? "border-2 border-ink bg-white" : "border-2 border-ink bg-sky"}`}>
             <div className="grid items-center gap-6 md:grid-cols-[5fr_6fr] md:gap-10">
               <div data-reveal className={i % 2 ? "md:order-2" : ""}>
-                <div data-glow className={`relative isolate grid aspect-[5/4] place-items-center overflow-hidden rounded-3xl ${blue ? "bg-accent" : "bg-sun"}`}>
+                <div data-glow className={`relative isolate grid aspect-[5/4] place-items-center overflow-hidden rounded-xl ${blue ? "bg-accent" : "bg-sun"}`}>
                   <div className="zoom size-48 overflow-hidden rounded-full ring-8 ring-white/40 sm:size-60">
-                    <Figure coat={blue ? "#10233f" : "#1f57c3"} look={LOOKS[i % LOOKS.length]} />
+                    <Figure coat={blue ? "#0f2a24" : "#0e6b4f"} look={LOOKS[i % LOOKS.length]} />
                   </div>
                   <Heartbeat className={`absolute inset-x-6 bottom-4 -z-10 h-12 ${blue ? "text-white/40" : "text-ink/25"}`} />
-                  <p className="absolute bottom-4 left-4 z-10 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold shadow-lg">{t(d.role)}</p>
+                  <p className="absolute bottom-4 left-4 z-10 rounded-md bg-white/95 px-4 py-2 text-sm font-semibold">{t(d.role)}</p>
                 </div>
               </div>
 
@@ -53,7 +53,7 @@ export default function DoctorPanels() {
                 <h3 className="mt-6 font-display text-xl font-bold">{t("Sees patients for")}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {DOCTOR_DETAILS[d.name].covers.map((item) => (
-                    <li key={item} className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold">
+                    <li key={item} className="flex items-center gap-1.5 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold">
                       <Check size={14} className="shrink-0 text-open" aria-hidden />{t(item)}
                     </li>
                   ))}

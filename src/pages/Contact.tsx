@@ -100,7 +100,7 @@ function Appointment() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <form data-reveal noValidate onSubmit={send} className="grid gap-4 rounded-[2rem] border border-line bg-white p-6 sm:p-10">
+      <form data-reveal noValidate onSubmit={send} className="grid gap-4 rounded-xl border border-line bg-white p-6 sm:p-10">
         <h2 className="font-display text-3xl font-bold">{t("Book an appointment")}</h2>
 
         <label className="label">{t("Patient name")}
@@ -143,7 +143,7 @@ function Appointment() {
               }),
             ].map((option) => (
               <label key={option.id}
-                className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-white p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-[#e4eefd] has-[:checked]:ring-2 has-[:checked]:ring-accent/30 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sun">
+                className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-white p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-sky has-[:checked]:ring-2 has-[:checked]:ring-accent/30 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sun">
                 <input className="sr-only" type="radio" name="session" id={`f-session-${option.id}`} value={option.id} disabled={!option.enabled}
                   checked={form.session === option.id}
                   onChange={() => { setForm({ ...form, session: option.id }); setTouched((t) => ({ ...t, session: true })); setSent(false); }} />
@@ -169,10 +169,10 @@ function Appointment() {
         <p className="text-sm text-muted">{t("Opens WhatsApp with your details filled in. This website stores nothing.")}</p>
       </form>
 
-      <div data-reveal className="rounded-[2rem] bg-[#e4eefd] p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">
+      <div data-reveal className="rounded-xl bg-sky p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">
         <h2 className="font-display text-2xl font-bold">{t("Your message")}</h2>
         <p className="mb-6 text-muted">{t("This is what {name} will receive on WhatsApp.", { name: CLINIC.name })}</p>
-        <p key={form.doctor} className="bubble ml-auto max-w-full rounded-2xl rounded-br-sm bg-[#d8f5c8] p-4 [overflow-wrap:anywhere] whitespace-pre-wrap shadow">{preview}</p>
+        <p key={form.doctor} className="bubble ml-auto max-w-full rounded-lg rounded-br-sm bg-[#d8f5c8] p-4 [overflow-wrap:anywhere] whitespace-pre-wrap shadow">{preview}</p>
       </div>
     </div>
   );
@@ -183,12 +183,12 @@ function MapEmbed() {
   const [on, setOn] = useState(false);
   if (on) {
     return (
-      <iframe title={t("Map of the clinic area")} className="mt-4 h-80 w-full rounded-[2rem] border border-line"
+      <iframe title={t("Map of the clinic area")} className="mt-4 h-80 w-full rounded-xl border border-line"
         src={`https://www.google.com/maps?q=${encodeURIComponent(CLINIC.mapQuery)}&output=embed`} />
     );
   }
   return (
-    <div className="mt-4 grid h-80 place-items-center rounded-[2rem] border border-line bg-[#e4eefd] p-6 text-center">
+    <div className="mt-4 grid h-80 place-items-center rounded-xl border border-line bg-sky p-6 text-center">
       <div className="grid justify-items-center gap-4">
         <MapPin size={36} className="text-accent" aria-hidden />
         <button type="button" className="btn btn-primary btn-lg" onClick={() => setOn(true)}>{t("Show map")}</button>
@@ -231,7 +231,7 @@ export default function Contact() {
           )}
           <MapEmbed />
           <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />{t("Open in Google Maps")}</a>
-          <p className="mt-4 rounded-2xl bg-sun-soft p-4">
+          <p className="mt-4 rounded-lg bg-sun-soft p-4">
             {rich("In an emergency, go to the nearest hospital or call {link}. Do not wait for a reply on WhatsApp.", { link: <a className="font-bold underline" href="tel:112">112</a> })}
           </p>
         </div>

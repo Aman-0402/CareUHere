@@ -123,7 +123,7 @@ export default function Tour() {
                 <p className="text-lg text-muted">{t(service[1])}</p>
                 <ul className="flex flex-wrap gap-2">
                   {detail.covers.map((item) => (
-                    <li key={item} className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-sm font-semibold">
+                    <li key={item} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-1 text-sm font-semibold">
                       <Check size={14} className="shrink-0 text-open" aria-hidden />{t(item)}
                     </li>
                   ))}
@@ -141,7 +141,7 @@ export default function Tour() {
                 <p className="text-lg text-muted">
                   {room ? t("Walk in, or message ahead and the clinic confirms your time.") : t("A front desk, a room for each service and a van for home visits.")}
                 </p>
-                <p className="rounded-2xl bg-sun-soft p-4 font-semibold">{t("Hours today: {hours}", { hours: sessions(now.day) })}</p>
+                <p className="rounded-lg bg-sun-soft p-4 font-semibold">{t("Hours today: {hours}", { hours: sessions(now.day) })}</p>
                 <a className="btn btn-primary btn-lg" href={BOOK}><CalendarDays size={20} aria-hidden />{t("Book appointment")}</a>
                 <a className="btn" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />{t("Ask on WhatsApp")}</a>
               </>

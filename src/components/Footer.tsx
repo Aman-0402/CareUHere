@@ -31,14 +31,12 @@ export default function Footer() {
   const status = openStatus(CLINIC.hours, now, getLang());
 
   return (
-    <footer className="mt-12 bg-ink pt-12 pb-28 text-white/80 md:pb-10">
+    <footer className="mt-12 bg-ink pb-28 text-white/80 md:pb-10"><div className="stripe" aria-hidden /><div className="pt-12">
       <div className="wrap grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr_0.7fr]">
         <div className="grid content-start gap-4">
           <div className="text-white"><Logo /></div>
           <p className="max-w-[32ch]">{t("{tagline}. Send one message and the clinic confirms your time.", { tagline: t(CLINIC.tagline) })}</p>
-          <p className={`flex items-center gap-2.5 font-semibold ${status.open ? "text-[#7ee2a8]" : "text-sun"}`}>
-            <span className="size-2.5 shrink-0 rounded-full bg-current" aria-hidden />{status.text}
-          </p>
+          <p className={`font-semibold ${status.open ? "text-[#7ee2a8]" : "text-sun"}`}>{status.text}</p>
           <a className="btn btn-sun self-start" href={BOOK}>{t("Book appointment")}</a>
         </div>
 
@@ -57,8 +55,8 @@ export default function Footer() {
           <h2 className={heading}>{t("Hours")}</h2>
           <dl className="grid gap-2">
             {groupHours(CLINIC.hours, getLang()).map(({ days, label, text }) => (
-              <div key={label} className={days.includes(now.day) ? "text-white" : ""}>
-                <dt className="font-semibold">{label}{days.includes(now.day) && <span className="ml-2 rounded-full bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t("Today")}</span>}</dt>
+              <div key={label} className={days.includes(now.day) ? "border-l-4 border-sun pl-3 text-white" : ""}>
+                <dt className="font-semibold">{label}</dt>
                 <dd>{text}</dd>
               </div>
             ))}
@@ -82,6 +80,6 @@ export default function Footer() {
           </p>
         )}
       </div>
-    </footer>
+    </div></footer>
   );
 }
