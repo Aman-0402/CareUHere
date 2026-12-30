@@ -191,3 +191,6 @@ Pending:
 
 Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
 - 2026-12-30: made for Uttar Pradesh rules. Sample address moved to Lucknow. New Registration and rates section on the Doctors page (linked from the footer): medical council number for each doctor, clinic registration number, a sample rate list (`RATES` in `src/registration.ts`) and what the clinic does not claim (no cure promise, no before-and-after pictures, no invented reviews, not a diagnosis). Numbers and rates are made up; replace them for a real clinic. Hindi added.
+
+## Photos (2026-12-31)
+The two doctor cards (Home and Doctors page) now use Pexels stock portraits (`public/photos/doctor-ira.webp`, `doctor-kabir.webp`) instead of drawn figures. They are stand-ins, not the clinic's staff, and are credited in `PHOTOS.md`. The footer already says "Photos from Pexels." Keep new photos to free licences.

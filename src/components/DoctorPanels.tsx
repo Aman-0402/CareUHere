@@ -19,7 +19,7 @@ import { PAGES, slug } from "../clinic";
 import { t } from "../i18n";
 import { whatsappUrl } from "../logic.js";
 import { CLINIC, DOCTOR_DETAILS, SERVICE_DETAILS } from "../site";
-import { Figure, LOOKS } from "./Doctors";
+import { DoctorPhoto } from "./Doctors";
 import Heartbeat from "./Heartbeat";
 
 const book = (doctor: string) => `${PAGES[3].href}?doctor=${encodeURIComponent(doctor)}#book`;
@@ -38,7 +38,7 @@ export default function DoctorPanels() {
               <div data-reveal className={i % 2 ? "md:order-2" : ""}>
                 <div data-glow className={`relative isolate grid aspect-[5/4] place-items-center overflow-hidden rounded-xl ${blue ? "bg-accent" : "bg-sun"}`}>
                   <div className="zoom size-48 overflow-hidden rounded-full ring-8 ring-white/40 sm:size-60">
-                    <Figure coat={blue ? "#0f2a24" : "#0e6b4f"} look={LOOKS[i % LOOKS.length]} />
+                    <DoctorPhoto index={i} />
                   </div>
                   <Heartbeat className={`absolute inset-x-6 bottom-4 -z-10 h-12 ${blue ? "text-white/40" : "text-ink/25"}`} />
                   <p className="absolute bottom-4 left-4 z-10 rounded-md bg-white/95 px-4 py-2 text-sm font-semibold">{t(d.role)}</p>
