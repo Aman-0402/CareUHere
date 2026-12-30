@@ -127,7 +127,7 @@ html.intro, html.intro body { overflow: hidden; }
 @keyframes intro-up { from { opacity: 0; translate: 0 0.75rem; } }
 @keyframes cu-up { from { opacity: 0; translate: 0 0.75rem; } to { opacity: 1; translate: 0 0; } }
 .intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; gap: 0.25rem; padding: 2.5rem 1rem 2rem; color: white; background: #0b4a38; animation: cu-out 0.45s ease 3.8s forwards; }
-@keyframes cu-out { to { opacity: 0; visibility: hidden; } }
+@keyframes cu-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 .cu-panel { position: relative; width: min(92vw, 34rem); display: grid; gap: 1rem; padding: clamp(0.9rem, 3vw, 1.25rem); border: 2px solid rgb(255 255 255 / 0.5); border-radius: 12px; background: #0e6b4f; animation: intro-up 0.5s ease both; }
 .cu-cross { width: 2.75rem; height: 2.75rem; animation: cu-beat 0.9s ease-in-out 2.3s 2; }
 .cu-trace { width: 100%; height: 6rem; overflow: visible;  }
