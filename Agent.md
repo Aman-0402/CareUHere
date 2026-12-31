@@ -38,6 +38,7 @@ City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in
   (it could be a stranger's), no invented reviews, ratings, patient counts or qualifications.
   The clinic phone in `src/site.ts` (9852104967) was given by the owner on 2026-12-15 and is public.
 - This repository is public: no lead data, no secrets.
+- The footer ends with the domain line: "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours." (same meaning as `DOMAIN_NOTE` in the freelancer repo's `src/content/packages.ts`; owner's words, 2026-12-31). Keep it in the footer of every page and in any new demo built from this one. The Hindi is in `src/hi.js`; a test fails if it is missing.
 
 ## Design
 

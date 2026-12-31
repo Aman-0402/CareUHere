@@ -205,6 +205,7 @@ export const HI = {
 
   // Footer
   "Photos from Pexels.": "तस्वीरें Pexels से।",
+  "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.": "असली साइट पर डोमेन आप खुद अपने नाम और अपनी आईडी से, जितने साल चाहें उतने के लिए खरीदेंगे। डोमेन, उसका रिन्यूअल और उससे जुड़ा कोई भी कानूनी मामला आपकी ज़िम्मेदारी है, हमारी नहीं।",
   "Website by": "वेबसाइट बनाने वाले:",
 
   // Get a website like this
